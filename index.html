@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<!-- Portail Fame Software — famesoftware.is-a.dev (GitHub Pages, gratuit) -->
+<!-- RÈGLE (Steve, 28 nov. 2026) : tenir le portail TOUJOURS à jour — versions des 6 apps + liens, après chaque mise à jour d'app. -->
+<!-- LIENS : adresses figma.site pour l'instant. Après la fusion de la PR is-a.dev, -->
+<!-- remplacer les href par https://relay.is-a.dev, https://marketpulse.is-a.dev, -->
+<!-- https://businessultimum.is-a.dev -->
+<!-- VERSIONS (28 nov. 2026) : Relay v2 (28 nov.), MarketPulse v3 (28 nov.), Business Ultimum v4 (28 nov. ; la v5 est en cours de construction — ne PAS l'afficher comme en ligne), OMEGA AI® v1 (28 nov., https://cot-tacky-45821241.figma.site/), Bunkers OS v9 (29 nov., https://icing-spice-70773848.figma.site/), WB1 (29 nov., https://manga-audio-93118863.figma.site/ ; app Figma en cours). -->
+<!-- DESIGN (Steve, 28 nov. 2026) : chaque carte aux couleurs de son logo (Relay bleu, MarketPulse vert, Business Ultimum rouge, OMEGA AI noir/blanc, Bunkers OS orange, WB1 or et bleu nuit) ; logo Fame Software en haut, logo The Fame Corporation en bas. -->
+<!-- DESIGN (Steve, 28 nov. 18h21) : logo de chaque app en haut de sa carte. -->
+<!-- DESIGN (Steve, 28 nov. 18h27) : le portail reflète les 6 applications et la vision futuriste de Fame Software — grille tech, halos, section Vision. -->
+<!-- PARTAGE (Steve, 28 nov. 18h35) : boutons de partage (Facebook, X, WhatsApp, Telegram, LinkedIn) + Copier le lien. URL partagée = adresse GitHub Pages (à passer à famesoftware.is-a.dev après la fusion de la PR is-a.dev). -->
+<!-- PARTAGE BILINGUE (Steve, 28 nov. 18h49) : le texte de partage (X, WhatsApp, Telegram) suit la langue choisie FR/EN. Facebook/LinkedIn n'acceptent pas de texte dans le lien — leur aperçu vient des balises OG fixes. -->
+<!-- BÊTA-TESTEURS (Steve, 28 nov. 18h42) : 100 places gratuites 1 an par app (Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS, WB1). --> <!-- PROMO BÊTA-TESTEURS (Steve, 28 nov. 21h26) : bloc promo + compteur 0/100 + boîte d'inscription (mailto famesoftwaresupport@gmail.com) sous la carte de chaque app. Compteur à mettre à jour au fur et à mesure des inscriptions ; RETIRER chaque bloc quand son compteur atteint 100/100. Ne pas inventer d'inscrits. -->
+<!-- PORTAIL VIVANT (30 nov. 2026) : valeurs vérifiées dans assets/portal-data.json (verifiedAt 2026-11-30), injectées dans les éléments [data-live] par assets/omega-live.js ; statuts OMEGA AI + cours + joignabilité des sites + chat OMEGA AI (lecture seule). -->
+<!-- LOGOS (30 nov. 2026) : les logos affichés sont les vrais fichiers image du repo (assets/) — vérifiés un par un. Bunkers OS n'a pas de fichier local dans ce repo : son logo affiché est la version ORANGE officielle (thefamecorporation/main/assets/logos/bunkers-os.jpg). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fame Software — Relay®, MarketPulse®, Business Ultimum®, OMEGA AI®, Bunkers OS, WB1</title>
+<meta name="description" content="Fame Software — Relay® Unified Inbox, MarketPulse® AI Trading, Business Ultimum® Executive OS, OMEGA AI® console, Bunkers OS Sovereign Secure Core, WB1 electronic banking. Created by Fame Software, a division of The Fame Corporation.">
+<!-- Image fixe pour les partages du portail (Open Graph / Twitter Card) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thastevefame.github.io/famesoftware/">
+<meta property="og:title" content="Fame Software — Relay®, MarketPulse®, Business Ultimum®, OMEGA AI®, Bunkers OS, WB1">
+<meta property="og:description" content="Fame Software — Six applications. Un seul écosystème. Une seule intelligence : OMEGA AI.">
+<meta property="og:image" content="https://thastevefame.github.io/famesoftware/assets/og-fame-software-6-apps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fame Software — Relay®, MarketPulse®, Business Ultimum®, OMEGA AI®, Bunkers OS, WB1">
+<meta name="twitter:description" content="Fame Software — Six applications. Un seul écosystème. Une seule intelligence : OMEGA AI.">
+<meta name="twitter:image" content="https://thastevefame.github.io/famesoftware/assets/og-fame-software-6-apps.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #070b16; color: #eef2ff; line-height: 1.6; background-image: linear-gradient(rgba(90,130,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(90,130,255,.06) 1px, transparent 1px); background-size: 48px 48px; }
+  header { text-align: center; padding: 56px 20px 32px; background: linear-gradient(180deg, rgba(10,26,58,.9), rgba(7,11,22,.2) 80%, transparent); }
+  .fs-logo { width: 110px; height: 110px; border-radius: 50%; display: block; margin: 0 auto 16px; box-shadow: 0 0 32px rgba(90,130,255,.45); }
+  .logo { font-size: 52px; font-weight: 800; letter-spacing: 2px; }
+  .logo span { color: #e10600; }
+  .tag { color: #9db4ff; margin-top: 8px; font-size: 18px; }
+  .chip { display: inline-block; margin-top: 16px; padding: 6px 16px; border: 1px solid #2f6bff; border-radius: 20px; color: #a8c6ff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 0 18px rgba(47,107,255,.35); }
+  .lang { margin-top: 20px; }
+  .lang button { background: transparent; border: 1px solid #3355aa; color: #cfe0ff; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+  .lang button.active { background: #e10600; border-color: #e10600; color: #fff; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: #111a30; border: 1px solid #22345e; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; transition: transform .2s ease; }
+  .card:hover { transform: translateY(-4px); }
+  .app-logo { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 auto 14px; }
+  .card h2 { font-size: 24px; margin-bottom: 4px; text-align: center; }
+  .card h2 span { color: #e10600; }
+  .card .sub { color: #9db4ff; font-size: 14px; margin-bottom: 12px; text-align: center; } .card .app-slogan { background: rgba(0,0,0,.55); color: #fff; font-weight: 800; font-size: 16px; text-align: center; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+  .card .version { color: #8fe3a8; font-size: 13px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+  .card p { color: #c9d6f5; font-size: 15px; flex: 1; }
+  .card .price { margin: 14px 0; font-size: 14px; color: #8fe3a8; }
+  .card a.btn { display: inline-block; margin-top: 8px; background: #e10600; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-align: center; }
+  .card a.btn:hover { background: #ff1a1a; }
+  .card.relay { background: linear-gradient(180deg, #0d2b5c, #101c38); border-color: #2f6bff; box-shadow: 0 0 24px rgba(47,107,255,.18); }
+  .card.relay h2 span { color: #5b8cff; }
+  .card.relay .sub, .card.relay .version, .card.relay .price { color: #a8c6ff; }
+  .card.relay a.btn { background: #2f6bff; }
+  .card.relay a.btn:hover { background: #4d84ff; }
+  .card.mp { background: linear-gradient(180deg, #06281a, #0c1a14); border-color: #22c55e; box-shadow: 0 0 24px rgba(34,197,94,.18); }
+  .card.mp h2 span { color: #4ade80; }
+  .card.mp .sub, .card.mp .version, .card.mp .price { color: #86efac; }
+  .card.mp a.btn { background: #16a34a; }
+  .card.mp a.btn:hover { background: #22c55e; }
+  .card.bu { background: linear-gradient(180deg, #2a0505, #1c0b0b); border-color: #e10600; box-shadow: 0 0 24px rgba(225,6,0,.2); }
+  .card.bu h2 span { color: #ff4d4d; }
+  .card.bu .sub, .card.bu .version, .card.bu .price { color: #fca5a5; }
+  .card.bu a.btn { background: #e10600; }
+  .card.bu a.btn:hover { background: #ff1a1a; }
+  .card.omega { background: #000; border-color: #444; box-shadow: 0 0 24px rgba(255,255,255,.12); }
+  .card.omega h2, .card.omega p { color: #fff; }
+  .card.omega .sub { color: #bbb; }
+  .card.omega .version, .card.omega .price { color: #fff; }
+  .card.omega .app-logo { border: 1px solid #444; }
+  .card.omega .btn.soon { display: inline-block; margin-top: 8px; background: #222; border: 1px solid #666; color: #fff; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-align: center; cursor: default; }
+  .card.omega a.btn { background: #fff; color: #000; }
+  .card.omega a.btn:hover { background: #ddd; } .card.bunkers { background: linear-gradient(180deg, #2a1a05, #1c1206); border-color: #f97316; box-shadow: 0 0 24px rgba(249,115,22,.25); } .card.bunkers h2 span { color: #fb923c; } .card.bunkers .sub, .card.bunkers .version, .card.bunkers .price { color: #fdba74; } .card.bunkers .app-logo { border: 1px solid #f97316; background: #1c1206; object-fit: contain; } .card.bunkers a.btn { background: #ea580c; } .card.bunkers a.btn:hover { background: #f97316; } .card.wb1 { background: linear-gradient(180deg, #0a1f3d, #141005); border-color: #d4af37; box-shadow: 0 0 24px rgba(212,175,55,.25); } .card.wb1 h2 span { color: #ffd94d; } .card.wb1 .sub, .card.wb1 .version, .card.wb1 .price { color: #ffe9a8; } .card.wb1 .app-logo { border: 1px solid #d4af37; background: #000; width: 220px; max-width: 100%; height: auto; object-fit: contain; } .card.wb1 a.btn { background: #b8860b; } .card.wb1 a.btn:hover { background: #d4af37; }
+  .app-col{display:flex;flex-direction:column;gap:16px} .app-col .card{flex:1} .beta-promo{background:#1a1405;border:2px solid #f5c518;border-radius:16px;padding:20px;text-align:center;box-shadow:0 0 24px rgba(245,197,24,.28)} .beta-promo h3{font-size:18px;line-height:1.4;color:#ffd94d;margin-bottom:8px} .beta-counter{font-size:20px;font-weight:800;color:#fff} .beta-promo form{margin-top:14px;display:flex;flex-direction:column;gap:10px} .beta-promo input[type="email"]{width:100%;padding:12px;border-radius:10px;border:1px solid #3355aa;background:#0b1226;color:#eef2ff;font-size:15px;font-family:inherit} .beta-promo button{padding:12px 20px;border:0;border-radius:10px;background:#e10600;color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit} .beta-promo button:hover{background:#ff1a1a} .beta-thanks{display:none;margin-top:12px;color:#8fe3a8;font-weight:700} .beta-alt{margin-top:10px;font-size:13px;color:#9db4ff} .beta-alt a{color:#9db4ff} .vision { margin-top: 48px; text-align: center; }
+  .vision .kicker { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #9db4ff; }
+  .vision .lead { font-size: 24px; font-weight: 800; margin: 12px 0 24px; }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left; }
+  .pillar { border: 1px solid #22345e; border-radius: 14px; padding: 20px; background: rgba(17,26,48,.75); }
+  .pillar .num { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #5b8cff; }
+  .pillar h3 { font-size: 18px; margin: 6px 0; }
+  .pillar p { color: #c9d6f5; font-size: 14px; }
+  .share { margin-top: 48px; text-align: center; }
+  .share .kicker { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #9db4ff; }
+  .share-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
+  .share-btn { display: inline-block; padding: 10px 18px; border: 1px solid #2f6bff; border-radius: 24px; color: #cfe0ff; text-decoration: none; font-size: 14px; font-weight: 700; background: rgba(17,26,48,.75); font-family: inherit; cursor: pointer; }
+  .share-btn:hover { background: #2f6bff; color: #fff; }
+  .share-btn.copy { background: #e10600; border-color: #e10600; color: #fff; }
+  .share-btn.copy:hover { background: #ff1a1a; }
+  footer { text-align: center; padding: 32px 20px; color: #7e93c4; font-size: 13px; border-top: 1px solid #1c2a4d; }
+  .tfc-logo { width: 90px; height: 90px; border-radius: 12px; display: block; margin: 0 auto 12px; }
+  footer a { color: #9db4ff; }
+  /* Portail vivant (30 nov. 2026) : badge OMEGA AI, cours, joignabilité, nouveautés, chat. */
+  .omega-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 14px; border: 1px solid #3355aa; border-radius: 20px; font-size: 13px; font-weight: 700; color: #cfe0ff; background: rgba(17,26,48,.75); max-width: calc(100vw - 40px); }
+  .omega-badge .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa7c7; flex: none; }
+  .omega-badge.is-online { border-color: #22c55e; color: #bbf7d0; box-shadow: 0 0 18px rgba(34,197,94,.35); }
+  .omega-badge.is-online .live-dot { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+  .omega-badge.is-local .live-dot { background: #f59e0b; }
+  .ticker { max-width: 1080px; margin: 0 auto; padding: 16px 20px 0; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: center; font-size: 14px; }
+  .ticker-item { white-space: nowrap; }
+  .ticker-item .q-label { color: #9db4ff; font-weight: 700; }
+  .ticker-item .q-value { font-weight: 700; }
+  .ticker-item .q-value.is-missing { color: #fca5a5; font-weight: 400; }
+  .ticker-item .q-change.is-up { color: #4ade80; }
+  .ticker-item .q-change.is-down { color: #f87171; }
+  .ticker-source { color: #7e93c4; font-size: 12px; flex-basis: 100%; text-align: center; }
+  .reach { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #9db4ff; }
+  .reach .reach-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa7c7; flex: none; }
+  .reach.is-ok { color: #86efac; }
+  .reach.is-ok .reach-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  .caps { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 12px 0 4px; }
+  .cap { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #444; border-radius: 20px; font-size: 12px; color: #ddd; background: #111; max-width: 100%; }
+  .cap .cap-dot { width: 8px; height: 8px; border-radius: 50%; background: #777; flex: none; }
+  .cap.is-live { border-color: #22c55e; color: #bbf7d0; }
+  .cap.is-live .cap-dot { background: #22c55e; }
+  .cap.is-demo { border-color: #f59e0b; color: #fde68a; }
+  .cap.is-demo .cap-dot { background: #f59e0b; }
+  .cap.is-off { border-color: #666; color: #bbb; }
+  .cap.is-off .cap-dot { background: #ef4444; }
+  .cap.is-local { border-color: #888; color: #ddd; }
+  .cap.is-local .cap-dot { background: #9aa7c7; }
+  .news { margin-top: 48px; text-align: center; }
+  .news .kicker { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #9db4ff; }
+  .news-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .news-list li { border: 1px solid #22345e; border-radius: 12px; padding: 12px 16px; background: rgba(17,26,48,.75); font-size: 15px; }
+  .news-list li strong { color: #8fe3a8; }
+  .news-list li a { color: #9db4ff; }
+  .news-note { margin-top: 14px; color: #c9d6f5; font-size: 14px; }
+  footer .updated { color: #8fe3a8; }
+  #omega-chat-btn { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid #2f6bff; border-radius: 28px; background: #e10600; color: #fff; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; box-shadow: 0 4px 24px rgba(0,0,0,.5); max-width: calc(100vw - 32px); }
+  #omega-chat-btn:hover { background: #ff1a1a; }
+  #omega-chat { position: fixed; right: 16px; bottom: 76px; z-index: 50; width: 380px; max-width: calc(100vw - 32px); max-height: 70vh; display: flex; flex-direction: column; background: #0d1526; border: 1px solid #2f6bff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.6); overflow: hidden; }
+  #omega-chat[hidden] { display: none; }
+  .chat-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #111a30; border-bottom: 1px solid #22345e; font-size: 14px; }
+  .chat-head strong { flex: 1; min-width: 0; }
+  .chat-mode { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; background: #333; color: #ddd; white-space: nowrap; }
+  .chat-mode.is-online { background: #14532d; color: #bbf7d0; }
+  .chat-mode.is-local { background: #451a03; color: #fde68a; }
+  #omega-chat-close { background: transparent; border: 0; color: #cfe0ff; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+  .chat-log { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-height: 180px; }
+  .chat-msg { padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+  .chat-user { background: #1d4ed8; color: #fff; align-self: flex-end; max-width: 90%; }
+  .chat-omega { background: #1a2438; color: #eef2ff; align-self: flex-start; max-width: 95%; }
+  #omega-chat-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #22345e; }
+  #omega-chat-form input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #3355aa; background: #0b1226; color: #eef2ff; font-size: 14px; font-family: inherit; }
+  #omega-chat-form button { padding: 10px 14px; border: 0; border-radius: 10px; background: #e10600; color: #fff; font-weight: 700; font-size: 14px; font-family: inherit; cursor: pointer; white-space: nowrap; }
+  .chat-note { padding: 0 12px 12px; font-size: 12px; color: #7e93c4; }
+  @media (max-width: 520px) { .logo { font-size: 36px; } header { padding-top: 44px; } .fs-logo { width: 88px; height: 88px; } .vision .lead { font-size: 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="fs-logo" src="assets/fame-software-logo.png" alt="Fame Software">
+  <div class="logo">FAME <span>SOFTWARE</span></div>
+  <p class="tag" data-fr="Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail." data-en="Six apps. One ecosystem. One intelligence: OMEGA AI.">Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail.</p>
+  <div class="chip" data-fr="Propulsé par OMEGA AI®" data-en="Powered by OMEGA AI®">Propulsé par OMEGA AI®</div>
+  <div><div class="omega-badge is-local" id="omega-badge"><span class="live-dot"></span><span class="badge-text">OMEGA AI — vérification…</span><span class="badge-time"></span></div></div>
+  <div class="lang">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+<div class="ticker" id="quotes-ticker">
+  <span class="ticker-item"><span class="q-label">S&amp;P 500</span> <span class="q-value" data-quote="sp500">…</span> <span class="q-change" data-change="sp500"></span></span>
+  <span class="ticker-item"><span class="q-label">NASDAQ</span> <span class="q-value" data-quote="nasdaq">…</span> <span class="q-change" data-change="nasdaq"></span></span>
+  <span class="ticker-item"><span class="q-label" data-fr="Or" data-en="Gold">Or</span> <span class="q-value" data-quote="gold">…</span> <span class="q-change" data-change="gold"></span></span>
+  <span class="ticker-item"><span class="q-label">EUR/USD</span> <span class="q-value" data-quote="eurusd">…</span> <span class="q-change" data-change="eurusd"></span></span>
+  <span class="ticker-source" id="quotes-source">Cours : chargement…</span>
+</div>
+<main>
+  <div class="grid">
+    <div class="app-col"> <div class="card relay">
+      <img class="app-logo" src="assets/relay-logo.png" alt="Relay">
+      <h2>Relay<span>®</span></h2><p class="app-slogan">Every message, every app. One inbox.</p>
+      <div class="sub">Unified Inbox</div>
+      <div class="version" data-live="version:relay" data-fr="Version 2 · mise à jour le 28 nov. 2026" data-en="Version 2 · updated Nov 28, 2026">Version 2 · mise à jour le 28 nov. 2026</div>
+      <p data-fr="Tous vos messages. Une seule boîte : Messenger, X, WhatsApp, Telegram, SMS, Google Chat, courriel et Instagram DM, avec votre copilote IA." data-en="All your messages. One inbox: Messenger, X, WhatsApp, Telegram, SMS, Google Chat, Email & Instagram DM, with your AI Copilot.">Tous vos messages. Une seule boîte : Messenger, X, WhatsApp, Telegram, SMS, Google Chat, courriel et Instagram DM, avec votre copilote IA.</p>
+      <div class="price" data-live="price:relay" data-fr="Gratuit pour commencer — Solo dès 4,99 $/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an." data-en="Free to start — Solo from $4.99/mo, 14-day free trial. · 100 free beta testers for 1 year.">Gratuit pour commencer — Solo dès 4,99 $/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Solo 1,00 $/mois (9,58 $/an) · Pro 2,00 $/mois (19,18 $/an) · Team 3,90 $/mois (37,44 $/an)</p><p><strong>Clients 1001–5000 −50 % :</strong> Solo 2,50 $/mois (23,94 $/an) · Pro 5,00 $/mois (47,94 $/an) · Team 9,75 $/mois (93,60 $/an)</p><p><strong>Plein tarif (après 5000 clients) :</strong> Solo 4,99 $/mois (47,88 $/an) · Pro 9,99 $/mois (95,88 $/an) · Team 19,50 $/mois (187,20 $/an)</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+      <a class="btn" href="https://front-sew-53158063.figma.site/" data-fr="Ouvrir Relay®" data-en="Open Relay®">Ouvrir Relay®</a>
+      <div class="reach" data-reach-url="https://front-sew-53158063.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+</div><!-- BÊTA-TESTEURS Relay — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-relay"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team" data-en="100 BETA TESTERS — 1 year free on the Team plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team</h3><p class="beta-counter" data-live="beta:relay" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'Relay', 'beta-email-relay', 'beta-thanks-relay')"><input type="email" id="beta-email-relay" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-relay" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
+    <div class="app-col"> <div class="card mp">
+      <img class="app-logo" src="assets/marketpulse-logo.png" alt="MarketPulse">
+      <h2>MarketPulse<span>®</span></h2><p class="app-slogan">Feel the pulse of every market. Auto-invest for you, safely, with AI confidence.</p>
+      <div class="sub">AI-Powered Trading</div>
+      <div class="version" data-live="version:marketpulse" data-fr="Version 3 · mise à jour le 28 nov. 2026" data-en="Version 3 · updated Nov 28, 2026">Version 3 · mise à jour le 28 nov. 2026</div>
+      <p data-fr="23 marchés, signaux en temps réel, score de confiance et Auto-Gestion IA. Trading papier sans argent réel." data-en="23 markets, real-time signals, confidence scoring and AI Auto-Management. Paper trading, no real money.">23 marchés, signaux en temps réel, score de confiance et Auto-Gestion IA. Trading papier sans argent réel.</p>
+      <div class="price" data-live="price:marketpulse" data-fr="Gratuit pour commencer — Premium dès 14,50 $/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an." data-en="Free to start — Premium from $14.50/mo, 14-day free trial. · 100 free beta testers for 1 year.">Gratuit pour commencer — Premium dès 14,50 $/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Premium 2,90 $/mois (22,80 $/an) · Business 7,90 $/mois (70,80 $/an)</p><p><strong>Clients 1001–5000 −50 % :</strong> Premium 7,25 $/mois (57,00 $/an) · Business 19,75 $/mois (177,00 $/an)</p><p><strong>Plein tarif (après 5000 clients) :</strong> Premium 14,50 $/mois (114,00 $/an) · Business 39,50 $/mois (354,00 $/an)</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+      <a class="btn" href="https://media-cable-98495173.figma.site/" data-fr="Ouvrir MarketPulse®" data-en="Open MarketPulse®">Ouvrir MarketPulse®</a>
+      <div class="reach" data-reach-url="https://media-cable-98495173.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+</div><!-- BÊTA-TESTEURS MarketPulse — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-marketpulse"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business" data-en="100 BETA TESTERS — 1 year free on the Business plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business</h3><p class="beta-counter" data-live="beta:marketpulse" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'MarketPulse', 'beta-email-marketpulse', 'beta-thanks-marketpulse')"><input type="email" id="beta-email-marketpulse" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-marketpulse" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
+    <div class="app-col"> <div class="card bu">
+      <img class="app-logo" src="assets/business-ultimum-logo.png" alt="Business Ultimum">
+      <h2>Business Ultimum<span>®</span></h2><p class="app-slogan">Business Ultimum — Your entire company, run by an expert AI CEO. You stay in charge.</p>
+      <div class="sub">Executive Operating System</div>
+      <div class="version" data-live="version:business-ultimum" data-fr="Version 5 · mise à jour le 28 nov. 2026" data-en="Version 5 · updated Nov 28, 2026">Version 5 · mise à jour le 28 nov. 2026</div>
+      <p data-fr="Votre système d'exploitation présidentiel : décisions, priorités et avantage stratégique, avec OMEGA AI®." data-en="Your presidential operating system: decisions, priorities and strategic advantage, with OMEGA AI®.">Votre système d'exploitation présidentiel : décisions, priorités et avantage stratégique, avec OMEGA AI®.</p>
+      <div class="price" data-live="price:business-ultimum" data-fr="Executive 149 $ US/mois — Enterprise 499 $ US/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an." data-en="Executive $149 US/mo — Enterprise $499 US/mo, 14-day trial. · 100 free beta testers for 1 year.">Executive 149 $ US/mois — Enterprise 499 $ US/mois, essai 14 jours. · 100 bêta-testeurs gratuits 1 an.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Executive 29,80 $ US/mois (298 $ US/an) · Enterprise 99,80 $ US/mois (998 $ US/an)</p><p><strong>Clients 1001–5000 −50 % :</strong> Executive 74,50 $ US/mois (745 $ US/an) · Enterprise 249,50 $ US/mois (2 495 $ US/an)</p><p><strong>Plein tarif (après 5000 clients) :</strong> Executive 149 $ US/mois (1 490 $ US/an) · Enterprise 499 $ US/mois (4 990 $ US/an)</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+      <a class="btn" href="https://lint-people-27599348.figma.site/" data-fr="Ouvrir Business Ultimum®" data-en="Open Business Ultimum®">Ouvrir Business Ultimum®</a>
+      <div class="reach" data-reach-url="https://lint-people-27599348.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+</div><!-- BÊTA-TESTEURS Business Ultimum — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-business-ultimum"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Enterprise" data-en="100 BETA TESTERS — 1 year free on the Enterprise plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Enterprise</h3><p class="beta-counter" data-live="beta:business-ultimum" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'Business Ultimum', 'beta-email-business-ultimum', 'beta-thanks-business-ultimum')"><input type="email" id="beta-email-business-ultimum" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-business-ultimum" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
+    <div class="app-col">
+      <div class="card bunkers">
+        <img class="app-logo" src="https://raw.githubusercontent.com/thastevefame/thefamecorporation/main/assets/logos/bunkers-os.jpg" alt="Bunkers OS">
+        <h2>Bunkers <span>OS</span></h2><p class="app-slogan">The most secure browser OS on the market. Total security for your information. Banks, governments, businesses: they should all use it.</p>
+        <div class="sub">Secure Sovereign Node</div>
+        <div class="version" data-live="version:bunkers-os" data-fr="Version 9 · mise à jour le 29 nov. 2026" data-en="Version 9 · updated Nov 29, 2026">Version 9 · mise à jour le 29 nov. 2026</div>
+        <p data-fr="Le noyau système souverain et sécurisé de The Fame Corporation — navigateur Zeta et assistant OMEGA AI intégrés, avec un code de sécurité unique et vivant." data-en="The sovereign, secure system core of The Fame Corporation — Zeta browser and OMEGA AI assistant built in, with a unique, living security code.">Le noyau système souverain et sécurisé de The Fame Corporation — navigateur Zeta et assistant OMEGA AI intégrés, avec un code de sécurité unique et vivant.</p>
+        <div class="price" data-live="price:bunkers-os" data-fr="Licence à vie 99,79 $ US · Paiement par PayPal · 100 bêta-testeurs gratuits 1 an." data-en="Lifetime licence $99.79 US · Payment via PayPal · 100 free beta testers for 1 year.">Licence à vie 99,79 $ US · Paiement par PayPal · 100 bêta-testeurs gratuits 1 an.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Licence à vie 19,96 $ US</p><p><strong>Clients 1001–5000 −50 % :</strong> Licence à vie 49,90 $ US</p><p><strong>Plein tarif (après 5000 clients) :</strong> Licence à vie 99,79 $ US</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+        <a class="btn" href="https://icing-spice-70773848.figma.site/" data-fr="Ouvrir Bunkers OS" data-en="Open Bunkers OS">Ouvrir Bunkers OS</a>
+        <div class="reach" data-reach-url="https://icing-spice-70773848.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+      </div><!-- BÊTA-TESTEURS Bunkers OS — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-bunkers-os"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit" data-en="100 BETA TESTERS — 1 year free">100 BÊTA-TESTEURS — 1 an gratuit</h3><p class="beta-counter" data-live="beta:bunkers-os" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event,'Bunkers OS','beta-email-bunkers-os','beta-thanks-bunkers-os')"><input type="email" id="beta-email-bunkers-os" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-bunkers-os" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div>
+    </div>
+    <div class="app-col">
+      <div class="card wb1">
+        <img class="app-logo" src="assets/wb1-logo.jpg" alt="WB1">
+        <h2>WB1</h2><p class="app-slogan">Banking that pays you back. 100% of profits go to our members, daily.</p>
+        <div class="sub" data-fr="Banque électronique mondiale" data-en="World electronic bank">Banque électronique mondiale</div>
+        <div class="version" data-live="version:wb1" data-fr="Nouveau · ajouté le 29 nov. 2026" data-en="New · added Nov 29, 2026">Nouveau · ajouté le 29 nov. 2026</div>
+        <p data-fr="Banque électronique mondiale, assistée par OMEGA AI — comptes multi-devises, cartes VISA, transferts internationaux, trading, sécurité Bunkers." data-en="World electronic bank, powered by OMEGA AI — multi-currency accounts, VISA cards, international transfers, trading, Bunkers security.">Banque électronique mondiale, assistée par OMEGA AI — comptes multi-devises, cartes VISA, transferts internationaux, trading, sécurité Bunkers.</p>
+        <p data-fr="Cartes VISA : Digital Black Card (physique), Quantum Green Card (physique), Blue ProConnect Card (physique), Unified Digital Card (virtuelle), Virtual Passport (virtuelle)." data-en="VISA cards: Digital Black Card (physical), Quantum Green Card (physical), Blue ProConnect Card (physical), Unified Digital Card (virtual), Virtual Passport (virtual).">Cartes VISA : Digital Black Card (physique), Quantum Green Card (physique), Blue ProConnect Card (physique), Unified Digital Card (virtuelle), Virtual Passport (virtuelle).</p>
+        <div class="price" data-live="price:wb1" data-fr="Comptes / mois : Personnel 4,99 $ · Entreprise 19,99 $ · Premium 24,99 $. Cartes / an : Unified Digital 0 $ · Virtual Passport 9,99 $ · Blue ProConnect 49,99 $ · Quantum Green 99,99 $ · Digital Black 199,99 $. Virement SWIFT sortant USD 9,99 $ · Marge de change 0,5 % · Trading actions/ETF 0 $ · App Figma en cours — lien mis à jour bientôt." data-en="Accounts / month: Personal $4.99 · Business $19.99 · Premium $24.99. Cards / year: Unified Digital $0 · Virtual Passport $9.99 · Blue ProConnect $49.99 · Quantum Green $99.99 · Digital Black $199.99. Outgoing SWIFT transfer USD $9.99 · FX margin 0.5% · Stocks/ETF trading $0 · Figma app in progress — link updated soon.">Comptes / mois : Personnel 4,99 $ · Entreprise 19,99 $ · Premium 24,99 $. Cartes / an : Unified Digital 0 $ · Virtual Passport 9,99 $ · Blue ProConnect 49,99 $ · Quantum Green 99,99 $ · Digital Black 199,99 $. Virement SWIFT sortant USD 9,99 $ · Marge de change 0,5 % · Trading actions/ETF 0 $ · App Figma en cours — lien mis à jour bientôt.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Personnel 1,00 $/mois · Entreprise 4,00 $/mois · Premium 5,00 $/mois</p><p><strong>Clients 1001–5000 −50 % :</strong> Personnel 2,50 $/mois · Entreprise 10,00 $/mois · Premium 12,50 $/mois</p><p><strong>Plein tarif (après 5000 clients) :</strong> Personnel 4,99 $/mois · Entreprise 19,99 $/mois · Premium 24,99 $/mois</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+        <a class="btn" href="https://manga-audio-93118863.figma.site/" data-fr="Ouvrir WB1" data-en="Open WB1">Ouvrir WB1</a>
+        <div class="reach" data-reach-url="https://manga-audio-93118863.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+      </div><!-- BÊTA-TESTEURS WB1 — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-wb1"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit" data-en="100 BETA TESTERS — 1 year free">100 BÊTA-TESTEURS — 1 an gratuit</h3><p class="beta-counter" data-live="beta:wb1" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'WB1', 'beta-email-wb1', 'beta-thanks-wb1')"><input type="email" id="beta-email-wb1" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-wb1" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div>
+    </div>
+    <div class="app-col"> <div class="card omega">
+      <img class="app-logo" src="assets/omega-ai-logo.png" alt="OMEGA AI">
+      <h2>OMEGA AI<span>®</span></h2><p class="app-slogan">Ask anything. Create everything.</p>
+      <div class="sub">AI Console</div>
+      <div class="version" data-live="version:omega-ai" data-fr="Version 1 · mise à jour le 28 nov. 2026" data-en="Version 1 · updated Nov 28, 2026">Version 1 · mise à jour le 28 nov. 2026</div>
+      <p data-fr="Créez des chansons, des vidéos et des images avec OMEGA AI, et posez vos questions à un niveau doctorat dans tous les domaines." data-en="Create songs, videos and images with OMEGA AI, and ask questions at PhD level in every field.">Créez des chansons, des vidéos et des images avec OMEGA AI, et posez vos questions à un niveau doctorat dans tous les domaines.</p>
+      <div class="price" data-live="price:omega-ai" data-fr="Gratuit pour commencer — chansons 0,19 $/min, vidéo 0,99 $/min, assistance pro 1,99 $/mois. · 100 bêta-testeurs gratuits 1 an." data-en="Free to start — songs $0.19/min, video $0.99/min, pro assistance $1.99/mo. · 100 free beta testers for 1 year.">Gratuit pour commencer — chansons 0,19 $/min, vidéo 0,99 $/min, assistance pro 1,99 $/mois. · 100 bêta-testeurs gratuits 1 an.</div><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Pro 0,40 $/mois</p><p><strong>Clients 1001–5000 −50 % :</strong> Pro 1,00 $/mois</p><p><strong>Plein tarif (après 5000 clients) :</strong> Pro 1,99 $/mois</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div>
+      <div class="caps" id="omega-caps">
+        <span class="cap is-off" data-cap="ask"><span class="cap-dot"></span><span class="cap-label">Questions</span> · <span class="cap-state">Non vérifié</span></span>
+        <span class="cap is-off" data-cap="image"><span class="cap-dot"></span><span class="cap-label">Images</span> · <span class="cap-state">Non vérifié</span></span>
+        <span class="cap is-off" data-cap="voice"><span class="cap-dot"></span><span class="cap-label">Voix</span> · <span class="cap-state">Non vérifié</span></span>
+        <span class="cap is-off" data-cap="songs"><span class="cap-dot"></span><span class="cap-label">Chansons</span> · <span class="cap-state">Non vérifié</span></span>
+        <span class="cap is-off" data-cap="video"><span class="cap-dot"></span><span class="cap-label">Vidéo</span> · <span class="cap-state">Non vérifié</span></span>
+      </div>
+      <a class="btn" href="https://cot-tacky-45821241.figma.site/" data-fr="Ouvrir OMEGA AI®" data-en="Open OMEGA AI®">Ouvrir OMEGA AI®</a>
+      <div class="reach" data-reach-url="https://cot-tacky-45821241.figma.site/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
+</div><!-- BÊTA-TESTEURS OMEGA AI — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-omega-ai"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit, accès complet" data-en="100 BETA TESTERS — 1 year free, full access">100 BÊTA-TESTEURS — 1 an gratuit, accès complet</h3><p class="beta-counter" data-live="beta:omega-ai" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'OMEGA AI', 'beta-email-omega-ai', 'beta-thanks-omega-ai')"><input type="email" id="beta-email-omega-ai" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-omega-ai" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
+  </div>
+  <section class="news" id="nouveautes">
+    <div class="kicker" data-fr="Nouveautés" data-en="What's new">Nouveautés</div>
+    <ul class="news-list" id="news-list">
+      <li><strong>30 nov. 2026</strong> — <span data-fr="Les 6 applications Fame Software sont en ligne" data-en="All 6 Fame Software apps are online">Les 6 applications Fame Software sont en ligne</span></li>
+      <li><strong>29 nov. 2026</strong> — <span data-fr="Single FUSION PURE de Chikas — en ligne sur Spotify" data-en="Chikas' single FUSION PURE is now on Spotify">Single FUSION PURE de Chikas — en ligne sur Spotify</span> <a href="https://open.spotify.com/track/6nlZNUBNwP8rFT5vLgrZ7P" target="_blank" rel="noopener" data-fr="Écouter sur Spotify" data-en="Listen on Spotify">Écouter sur Spotify</a></li>
+      <li><strong>29 nov. 2026</strong> — <span data-fr="WB1 rejoint Fame Software" data-en="WB1 rejoint Fame Software">WB1 rejoint Fame Software</span></li>
+    </ul>
+    <p class="news-note" id="news-upcoming">Sortie annoncée — 4 déc. 2026 : Double sortie R3R : EP FUSION PURE + Zone du Gourou</p>
+  </section>
+  <section class="vision">
+    <div class="kicker" data-fr="La vision Fame Software" data-en="The Fame Software vision">La vision Fame Software</div>
+    <p class="lead" data-fr="Le futur du travail, de la musique et des affaires — piloté par une seule intelligence." data-en="The future of work, music and business — driven by a single intelligence.">Le futur du travail, de la musique et des affaires — piloté par une seule intelligence.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h3 data-fr="Unifier" data-en="Unify">Unifier</h3>
+        <p data-fr="Tous vos messages dans une seule boîte. Relay® rassemble Messenger, X, WhatsApp, Telegram, SMS, courriel et Instagram DM." data-en="All your messages in one inbox. Relay® brings together Messenger, X, WhatsApp, Telegram, SMS, Email and Instagram DM.">Tous vos messages dans une seule boîte. Relay® rassemble Messenger, X, WhatsApp, Telegram, SMS, courriel et Instagram DM.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h3 data-fr="Créer" data-en="Create">Créer</h3>
+        <p data-fr="Chansons, vidéos, images — et des réponses niveau doctorat dans tous les domaines. OMEGA AI® crée à la demande, à l'usage." data-en="Songs, videos, images — and PhD-level answers in every field. OMEGA AI® creates on demand, pay per use.">Chansons, vidéos, images — et des réponses niveau doctorat dans tous les domaines. OMEGA AI® crée à la demande, à l'usage.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h3 data-fr="Décider" data-en="Decide">Décider</h3>
+        <p data-fr="Prédictions de marché et décisions présidentielles. MarketPulse® anticipe, Business Ultimum® tranche — avec OMEGA AI®." data-en="Market predictions and presidential decisions. MarketPulse® anticipates, Business Ultimum® decides — with OMEGA AI®.">Prédictions de marché et décisions présidentielles. MarketPulse® anticipe, Business Ultimum® tranche — avec OMEGA AI®.</p>
+      </div>
+    </div>
+  </section>
+  <section class="share">
+    <div class="kicker" data-fr="Partager le portail" data-en="Share the portal">Partager le portail</div>
+    <div class="share-buttons">
+      <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fthastevefame.github.io%2Ffamesoftware%2F" target="_blank" rel="noopener">Facebook</a>
+      <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet?text=Fame%20Software%20%E2%80%94%20Six%20applications.%20Un%20seul%20%C3%A9cosyst%C3%A8me.%20Une%20seule%20intelligence%20%3A%20OMEGA%20AI.&url=https%3A%2F%2Fthastevefame.github.io%2Ffamesoftware%2F" target="_blank" rel="noopener">X</a>
+      <a class="share-btn" id="share-wa" href="https://wa.me/?text=Fame%20Software%20%E2%80%94%20Six%20applications.%20Un%20seul%20%C3%A9cosyst%C3%A8me.%20Une%20seule%20intelligence%20%3A%20OMEGA%20AI.%20https%3A%2F%2Fthastevefame.github.io%2Ffamesoftware%2F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="share-btn" id="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fthastevefame.github.io%2Ffamesoftware%2F&text=Fame%20Software%20%E2%80%94%20Six%20applications.%20Un%20seul%20%C3%A9cosyst%C3%A8me.%20Une%20seule%20intelligence%20%3A%20OMEGA%20AI." target="_blank" rel="noopener">Telegram</a>
+      <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthastevefame.github.io%2Ffamesoftware%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="share-btn copy" id="copy-link" onclick="copyLink()" data-fr="Copier le lien" data-en="Copy link">Copier le lien</button>
+    </div>
+  </section>
+<!-- Début — Section « Avis des bêta-testeurs IA » — 1er déc. 2026 -->
+<!-- Données : meilleure note individuelle par application, rondes R1 à R10 (5 testeurs : Copilot, Gemini, Muse, ChatGPT, Perplexity). Grok exclu. -->
+<!-- Règle de Steve (1er déc. 13:23) : chaque application affiche sa MEILLEURE note individuelle + seulement l'IA qui l'a donnée. -->
+<!-- Règle durable : à chaque ronde, si une note individuelle dépasse la meilleure actuelle, mettre à jour la note et l'IA affichées. -->
+<!-- Meilleures notes : Relay 7,5 — Perplexity (R7) ; MarketPulse 8,0 — Copilot, Muse et Perplexity (R6, R7, R8) ; Business Ultimum 8,5 — Perplexity (R8) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 7,5 — Perplexity (R6 et R8). -->
+<style>
+  .avis-ia{max-width:1100px;margin:2rem auto;padding:1.5rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  .avis-ia__intro{max-width:70ch}
+  .avis-ia__compteur{margin:1.25rem 0}
+  .avis-ia__barre{height:.75rem;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  .avis-ia__remplissage{height:100%;width:6%;background:#2563eb;border-radius:999px}
+  .avis-ia__grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem;list-style:none;padding:0}
+  .avis-ia__carte{border:1px solid #d1d5db;border-radius:.75rem;padding:1rem;background:#fff;color:#000}.avis-ia__carte h3,.avis-ia__carte p{color:#000}
+  .avis-ia__carte h3{margin:0 0 .5rem;font-size:1.1rem}
+  .avis-ia__badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700}
+  .avis-ia__methode{margin-top:1.5rem;font-size:.9rem;color:#4b5563}
+  .paliers-prix{margin-top:.75rem;font-size:.92rem;line-height:1.5}
+  .paliers-prix p{margin:.35rem 0}
+</style>
+<section id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
+  <h2 id="avis-ia-titre">Avis des bêta-testeurs IA</h2>
+  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 1er décembre 2026. Chaque application affiche sa meilleure note individuelle reçue lors des rondes R1 à R10, avec l'IA qui l'a donnée.</p>
+  <div class="avis-ia__compteur">
+    <p><strong>6 / 100</strong> bêta-testeurs — 6&nbsp;% de l'objectif</p>
+    <div class="avis-ia__barre" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="100" aria-label="Bêta-testeurs inscrits : 6 sur 100"><div class="avis-ia__remplissage"></div></div>
+    <p>Bêta-testeurs : Steve, Gemini, ChatGPT, Perplexity, Copilot et Muse.</p>
+  </div>
+  <ul class="avis-ia__grille" data-avis-ia-grille></ul>
+  <noscript>
+    <ul class="avis-ia__grille">
+      <li class="avis-ia__carte"><h3>Relay</h3><p>7,5 / 10 — Meilleure note donnée par Perplexity</p></li>
+      <li class="avis-ia__carte"><h3>MarketPulse</h3><p>8,0 / 10 — Meilleure note donnée par Copilot, Muse et Perplexity</p></li>
+      <li class="avis-ia__carte"><h3>Business Ultimum</h3><p>8,5 / 10 — Meilleure note donnée par Perplexity</p></li>
+      <li class="avis-ia__carte"><h3>OMEGA AI</h3><p>8,5 / 10 — Meilleure note donnée par Copilot et Perplexity</p></li>
+      <li class="avis-ia__carte"><h3>Bunkers OS</h3><p>9,0 / 10 — Meilleure note donnée par Perplexity et ChatGPT</p></li>
+      <li class="avis-ia__carte"><h3>WB1</h3><p>7,5 / 10 — Meilleure note donnée par Perplexity</p></li>
+    </ul>
+  </noscript>
+  <p class="avis-ia__methode">Méthodologie : meilleure note individuelle par application sur les rondes R1 à R10 (5 testeurs : Copilot, Gemini, Muse, ChatGPT, Perplexity). Grok exclu. À chaque ronde, si une note individuelle dépasse la meilleure actuelle, la note et l'IA affichées sont mises à jour. Données du 1er décembre 2026.</p>
+</section>
+<script>
+(function () {
+  "use strict";
+  var DONNEES = {
+    dateMiseAJour: "2026-12-01",
+    testeursNotants: ["Copilot", "Gemini", "Muse", "ChatGPT", "Perplexity"],
+    testeursSansNote: [],
+    applications: [
+      { id: "relay", nom: "Relay", meilleureNote: 7.5, ia: ["Perplexity"], ronde: "R7" },
+      { id: "marketpulse", nom: "MarketPulse", meilleureNote: 8, ia: ["Copilot", "Muse", "Perplexity"], ronde: "R6, R7, R8" },
+      { id: "business-ultimum", nom: "Business Ultimum", meilleureNote: 8.5, ia: ["Perplexity"], ronde: "R8" },
+      { id: "omega-ai", nom: "OMEGA AI", meilleureNote: 8.5, ia: ["Copilot", "Perplexity"], ronde: "R6 et R12" },
+      { id: "bunkers-os", nom: "Bunkers OS", meilleureNote: 9, ia: ["Perplexity", "ChatGPT"], ronde: "R8" },
+      { id: "wb1", nom: "WB1", meilleureNote: 7.5, ia: ["Perplexity"], ronde: "R6 et R8" }
+    ]
+  };
+  function formaterNote(valeur) {
+    return new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(valeur);
+  }
+  function formaterIA(ia) {
+    if (ia.length === 1) { return ia[0]; }
+    if (ia.length === 2) { return ia[0] + " et " + ia[1]; }
+    return ia.slice(0, -1).join(", ") + " et " + ia[ia.length - 1];
+  }
+  var grille = document.querySelector("[data-avis-ia-grille]");
+  if (!grille) { return; }
+  DONNEES.applications.forEach(function (app) {
+    var carte = document.createElement("li");
+    carte.className = "avis-ia__carte";
+    var titre = document.createElement("h3");
+    titre.textContent = app.nom;
+    carte.appendChild(titre);
+    var statut = document.createElement("p");
+    statut.textContent = formaterNote(app.meilleureNote) + " / 10 — Meilleure note donnée par " + formaterIA(app.ia);
+    carte.appendChild(statut);
+    grille.appendChild(carte);
+  });
+})();
+</script>
+<!-- Fin — Section « Avis des bêta-testeurs IA » -->
+<!-- Début — Section « Accès VIP » — 1er déc. 2026 -->
+<!-- Décisions Steve 22:02 / 22:04 / 22:15 : les 4 questions de vérification vivent
+     sur le portail Fame Software ; inscription une seule fois ici (4 questions ->
+     création du compte : courriel + double PIN + mot de passe -> code d'activation
+     VIP à entrer dans chaque app). Titre imposé par Steve (22:04) :
+     « 6 accounts 100% free forever ».
+     RÈGLE PERMANENTE : ce box ne doit JAMAIS être effacé du portail. Après
+     l'inscription d'un VIP, il reste actif pour le suivant ; seule la série de
+     questions change (config dans assets/vip-access.js, bloc VIP_SERIES —
+     empreintes SHA-256 seulement, jamais de réponses en clair).
+     Logique complète dans assets/vip-access.js (ne pas mettre de JS ici). -->
+<style>
+  .vip-box{max-width:720px;margin:3rem auto 0;border:2px solid #d4af37;border-radius:16px;padding:28px 24px;background:linear-gradient(180deg,#141005,#0d1526);box-shadow:0 0 32px rgba(212,175,55,.25);text-align:left}
+  .vip-box .kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#ffd94d;text-align:center}
+  .vip-box h2{font-size:26px;text-align:center;margin:10px 0 12px}
+  .vip-box p.vip-intro{color:#c9d6f5;font-size:15px;text-align:center}
+  .vip-box p.vip-note{color:#9db4ff;font-size:13px;text-align:center;margin-top:12px}
+  .vip-box h3{font-size:18px;margin:18px 0 6px}
+  .vip-box .vip-hint{color:#c9d6f5;font-size:14px;margin:6px 0 12px}
+  .vip-field{margin-bottom:12px}
+  .vip-field label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+  .vip-field input{width:100%;padding:12px;border-radius:10px;border:1px solid #3355aa;background:#0b1226;color:#eef2ff;font-size:15px;font-family:inherit}
+  .vip-btn{display:block;width:100%;padding:12px 20px;border:0;border-radius:10px;background:#b8860b;color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;margin-top:6px}
+  .vip-btn:hover{background:#d4af37}
+  .vip-btn:disabled{background:#555;cursor:not-allowed}
+  .vip-msg{display:none;margin:12px 0;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:700}
+  .vip-msg-err{background:#3f0d0d;color:#fca5a5;border:1px solid #7f1d1d}
+  .vip-msg-ok{background:#052e16;color:#86efac;border:1px solid #166534}
+  .vip-code{display:block;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:800;letter-spacing:2px;color:#ffd94d;background:#000;border:1px solid #d4af37;border-radius:12px;padding:16px 12px;margin:14px 0;overflow-wrap:anywhere}
+  .vip-link{background:none;border:0;color:#9db4ff;font-size:13px;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit}
+</style>
+<section id="vip-access" class="vip-box" aria-labelledby="vip-titre">
+  <div class="kicker" data-fr="Accès VIP" data-en="VIP Access">Accès VIP</div>
+  <h2 id="vip-titre" data-fr="6 comptes 100% gratuits à vie" data-en="6 accounts 100% free forever">6 comptes 100% gratuits à vie</h2>
+  <p class="vip-intro" data-fr="Accès complet gratuit à vie aux 6 applications Fame Software — Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1. Répondez aux 4 questions de vérification, créez votre compte (courriel, double PIN, mot de passe), puis notez votre code d'activation : il débloque votre compte VIP dans chaque application." data-en="Full lifetime free access to all 6 Fame Software apps — Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS and WB1. Answer the 4 verification questions, create your account (email, double PIN, password), then write down your activation code: it unlocks your VIP account in each app.">Accès complet gratuit à vie aux 6 applications Fame Software — Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1. Répondez aux 4 questions de vérification, créez votre compte (courriel, double PIN, mot de passe), puis notez votre code d'activation : il débloque votre compte VIP dans chaque application.</p>
+  <p class="vip-msg" id="vip-msg" role="status" aria-live="polite"></p>
+  <div id="vip-body"></div>
+  <p class="vip-note" data-fr="Un seul compte VIP par personne — il donne accès aux 6 applications. Votre courriel est enregistré sans code de vérification pour l'instant (vérification par code à venir). Aucun paiement, jamais." data-en="One VIP account per person — it unlocks all 6 apps. Your email is stored without a verification code for now (code verification coming). No payment, ever.">Un seul compte VIP par personne — il donne accès aux 6 applications. Votre courriel est enregistré sans code de vérification pour l'instant (vérification par code à venir). Aucun paiement, jamais.</p>
+</section>
+<!-- Fin — Section « Accès VIP » -->
+</main>
+<footer>
+  <img class="tfc-logo" src="assets/the-fame-corporation-logo.png" alt="The Fame Corporation">
+  <p>Created by Fame Software, a division of The Fame Corporation.</p>
+  <p><span data-fr="Paiements par" data-en="Payments via">Paiements par</span> PayPal <span data-fr="ou par paiement de facture : KOHO FINANCIAL — compte 101513268" data-en="or by bill payment: KOHO FINANCIAL — account 101513268">ou par paiement de facture : KOHO FINANCIAL — compte 101513268</span> · <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p>
+  <p class="updated" id="last-updated" data-live="updated" data-fr="Dernière mise à jour : 30 nov. 2026 — données vérifiées le 30 nov. 2026" data-en="Last updated: Nov 30, 2026 — data verified Nov 30, 2026">Dernière mise à jour : 30 nov. 2026 — données vérifiées le 30 nov. 2026</p>
+  <p data-fr="Siège social : 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6" data-en="Head office: 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6">Siège social : 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6</p>
+  <p>© 2026 Fame Software — <span data-fr="Prix de lancement — 5 premières années." data-en="Launch pricing — first 5 years.">Prix de lancement — 5 premières années.</span></p>
+
+<p>&copy; 2026 The Fame Corporation &mdash; Founded August 2017 by Steve Pronovost</p></footer>
+<script>
+  function setLang(l) {
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      el.textContent = el.getAttribute(l === 'fr' ? 'data-fr' : 'data-en');
+    });
+    document.documentElement.lang = l;
+    document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    var shareText = l === 'fr' ? 'Fame Software — Six applications. Un seul écosystème. Une seule intelligence : OMEGA AI.' : 'Fame Software — Six apps. One ecosystem. One intelligence: OMEGA AI.';
+    var portalUrl = 'https://thastevefame.github.io/famesoftware/';
+    document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(portalUrl);
+    document.getElementById('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + portalUrl);
+    document.getElementById('share-tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(portalUrl) + '&text=' + encodeURIComponent(shareText);
+  }
+  setLang('fr');
+  function signupBeta(e, app, emailId, thanksId) { e.preventDefault(); var email = document.getElementById(emailId).value.trim(); if (!email) { return false; } var subject = 'Inscription bêta-testeur — ' + app; var body = "Bonjour, Je souhaite m'inscrire comme bêta-testeur pour " + app + " (100 bêta-testeurs — 1 an gratuit). Mon courriel : " + email + " Merci !"; window.location.href = 'mailto:famesoftwaresupport@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); document.getElementById(thanksId).style.display = 'block'; return false; } function copyLink() {
+    var url = 'https://thastevefame.github.io/famesoftware/';
+    var btn = document.getElementById('copy-link');
+    var done = document.documentElement.lang === 'fr' ? 'Lien copié !' : 'Link copied!';
+    function ok() { btn.textContent = done; setTimeout(function () { setLang(document.documentElement.lang); }, 2000); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, fallback);
+    } else { fallback(); }
+  }
+</script>
+<button id="omega-chat-btn" type="button" aria-label="Ouvrir le chat OMEGA AI"><span aria-hidden="true">💬</span> <span>OMEGA AI</span></button>
+<div id="omega-chat" hidden role="dialog" aria-label="Chat OMEGA AI">
+  <div class="chat-head">
+    <strong data-fr="OMEGA AI — Assistant du portail" data-en="OMEGA AI — Portal assistant">OMEGA AI — Assistant du portail</strong>
+    <span class="chat-mode is-local" id="omega-chat-mode">Mode local</span>
+    <button id="omega-chat-close" type="button" aria-label="Fermer">✕</button>
+  </div>
+  <div class="chat-log" id="omega-chat-log" aria-live="polite"></div>
+  <form id="omega-chat-form">
+    <input id="omega-chat-input" type="text" autocomplete="off" placeholder="Posez votre question…" aria-label="Votre message">
+    <button type="submit" data-fr="Envoyer" data-en="Send">Envoyer</button>
+  </form>
+  <p class="chat-note" data-fr="Lecture seule : le chat ne modifie rien. Aucun paiement ni envoi d’argent dans le chat." data-en="Read-only: the chat changes nothing. No payments or money transfers in the chat.">Lecture seule : le chat ne modifie rien. Aucun paiement ni envoi d’argent dans le chat.</p>
+</div>
+<script src="assets/vip-access.js"></script>
+<script src="assets/omega-live.js"></script>
+ <script src="assets/pay-qr.js" defer></script>
+</body>
+</html>
