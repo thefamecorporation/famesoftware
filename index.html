@@ -371,11 +371,12 @@
       <button class="share-btn copy" id="copy-link" onclick="copyLink()" data-fr="Copier le lien" data-en="Copy link">Copier le lien</button>
     </div>
   </section>
-<!-- Début — Section « Avis des bêta-testeurs IA » — 2 déc. 2026 -->
-<!-- Données : meilleure note individuelle par application, rondes R1 à R13. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 et R12 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). -->
+<!-- Début — Section « Avis des bêta-testeurs IA » — 3 déc. 2026 -->
+<!-- Données : note affichée (meilleure moyenne, cliquet) + meilleure note individuelle par application, rondes R1 à R29. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R29 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). Moyennes mesurées R25–R29 ajoutées le 3 déc. 2026. -->
 <!-- Règle de Steve (1er déc. 13:23) : chaque application affiche sa MEILLEURE note individuelle + seulement l'IA qui l'a donnée. -->
+<!-- Règle durable (3 déc. 2026) : chaque application affiche aussi sa NOTE AFFICHÉE (meilleure moyenne mesurée, cliquet : une note affichée ne baisse jamais) avec sa source (ronde). Une meilleure note n'est jamais présentée comme une moyenne. -->
 <!-- Règle durable : à chaque ronde, si une note individuelle dépasse la meilleure actuelle, mettre à jour la note et l'IA affichées. -->
-<!-- Meilleures notes (règle à cliquet : une note affichée ne baisse jamais) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). R13 a dépassé l'ancienne meilleure pour Relay, MarketPulse, Business Ultimum et WB1 ; OMEGA AI 7/10 (R13) et Bunkers OS 6,5/10 (R13) restent sous leurs meilleures affichées. -->
+<!-- Meilleures notes individuelles (cliquet) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). Notes affichées (moyennes, cliquet) : OMEGA AI 8,7 — moyenne R25 (nouvelle meilleure, dépasse 8,5 R6) ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R25–R29 : moyennes mesurées en baisse (quota IA épuisé) — affichées inchangées. -->
 <style>
   .avis-ia{max-width:1100px;margin:2rem auto;padding:2rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
   .avis-ia__intro{max-width:70ch}
@@ -386,13 +387,14 @@
   .avis-ia__carte{border:1px solid #d1d5db;border-radius:.75rem;padding:1.5rem;background:#fff;color:#000}.avis-ia__carte h3,.avis-ia__carte p{color:#000}
   .avis-ia__carte h3{margin:0 0 .75rem;font-size:1.1rem}
   .avis-ia__badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700}
+  .avis-ia__affichee{font-weight:700}
   .avis-ia__methode{margin-top:2rem;font-size:.9rem;color:#4b5563}
   .paliers-prix{margin-top:1rem;font-size:.92rem;line-height:1.5}
   .paliers-prix p{margin:.5rem 0}
 </style>
 <section data-nav-section="avis-beta-testeurs-ia" id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
   <h2 id="avis-ia-titre">Avis des bêta-testeurs IA</h2>
-  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 2 décembre 2026. Chaque application affiche sa meilleure note individuelle reçue lors des rondes R1 à R13, avec l'IA qui l'a donnée.</p>
+  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 3 décembre 2026. Chaque application affiche sa note affichée (meilleure moyenne mesurée — règle du cliquet : une note affichée ne baisse jamais) et sa meilleure note individuelle, avec la source de chaque note. Rondes R1 à R29.</p>
   <div class="avis-ia__compteur">
     <p><strong>6 / 100</strong> bêta-testeurs — 6&nbsp;% de l'objectif</p>
     <div class="avis-ia__barre" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="100" aria-label="Bêta-testeurs inscrits : 6 sur 100"><div class="avis-ia__remplissage"></div></div>
@@ -401,30 +403,30 @@
   <ul class="avis-ia__grille" data-avis-ia-grille></ul>
   <noscript>
     <ul class="avis-ia__grille">
-      <li class="avis-ia__carte"><h3>Relay</h3><p>10,0 / 10 — Meilleure note donnée par le testeur Performance (ronde R13)</p></li>
-      <li class="avis-ia__carte"><h3>MarketPulse</h3><p>8,5 / 10 — Meilleure note donnée par le testeur Performance (ronde R13)</p></li>
-      <li class="avis-ia__carte"><h3>Business Ultimum</h3><p>9,0 / 10 — Meilleure note donnée par le testeur Performance (ronde R13)</p></li>
-      <li class="avis-ia__carte"><h3>OMEGA AI</h3><p>8,5 / 10 — Meilleure note donnée par Copilot et Perplexity</p></li>
-      <li class="avis-ia__carte"><h3>Bunkers OS</h3><p>9,0 / 10 — Meilleure note donnée par Perplexity et ChatGPT</p></li>
-      <li class="avis-ia__carte"><h3>WB1</h3><p>10,0 / 10 — Meilleure note donnée par le testeur Performance (ronde R13)</p></li>
+      <li class="avis-ia__carte"><h3>Relay</h3><p class="avis-ia__affichee">Note affichée : 8,0 / 10 — moyenne affichée (cliquet)</p><p>Meilleure note individuelle : 10,0 / 10 — donnée par le testeur Performance (ronde R13)</p></li>
+      <li class="avis-ia__carte"><h3>MarketPulse</h3><p class="avis-ia__affichee">Note affichée : 8,5 / 10 — moyenne affichée (cliquet)</p><p>Meilleure note individuelle : 8,5 / 10 — donnée par le testeur Performance (ronde R13)</p></li>
+      <li class="avis-ia__carte"><h3>Business Ultimum</h3><p class="avis-ia__affichee">Note affichée : 8,4 / 10 — moyenne affichée (cliquet)</p><p>Meilleure note individuelle : 9,0 / 10 — donnée par le testeur Performance (ronde R13)</p></li>
+      <li class="avis-ia__carte"><h3>OMEGA AI</h3><p class="avis-ia__affichee">Note affichée : 8,7 / 10 — moyenne R25 (nouvelle meilleure)</p><p>Meilleure note individuelle : 8,5 / 10 — donnée par Copilot et Perplexity (ronde R6 et R12)</p></li>
+      <li class="avis-ia__carte"><h3>Bunkers OS</h3><p class="avis-ia__affichee">Note affichée : 8,8 / 10 — moyenne affichée (cliquet)</p><p>Meilleure note individuelle : 9,0 / 10 — donnée par Perplexity et ChatGPT (ronde R8)</p></li>
+      <li class="avis-ia__carte"><h3>WB1</h3><p class="avis-ia__affichee">Note affichée : 8,7 / 10 — moyenne affichée (cliquet)</p><p>Meilleure note individuelle : 10,0 / 10 — donnée par le testeur Performance (ronde R13)</p></li>
     </ul>
   </noscript>
-  <p class="avis-ia__methode">Méthodologie : meilleure note individuelle par application sur les rondes R1 à R13. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11, R12 et R13 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). À chaque ronde, si une note individuelle dépasse la meilleure actuelle, la note et l'IA affichées sont mises à jour — une note affichée ne baisse jamais. Rondes R11, R12 et R13, moyennes sur 5 testeurs (ces moyennes ne remplacent pas les meilleures notes ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. Données du 2 décembre 2026.</p>
+  <p class="avis-ia__methode">Méthodologie : note affichée par application = meilleure moyenne mesurée (règle du cliquet : une note affichée ne baisse jamais) ; meilleure note individuelle par application sur les rondes R1 à R13, avec l'IA qui l'a donnée. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R29 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). À chaque ronde, si une note individuelle dépasse la meilleure actuelle, la note et l'IA affichées sont mises à jour. Moyennes mesurées par ronde (ces moyennes ne remplacent pas les notes affichées ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. R25 — OMEGA AI 8,7 ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R26 — OMEGA AI 8,6 ; Relay 7,9 ; MarketPulse 8,4 ; Business Ultimum 8,3 ; Bunkers OS Zeta 8,8 ; WB1 8,6. R27 — OMEGA AI 7,0 ; Relay 7,0 ; MarketPulse 6,8 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,0 ; WB1 7,3. R28 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,2 ; Bunkers OS Zeta 6,9 ; WB1 6,8. R29 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,6. Données du 3 décembre 2026.</p>
 </section>
 <script>
 (function () {
   "use strict";
   var DONNEES = {
-    dateMiseAJour: "2026-12-02",
+    dateMiseAJour: "2026-12-03",
     testeursNotants: ["Copilot", "Gemini", "Muse", "ChatGPT", "Perplexity"],
     testeursSansNote: [],
     applications: [
-      { id: "relay", nom: "Relay", meilleureNote: 10, ia: ["le testeur Performance"], ronde: "R13" },
-      { id: "marketpulse", nom: "MarketPulse", meilleureNote: 8.5, ia: ["le testeur Performance"], ronde: "R13" },
-      { id: "business-ultimum", nom: "Business Ultimum", meilleureNote: 9, ia: ["le testeur Performance"], ronde: "R13" },
-      { id: "omega-ai", nom: "OMEGA AI", meilleureNote: 8.5, ia: ["Copilot", "Perplexity"], ronde: "R6 et R12" },
-      { id: "bunkers-os", nom: "Bunkers OS", meilleureNote: 9, ia: ["Perplexity", "ChatGPT"], ronde: "R8" },
-      { id: "wb1", nom: "WB1", meilleureNote: 10, ia: ["le testeur Performance"], ronde: "R13" }
+      { id: "relay", nom: "Relay", noteAffichee: 8, sourceAffichee: "moyenne affichée (cliquet)", meilleureNote: 10, ia: ["le testeur Performance"], ronde: "R13" },
+      { id: "marketpulse", nom: "MarketPulse", noteAffichee: 8.5, sourceAffichee: "moyenne affichée (cliquet)", meilleureNote: 8.5, ia: ["le testeur Performance"], ronde: "R13" },
+      { id: "business-ultimum", nom: "Business Ultimum", noteAffichee: 8.4, sourceAffichee: "moyenne affichée (cliquet)", meilleureNote: 9, ia: ["le testeur Performance"], ronde: "R13" },
+      { id: "omega-ai", nom: "OMEGA AI", noteAffichee: 8.7, sourceAffichee: "moyenne R25 (nouvelle meilleure)", meilleureNote: 8.5, ia: ["Copilot", "Perplexity"], ronde: "R6 et R12" },
+      { id: "bunkers-os", nom: "Bunkers OS", noteAffichee: 8.8, sourceAffichee: "moyenne affichée (cliquet)", meilleureNote: 9, ia: ["Perplexity", "ChatGPT"], ronde: "R8" },
+      { id: "wb1", nom: "WB1", noteAffichee: 8.7, sourceAffichee: "moyenne affichée (cliquet)", meilleureNote: 10, ia: ["le testeur Performance"], ronde: "R13" }
     ]
   };
   function formaterNote(valeur) {
@@ -443,8 +445,12 @@
     var titre = document.createElement("h3");
     titre.textContent = app.nom;
     carte.appendChild(titre);
+    var affichee = document.createElement("p");
+    affichee.className = "avis-ia__affichee";
+    affichee.textContent = "Note affichée : " + formaterNote(app.noteAffichee) + " / 10 — " + app.sourceAffichee;
+    carte.appendChild(affichee);
     var statut = document.createElement("p");
-    statut.textContent = formaterNote(app.meilleureNote) + " / 10 — Meilleure note donnée par " + formaterIA(app.ia) + " (ronde " + app.ronde + ")";
+    statut.textContent = "Meilleure note individuelle : " + formaterNote(app.meilleureNote) + " / 10 — donnée par " + formaterIA(app.ia) + " (ronde " + app.ronde + ")";
     carte.appendChild(statut);
     grille.appendChild(carte);
   });
