@@ -10,7 +10,7 @@
 <!-- PARTAGE BILINGUE (Steve, 28 nov. 18h49) : le texte de partage (X, WhatsApp, Telegram) suit la langue choisie FR/EN. Facebook/LinkedIn n'acceptent pas de texte dans le lien — leur aperçu vient des balises OG fixes. -->
 <!-- BÊTA-TESTEURS (Steve, 28 nov. 18h42) : 100 places gratuites 1 an par app (Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS, WB1). --> <!-- PROMO BÊTA-TESTEURS (Steve, 28 nov. 21h26) : bloc promo + compteur 0/100 + boîte d'inscription (mailto famesoftwaresupport@gmail.com) sous la carte de chaque app. Compteur à mettre à jour au fur et à mesure des inscriptions ; RETIRER chaque bloc quand son compteur atteint 100/100. Ne pas inventer d'inscrits. -->
 <!-- PORTAIL VIVANT (30 nov. 2026) : valeurs vérifiées dans assets/portal-data.json (verifiedAt 2026-11-30), injectées dans les éléments [data-live] par assets/omega-live.js ; statuts OMEGA AI + cours + joignabilité des sites + chat OMEGA AI (lecture seule). -->
-<!-- LOGOS (30 nov. 2026) : les logos affichés sont les vrais fichiers image du repo (assets/) — vérifiés un par un. Bunkers OS n'a pas de fichier local dans ce repo : son logo affiché est la version ORANGE officielle (thefamecorporation/main/assets/logos/bunkers-os.jpg). -->
+<!-- LOGOS (2 déc. 2026) : les 7 fichiers locaux assets/*-logo n'existaient pas dans ce repo (404) — les logos pointent maintenant vers les fichiers officiels du dépôt thefamecorporation (raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/), vérifiés un par un. Bunkers OS : version ORANGE officielle (bunkers-os.jpg). -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -156,7 +156,7 @@
 </head>
 <body>
 <header>
-  <img class="fs-logo" src="assets/fame-software-logo.png" alt="Fame Software">
+  <img class="fs-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/fame-software.png" alt="Fame Software">
   <div class="logo">FAME <span>SOFTWARE</span></div>
   <p class="tag" data-fr="Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail." data-en="Six apps. One ecosystem. One intelligence: OMEGA AI.">Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail.</p>
   <div class="chip" data-fr="Propulsé par OMEGA AI®" data-en="Powered by OMEGA AI®">Propulsé par OMEGA AI®</div>
@@ -176,7 +176,7 @@
 <main>
   <div class="grid">
     <div class="app-col"> <div class="card relay">
-      <img class="app-logo" src="assets/relay-logo.png" alt="Relay">
+      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/relay-hd-1080.png" alt="Relay">
       <h2>Relay<span>®</span></h2><p class="app-slogan">Every message, every app. One inbox.</p>
       <div class="sub">Unified Inbox</div>
       <div class="version" data-live="version:relay" data-fr="Version 2 · mise à jour le 28 nov. 2026" data-en="Version 2 · updated Nov 28, 2026">Version 2 · mise à jour le 28 nov. 2026</div>
@@ -186,7 +186,7 @@
       <div class="reach" data-reach-url="https://thefamecorporation.github.io/relay/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
 </div><!-- BÊTA-TESTEURS Relay — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-relay"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team" data-en="100 BETA TESTERS — 1 year free on the Team plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team</h3><p class="beta-counter" data-live="beta:relay" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'Relay', 'beta-email-relay', 'beta-thanks-relay')"><input type="email" id="beta-email-relay" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-relay" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col"> <div class="card mp">
-      <img class="app-logo" src="assets/marketpulse-logo.png" alt="MarketPulse">
+      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/marketpulse-hd-1080.png" alt="MarketPulse">
       <h2>MarketPulse<span>®</span></h2><p class="app-slogan">Feel the pulse of every market. Auto-invest for you, safely, with AI confidence.</p>
       <div class="sub">AI-Powered Trading</div>
       <div class="version" data-live="version:marketpulse" data-fr="Version 3 · mise à jour le 28 nov. 2026" data-en="Version 3 · updated Nov 28, 2026">Version 3 · mise à jour le 28 nov. 2026</div>
@@ -196,7 +196,7 @@
       <div class="reach" data-reach-url="https://thefamecorporation.github.io/marketpulse/"><span class="reach-dot"></span><span class="reach-text">Site : vérification…</span></div>
 </div><!-- BÊTA-TESTEURS MarketPulse — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-marketpulse"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business" data-en="100 BETA TESTERS — 1 year free on the Business plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business</h3><p class="beta-counter" data-live="beta:marketpulse" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'MarketPulse', 'beta-email-marketpulse', 'beta-thanks-marketpulse')"><input type="email" id="beta-email-marketpulse" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-marketpulse" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col"> <div class="card bu">
-      <img class="app-logo" src="assets/business-ultimum-logo.png" alt="Business Ultimum">
+      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/business-ultimum-hd-1080.png" alt="Business Ultimum">
       <h2>Business Ultimum<span>®</span></h2><p class="app-slogan">Business Ultimum — Your entire company, run by an expert AI CEO. You stay in charge.</p>
       <div class="sub">Executive Operating System</div>
       <div class="version" data-live="version:business-ultimum" data-fr="Version 5 · mise à jour le 28 nov. 2026" data-en="Version 5 · updated Nov 28, 2026">Version 5 · mise à jour le 28 nov. 2026</div>
@@ -219,7 +219,7 @@
     </div>
     <div class="app-col">
       <div class="card wb1">
-        <img class="app-logo" src="assets/wb1-logo.jpg" alt="WB1">
+        <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/wb1.jpg" alt="WB1">
         <h2>WB1</h2><p class="app-slogan">Banking that pays you back. 100% of profits go to our members, daily.</p>
         <div class="sub" data-fr="Banque électronique mondiale" data-en="World electronic bank">Banque électronique mondiale</div>
         <div class="version" data-live="version:wb1" data-fr="Nouveau · ajouté le 29 nov. 2026" data-en="New · added Nov 29, 2026">Nouveau · ajouté le 29 nov. 2026</div>
@@ -231,7 +231,7 @@
       </div><!-- BÊTA-TESTEURS WB1 — COMPTEUR : 1/100 au 30 nov. 2026. Mettre à jour le compteur au fur et à mesure des inscriptions. RETIRER CE BLOC quand le compteur atteint 100/100. Ne pas inventer d'inscrits. --><div class="beta-promo" id="beta-wb1"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit" data-en="100 BETA TESTERS — 1 year free">100 BÊTA-TESTEURS — 1 an gratuit</h3><p class="beta-counter" data-live="beta:wb1" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'WB1', 'beta-email-wb1', 'beta-thanks-wb1')"><input type="email" id="beta-email-wb1" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-wb1" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div>
     </div>
     <div class="app-col"> <div class="card omega">
-      <img class="app-logo" src="assets/omega-ai-logo.png" alt="OMEGA AI">
+      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/omega-ai-hd-1080.png" alt="OMEGA AI">
       <h2>OMEGA AI<span>®</span></h2><p class="app-slogan">Ask anything. Create everything.</p>
       <div class="sub">AI Console</div>
       <div class="version" data-live="version:omega-ai" data-fr="Version 1 · mise à jour le 28 nov. 2026" data-en="Version 1 · updated Nov 28, 2026">Version 1 · mise à jour le 28 nov. 2026</div>
@@ -411,7 +411,7 @@
 <!-- Fin — Section « Accès VIP » -->
 </main>
 <footer>
-  <img class="tfc-logo" src="assets/the-fame-corporation-logo.png" alt="The Fame Corporation">
+  <img class="tfc-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/the-fame-corporation.jpg" alt="The Fame Corporation">
   <p>Created by Fame Software, a division of The Fame Corporation.</p>
   <p><span data-fr="Paiements par" data-en="Payments via">Paiements par</span> PayPal <span data-fr="ou par paiement de facture : KOHO FINANCIAL — compte 101513268" data-en="or by bill payment: KOHO FINANCIAL — account 101513268">ou par paiement de facture : KOHO FINANCIAL — compte 101513268</span> · <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p>
   <p class="updated" id="last-updated" data-live="updated" data-fr="Dernière mise à jour : 30 nov. 2026 — données vérifiées le 30 nov. 2026" data-en="Last updated: Nov 30, 2026 — data verified Nov 30, 2026">Dernière mise à jour : 30 nov. 2026 — données vérifiées le 30 nov. 2026</p>
