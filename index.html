@@ -9,7 +9,7 @@
 <!-- PARTAGE (Steve, 28 nov. 18h35) : boutons de partage (Facebook, X, WhatsApp, Telegram, LinkedIn) + Copier le lien. URL partagée = adresse GitHub Pages (à passer à famesoftware.is-a.dev après la fusion de la PR is-a.dev). -->
 <!-- PARTAGE BILINGUE (Steve, 28 nov. 18h49) : le texte de partage (X, WhatsApp, Telegram) suit la langue choisie FR/EN. Facebook/LinkedIn n'acceptent pas de texte dans le lien — leur aperçu vient des balises OG fixes. -->
  
-<!-- PORTAIL VIVANT (30 nov. 2026) : valeurs vérifiées dans assets/portal-data.json (verifiedAt 2026-11-30), injectées dans les éléments [data-live] par assets/omega-live.js ; statuts OMEGA AI + cours + joignabilité des sites + chat OMEGA AI (lecture seule). -->
+<!-- PORTAIL VIVANT (30 nov. 2026 ; mention corrigée 3 déc. 2026 — l'ancien libellé citait un fichier d'actifs inexistant comme source des valeurs : les valeurs sont affichées dans la page, et les statuts OMEGA AI + cours + joignabilité des sites + chat OMEGA AI (lecture seule) sont injectés dans les éléments [data-live] par assets/omega-live.js via l'API fame-server). -->
 <!-- LOGOS (2 déc. 2026) : les 7 fichiers locaux assets/*-logo n'existaient pas dans ce repo (404) — les logos pointent maintenant vers les fichiers officiels du dépôt thefamecorporation (raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/), vérifiés un par un. Bunkers OS : version ORANGE officielle (bunkers-os.jpg). -->
 <html lang="fr">
 <head>
@@ -271,7 +271,7 @@
 <main>
   <div data-nav-section="applications" class="grid">
     <div class="app-col"> <div class="card relay">
-      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/relay-hd-1080.png" alt="Relay">
+      <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/relay-hd-1080.png" alt="Relay">
       <h2>Relay<span>®</span></h2><p class="app-slogan">Every message, every app. One inbox.</p>
       <div class="sub">Unified Inbox</div>
       <div class="version" data-live="version:relay" data-fr="Version 2 · mise à jour le 28 nov. 2026" data-en="Version 2 · updated Nov 28, 2026">Version 2 · mise à jour le 28 nov. 2026</div>
@@ -281,7 +281,7 @@
       <div class="reach" data-reach-url="https://thefamecorporation.github.io/relay/"><span class="reach-dot"></span><span class="reach-text">Site : …</span></div>
 </div><div class="beta-promo" id="beta-relay"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team" data-en="100 BETA TESTERS — 1 year free on the Team plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Team</h3><p class="beta-counter" data-live="beta:relay" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'Relay', 'beta-email-relay', 'beta-thanks-relay')"><input type="email" id="beta-email-relay" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-relay" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col"> <div class="card omega">
-      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/omega-ai-hd-1080.png" alt="OMEGA AI">
+      <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/omega-ai-hd-1080.png" alt="OMEGA AI">
       <h2>OMEGA AI<span>®</span></h2><p class="app-slogan">Assistant IA — questions via ALPHA, paroles en direct.</p>
       <div class="sub">AI Console</div>
       <div class="version" data-live="version:omega-ai" data-fr="Version 1 · mise à jour le 28 nov. 2026" data-en="Version 1 · updated Nov 28, 2026">Version 1 · mise à jour le 28 nov. 2026</div>
@@ -298,7 +298,7 @@
       <div class="reach" data-reach-url="https://thefamecorporation.github.io/omega-ai/"><span class="reach-dot"></span><span class="reach-text">Site : …</span></div>
 </div><div class="beta-promo" id="beta-omega-ai"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit, accès complet" data-en="100 BETA TESTERS — 1 year free, full access">100 BÊTA-TESTEURS — 1 an gratuit, accès complet</h3><p class="beta-counter" data-live="beta:omega-ai" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'OMEGA AI', 'beta-email-omega-ai', 'beta-thanks-omega-ai')"><input type="email" id="beta-email-omega-ai" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-omega-ai" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col"> <div class="card mp">
-      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/marketpulse-hd-1080.png" alt="MarketPulse">
+      <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/marketpulse-hd-1080.png" alt="MarketPulse">
       <h2>MarketPulse<span>®</span></h2><p class="app-slogan">Feel the pulse of every market. Suivi, alertes et propositions IA — auto-invest à venir.</p>
       <div class="sub">AI-Powered Trading</div>
       <div class="version" data-live="version:marketpulse" data-fr="Version 3 · mise à jour le 28 nov. 2026" data-en="Version 3 · updated Nov 28, 2026">Version 3 · mise à jour le 28 nov. 2026</div>
@@ -308,7 +308,7 @@
       <div class="reach" data-reach-url="https://thefamecorporation.github.io/marketpulse/"><span class="reach-dot"></span><span class="reach-text">Site : …</span></div>
 </div><div class="beta-promo" id="beta-marketpulse"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business" data-en="100 BETA TESTERS — 1 year free on the Business plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Business</h3><p class="beta-counter" data-live="beta:marketpulse" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'MarketPulse', 'beta-email-marketpulse', 'beta-thanks-marketpulse')"><input type="email" id="beta-email-marketpulse" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-marketpulse" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col"> <div class="card bu">
-      <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/business-ultimum-hd-1080.png" alt="Business Ultimum">
+      <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/business-ultimum-hd-1080.png" alt="Business Ultimum">
       <h2>Business Ultimum<span>®</span></h2><p class="app-slogan">Business Ultimum — Your entire company, run by an expert AI CEO. You stay in charge.</p>
       <div class="sub">Executive Operating System</div>
       <div class="version" data-live="version:business-ultimum" data-fr="Version 5 · mise à jour le 28 nov. 2026" data-en="Version 5 · updated Nov 28, 2026">Version 5 · mise à jour le 28 nov. 2026</div>
@@ -319,7 +319,7 @@
 </div><div class="beta-promo" id="beta-business-ultimum"><h3 data-fr="100 BÊTA-TESTEURS — 1 an gratuit sur le plan Enterprise" data-en="100 BETA TESTERS — 1 year free on the Enterprise plan">100 BÊTA-TESTEURS — 1 an gratuit sur le plan Enterprise</h3><p class="beta-counter" data-live="beta:business-ultimum" data-fr="1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026" data-en="1/100 registered — 99 places available — verified Nov 30, 2026">1/100 inscrits — 99 places disponibles — vérifié le 30 nov. 2026</p><form onsubmit="return signupBeta(event, 'Business Ultimum', 'beta-email-business-ultimum', 'beta-thanks-business-ultimum')"><input type="email" id="beta-email-business-ultimum" placeholder="Votre courriel" aria-label="Votre courriel" required><button type="submit" data-fr="Je m'inscris" data-en="Sign me up">Je m'inscris</button></form><p class="beta-thanks" id="beta-thanks-business-ultimum" data-fr="Merci ! Votre demande a été envoyée — vous recevrez une confirmation." data-en="Thank you! Your request has been sent — you will receive a confirmation.">Merci ! Votre demande a été envoyée — vous recevrez une confirmation.</p><p class="beta-alt"><span data-fr="ou écrivez directement à" data-en="or write directly to">ou écrivez directement à</span> <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p></div></div>
     <div class="app-col">
       <div class="card bunkers">
-        <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/bunkers-os.jpg" alt="Bunkers OS">
+        <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/bunkers-os.jpg" alt="Bunkers OS">
         <h2>Bunkers <span>OS</span></h2><p class="app-slogan">The most secure browser OS on the market. Total security for your information. Banks, governments, businesses: they should all use it.</p>
         <div class="sub">Secure Sovereign Node</div>
         <div class="version" data-live="version:bunkers-os" data-fr="Version 9 · mise à jour le 29 nov. 2026" data-en="Version 9 · updated Nov 29, 2026">Version 9 · mise à jour le 29 nov. 2026</div>
@@ -331,7 +331,7 @@
     </div>
     <div class="app-col">
       <div class="card wb1">
-        <img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/wb1.jpg" alt="WB1">
+        <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/wb1.jpg" alt="WB1">
         <h2>WB1</h2><p class="app-slogan">Banking that pays you back — redistribution du surplus réel, quand WB1 opérera pour vrai.</p>
         <div class="sub" data-fr="Banque électronique mondiale — en préparation" data-en="World electronic bank — in preparation">Banque électronique mondiale — en préparation</div>
         <div class="version" data-live="version:wb1" data-fr="Nouveau · ajouté le 29 nov. 2026" data-en="New · added Nov 29, 2026">Nouveau · ajouté le 29 nov. 2026</div>
@@ -974,7 +974,7 @@
 </section>
 
 <footer>
-  <img class="tfc-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/the-fame-corporation.jpg" alt="The Fame Corporation">
+  <img loading="lazy" class="tfc-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/the-fame-corporation.jpg" alt="The Fame Corporation">
   <p>Created by Fame Software, a division of <a href="https://thefamecorporation.github.io/thefamecorporation/">The Fame Corporation</a>.</p>
   <p><span data-fr="Paiements par" data-en="Payments via">Paiements par</span> PayPal <span data-fr="ou par paiement de facture : KOHO FINANCIAL — compte 101513268" data-en="or by bill payment: KOHO FINANCIAL — account 101513268">ou par paiement de facture : KOHO FINANCIAL — compte 101513268</span> · <a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p>
   <p class="updated last-update" id="last-updated" data-live="updated"><span data-fr="Dernière mise à jour : " data-en="Last update: ">Dernière mise à jour : </span><span id="last-update-date" data-last-update="2026-12-03"></span></p>
@@ -991,9 +991,10 @@
   function adsPlay(lang){var v=document.getElementById('ads-video-'+lang);if(!v)return;var list=lang==='fr'?ADS_FR:ADS_EN;if(v.getAttribute('src')!==list[adsIdx[lang]]){v.src=list[adsIdx[lang]];}adsLabel(lang);var pr=v.play();if(pr&&pr.catch){pr.catch(function(){});}}
   function adsNext(lang){adsIdx[lang]=(adsIdx[lang]+1)%ADS_TITLES.length;adsPlay(lang);}
   function setAdsBox(l){var fr=document.getElementById('ads-box-fr'),en=document.getElementById('ads-box-en');if(!fr||!en)return;var showFr=l!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var vFr=document.getElementById('ads-video-fr'),vEn=document.getElementById('ads-video-en');if(showFr){if(vEn){vEn.pause();}adsPlay('fr');}else{if(vFr){vFr.pause();}adsPlay('en');}}
+  function setLangText(e, v) { if (v == null) return; var kids = [], i, j, n; for (i = 0; i < e.childNodes.length; i++) { if (e.childNodes[i].nodeType === 1) kids.push(e.childNodes[i]); } if (!kids.length) { e.textContent = v; return; } var parts = [], rest = v, ok = true; for (i = 0; i < kids.length; i++) { var ct = kids[i].textContent; var idx = rest.indexOf(ct); if (idx < 0) { ok = false; break; } parts.push(rest.slice(0, idx)); rest = rest.slice(idx + ct.length); } if (!ok) return; parts.push(rest); var seg = 0, used = false; for (j = 0; j < e.childNodes.length; j++) { n = e.childNodes[j]; if (n.nodeType === 1) { seg++; used = false; } else if (n.nodeType === 3) { if (n.nodeValue.trim() === '') { /* blanc de mise en forme : intact */ } else if (!used && seg < parts.length) { n.nodeValue = parts[seg]; used = true; } else { n.nodeValue = ''; } } } }
   function setLang(l) {
     document.querySelectorAll('[data-fr]').forEach(function (el) {
-      el.textContent = el.getAttribute(l === 'fr' ? 'data-fr' : 'data-en');
+      setLangText(el, el.getAttribute(l === 'fr' ? 'data-fr' : 'data-en'));
     });
     document.documentElement.lang = l;
     document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
