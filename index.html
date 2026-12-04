@@ -30,6 +30,8 @@
 <meta name="twitter:description" content="Fame Software — Six applications. Un seul écosystème. Une seule intelligence : OMEGA AI.">
 <meta name="twitter:image" content="https://thefamecorporation.github.io/famesoftware/assets/og-fame-software-6-apps.jpg">
 <style>
+  .skip-link{position:absolute;top:0;left:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;z-index:100}
+  .skip-link:focus{width:auto;height:auto;margin:0;padding:10px 16px;overflow:visible;clip:auto;clip-path:none;background:#2563eb;color:#fff}
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #070b16; color: #eef2ff; line-height: 1.6; background-image: linear-gradient(rgba(90,130,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(90,130,255,.06) 1px, transparent 1px); background-size: 48px 48px; }
@@ -222,6 +224,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- Navigation par sections : bouton menu + panneau latéral (ajout 2026-12-03) -->
 <button type="button" id="fsnav-btn" class="fsnav-btn" aria-expanded="false" aria-controls="fsnav-panel"><span class="fsnav-bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-fr="Menu" data-en="Menu">Menu</span></button>
 <nav id="fsnav-panel" class="fsnav-panel" aria-label="Sections du site"><div class="fsnav-title" data-fr="Sections" data-en="Sections">Sections</div><ul>
@@ -250,7 +253,7 @@
 <div id="fsnav-overlay" class="fsnav-overlay" aria-hidden="true"></div>
 
 <header>
-  <img class="fs-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/fame-software.png" alt="Fame Software">
+  <img loading="lazy" class="fs-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/fame-software.png" alt="Fame Software">
   <div class="logo">FAME <span>SOFTWARE</span></div>
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Fame Software — Six applications. Un seul écosystème.</h1>
   <p class="tag" data-fr="Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail." data-en="Six apps. One ecosystem. One intelligence: OMEGA AI.">Six applications. Un seul écosystème. Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1 réunis dans un seul portail.</p>
@@ -268,7 +271,7 @@
   <span class="ticker-item"><span class="q-label">EUR/USD</span> <span class="q-value" data-quote="eurusd">…</span> <span class="q-change" data-change="eurusd"></span></span>
   <span class="ticker-source" id="quotes-source">Cours : chargement…</span>
 </div>
-<main>
+<main id="contenu">
   <div data-nav-section="applications" class="grid">
     <div class="app-col"> <div class="card relay">
       <img loading="lazy" class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/relay-hd-1080.png" alt="Relay">
@@ -396,11 +399,11 @@
     </div>
   </section>
 <!-- Début — Section « Avis des bêta-testeurs IA » — 3 déc. 2026 -->
-<!-- Données : note affichée (meilleure moyenne, cliquet) + meilleure note individuelle par application, rondes R1 à R34. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R31 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). R32 à R34 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Portails). Moyennes mesurées R25–R34 ajoutées le 3 déc. 2026. -->
+<!-- Données : note affichée (meilleure moyenne, cliquet) + meilleure note individuelle par application, rondes R1 à R35. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R31 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). R32 à R35 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Portails). Moyennes mesurées R25–R35 ajoutées le 3 déc. 2026. -->
 <!-- Règle de Steve (1er déc. 13:23) : chaque application affiche sa MEILLEURE note individuelle + seulement l'IA qui l'a donnée. -->
 <!-- Règle durable (3 déc. 2026) : chaque application affiche aussi sa NOTE AFFICHÉE (meilleure moyenne mesurée, cliquet : une note affichée ne baisse jamais) avec sa source (ronde). Une meilleure note n'est jamais présentée comme une moyenne. -->
 <!-- Règle durable (décision de Steve, 3 déc. 2026) : les meilleures notes individuelles affichées sont figées (période bêta initiale R1–R13) ; une note individuelle mesurée ensuite, même plus haute, ne les remplace pas. Toutes les notes individuelles ≥ 8,0 sont listées dans le bloc « Toutes les notes individuelles ≥ 8,0 / 10 », jamais présentées comme des moyennes. -->
-<!-- Meilleures notes individuelles (cliquet) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). Notes affichées (moyennes, cliquet) : OMEGA AI 8,7 — moyenne R25 (cliquet) ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R25–R34 : moyennes mesurées — affichées inchangées (cliquet). -->
+<!-- Meilleures notes individuelles (cliquet) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). Notes affichées (moyennes, cliquet) : OMEGA AI 8,7 — moyenne R25 (cliquet) ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R25–R35 : moyennes mesurées — affichées inchangées (cliquet). -->
 <style>
   .avis-ia{max-width:1100px;margin:2rem auto;padding:2rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
   .avis-ia__intro{max-width:70ch}
@@ -425,7 +428,7 @@
 </style>
 <section data-nav-section="avis-beta-testeurs-ia" id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
   <h2 id="avis-ia-titre">Avis des bêta-testeurs IA</h2>
-  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 3 décembre 2026. Chaque application affiche sa note affichée (meilleure moyenne mesurée — règle du cliquet : une note affichée ne baisse jamais) et sa meilleure note individuelle, avec la source de chaque note. Rondes R1 à R34.</p>
+  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 3 décembre 2026. Chaque application affiche sa note affichée (meilleure moyenne mesurée — règle du cliquet : une note affichée ne baisse jamais) et sa meilleure note individuelle, avec la source de chaque note. Rondes R1 à R35.</p>
   <div class="avis-ia__compteur">
     <p><strong>6 / 100</strong> bêta-testeurs — 6&nbsp;% de l'objectif</p>
     <div class="avis-ia__barre" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="100" aria-label="Bêta-testeurs inscrits : 6 sur 100"><div class="avis-ia__remplissage"></div></div>
@@ -443,9 +446,9 @@
     </ul>
   </noscript>
 <div class="avis-ia__toutes-notes">
-<h3>Toutes les notes individuelles &ge; 8,0 / 10 (R1&ndash;R34)</h3>
-<p>291 notes individuelles &ge; 8,0 / 10, toutes rondes confondues (Relay 48 &middot; MarketPulse 46 &middot; Business Ultimum 52 &middot; OMEGA AI 54 &middot; Bunkers OS 47 &middot; WB1 44). Ce sont des notes individuelles donn&eacute;es par un seul testeur &agrave; une ronde pr&eacute;cise &mdash; jamais des moyennes.</p>
-<h4>Relay &mdash; 48 notes &ge; 8,0 / 10</h4>
+<h3>Toutes les notes individuelles &ge; 8,0 / 10 (R1&ndash;R35)</h3>
+<p>296 notes individuelles &ge; 8,0 / 10, toutes rondes confondues (Relay 49 &middot; MarketPulse 47 &middot; Business Ultimum 52 &middot; OMEGA AI 56 &middot; Bunkers OS 47 &middot; WB1 45). Ce sont des notes individuelles donn&eacute;es par un seul testeur &agrave; une ronde pr&eacute;cise &mdash; jamais des moyennes.</p>
+<h4>Relay &mdash; 49 notes &ge; 8,0 / 10</h4>
 <table>
 <thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
 <tbody>
@@ -497,8 +500,9 @@
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R33</td></tr>
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
 <tr><td>8,0 / 10</td><td>Performance</td><td>R34</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R35</td></tr>
 </tbody></table>
-<h4>MarketPulse &mdash; 46 notes &ge; 8,0 / 10</h4>
+<h4>MarketPulse &mdash; 47 notes &ge; 8,0 / 10</h4>
 <table>
 <thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
 <tbody>
@@ -548,6 +552,7 @@
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R26</td></tr>
 <tr><td>8,0 / 10</td><td>Valeur</td><td>R26</td></tr>
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R35</td></tr>
 </tbody></table>
 <h4>Business Ultimum &mdash; 52 notes &ge; 8,0 / 10</h4>
 <table>
@@ -606,7 +611,7 @@
 <tr><td>8,0 / 10</td><td>Performance</td><td>R29</td></tr>
 <tr><td>8,0 / 10</td><td>Performance</td><td>R30</td></tr>
 </tbody></table>
-<h4>OMEGA AI &mdash; 54 notes &ge; 8,0 / 10</h4>
+<h4>OMEGA AI &mdash; 56 notes &ge; 8,0 / 10</h4>
 <table>
 <thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
 <tbody>
@@ -656,6 +661,7 @@
 <tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
 <tr><td>8,3 / 10</td><td>UX</td><td>R33</td></tr>
 <tr><td>8,3 / 10</td><td>Portails</td><td>R33</td></tr>
+<tr><td>8,1 / 10</td><td>Fonctionnalités</td><td>R35</td></tr>
 <tr><td>8,0 / 10</td><td>UX</td><td>R20</td></tr>
 <tr><td>8,0 / 10</td><td>Performance</td><td>R20</td></tr>
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R20</td></tr>
@@ -664,6 +670,7 @@
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R32</td></tr>
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R33</td></tr>
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R34</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R35</td></tr>
 </tbody></table>
 <h4>Bunkers OS &mdash; 47 notes &ge; 8,0 / 10</h4>
 <table>
@@ -717,7 +724,7 @@
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R21</td></tr>
 <tr><td>8,0 / 10</td><td>Valeur</td><td>R23</td></tr>
 </tbody></table>
-<h4>WB1 &mdash; 44 notes &ge; 8,0 / 10</h4>
+<h4>WB1 &mdash; 45 notes &ge; 8,0 / 10</h4>
 <table>
 <thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
 <tbody>
@@ -745,6 +752,7 @@
 <tr><td>8,4 / 10</td><td>UX</td><td>R26</td></tr>
 <tr><td>8,4 / 10</td><td>UX</td><td>R27</td></tr>
 <tr><td>8,4 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,1 / 10</td><td>Sécurité</td><td>R35</td></tr>
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R21</td></tr>
 <tr><td>8,0 / 10</td><td>UX</td><td>R22</td></tr>
 <tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
@@ -767,7 +775,7 @@
 <tr><td>8,0 / 10</td><td>Sécurité</td><td>R34</td></tr>
 </tbody></table>
 </div>
-  <p class="avis-ia__methode">Méthodologie : note affichée par application = meilleure moyenne mesurée (règle du cliquet : une note affichée ne baisse jamais) ; meilleure note individuelle par application sur les rondes R1 à R13, avec l'IA qui l'a donnée. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R31 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur) ; R32 à R34 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Portails). Meilleure note individuelle : référence figée de la période bêta initiale (R1–R13, décision de Steve du 3 décembre 2026) — une note individuelle mesurée ensuite, même plus haute, ne la remplace pas ; toutes les notes individuelles ≥ 8,0 / 10 sont listées ci-dessus, chacune avec son testeur et sa ronde, et ne sont jamais des moyennes. R1–R15 : seuls les meilleurs scores de chaque application sont conservés (rapports détaillés non archivés). Réserve de méthode R32 : les testeurs Utilisabilité, Performance et Portails ont repris les notes affichées au lieu de noter leur angle — leurs notes R32 sont listées telles que rapportées en R32. Moyennes mesurées par ronde (ces moyennes ne remplacent pas les notes affichées ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. R25 — OMEGA AI 8,7 ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R26 — OMEGA AI 8,6 ; Relay 7,9 ; MarketPulse 8,4 ; Business Ultimum 8,3 ; Bunkers OS Zeta 8,8 ; WB1 8,6. R27 — OMEGA AI 7,0 ; Relay 7,0 ; MarketPulse 6,8 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,0 ; WB1 7,3. R28 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,2 ; Bunkers OS Zeta 6,9 ; WB1 6,8. R29 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,6. R30 — OMEGA AI 7,0 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,7. R31 — OMEGA AI 6,8 ; Relay 6,7 ; MarketPulse 6,6 ; Business Ultimum 7,1 ; Bunkers OS Zeta 6,8 ; WB1 6,6. R32 — OMEGA AI 8,6 ; Relay 8,0 ; MarketPulse 8,3 ; Business Ultimum 8,0 ; Bunkers OS Zeta 8,3 ; WB1 8,3. R33 — OMEGA AI 7,9 ; Relay 7,8 ; MarketPulse 7,8 ; Business Ultimum 7,3 ; Bunkers OS Zeta 7,6 ; WB1 7,6. R34 — OMEGA AI 7,9 ; Relay 7,7 ; MarketPulse 7,7 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,6 ; WB1 7,6. Données du 3 décembre 2026.</p>
+  <p class="avis-ia__methode">Méthodologie : note affichée par application = meilleure moyenne mesurée (règle du cliquet : une note affichée ne baisse jamais) ; meilleure note individuelle par application sur les rondes R1 à R13, avec l'IA qui l'a donnée. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R31 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur) ; R32 à R35 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Portails). Meilleure note individuelle : référence figée de la période bêta initiale (R1–R13, décision de Steve du 3 décembre 2026) — une note individuelle mesurée ensuite, même plus haute, ne la remplace pas ; toutes les notes individuelles ≥ 8,0 / 10 sont listées ci-dessus, chacune avec son testeur et sa ronde, et ne sont jamais des moyennes. R1–R15 : seuls les meilleurs scores de chaque application sont conservés (rapports détaillés non archivés). Réserve de méthode R32 : les testeurs Utilisabilité, Performance et Portails ont repris les notes affichées au lieu de noter leur angle — leurs notes R32 sont listées telles que rapportées en R32. Moyennes mesurées par ronde (ces moyennes ne remplacent pas les notes affichées ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. R25 — OMEGA AI 8,7 ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R26 — OMEGA AI 8,6 ; Relay 7,9 ; MarketPulse 8,4 ; Business Ultimum 8,3 ; Bunkers OS Zeta 8,8 ; WB1 8,6. R27 — OMEGA AI 7,0 ; Relay 7,0 ; MarketPulse 6,8 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,0 ; WB1 7,3. R28 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,2 ; Bunkers OS Zeta 6,9 ; WB1 6,8. R29 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,6. R30 — OMEGA AI 7,0 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,7. R31 — OMEGA AI 6,8 ; Relay 6,7 ; MarketPulse 6,6 ; Business Ultimum 7,1 ; Bunkers OS Zeta 6,8 ; WB1 6,6. R32 — OMEGA AI 8,6 ; Relay 8,0 ; MarketPulse 8,3 ; Business Ultimum 8,0 ; Bunkers OS Zeta 8,3 ; WB1 8,3. R33 — OMEGA AI 7,9 ; Relay 7,8 ; MarketPulse 7,8 ; Business Ultimum 7,3 ; Bunkers OS Zeta 7,6 ; WB1 7,6. R34 — OMEGA AI 7,9 ; Relay 7,7 ; MarketPulse 7,7 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,6 ; WB1 7,6. R35 — OMEGA AI 7,9 ; Relay 7,7 ; MarketPulse 7,8 ; Business Ultimum 7,5 ; Bunkers OS Zeta 7,6 ; WB1 7,8. Données du 3 décembre 2026.</p>
 </section>
 <script>
 (function () {
@@ -862,13 +870,13 @@
   <div class="ads-grid">
     <div id="ads-box-fr">
       <h3>Français</h3>
-      <div class="sound-wrap"><video id="ads-video-fr" src="assets/videos/relay-fr.mp4" muted autoplay playsinline controls preload="metadata" onended="adsNext('fr')"></video><button class="sound-toggle" data-sound-for="ads-video-fr" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button></div>
+      <div class="sound-wrap"><video id="ads-video-fr" muted playsinline controls preload="none" onended="adsNext('fr')"></video><button class="sound-toggle" data-sound-for="ads-video-fr" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button></div>
       <p class="ads-now" id="ads-now-fr">En cours : Relay</p>
       <p class="ads-list">Relay · MarketPulse · Business Ultimum · OMEGA AI · Bunkers OS Zeta · WB1</p>
     </div>
     <div id="ads-box-en" style="display:none">
       <h3>English</h3>
-      <div class="sound-wrap"><video id="ads-video-en" muted autoplay playsinline controls preload="metadata" onended="adsNext('en')"></video><button class="sound-toggle" data-sound-for="ads-video-en" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button></div>
+      <div class="sound-wrap"><video id="ads-video-en" muted playsinline controls preload="none" onended="adsNext('en')"></video><button class="sound-toggle" data-sound-for="ads-video-en" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button></div>
       <p class="ads-now" id="ads-now-en">Now playing: Relay</p>
       <p class="ads-list">Relay · MarketPulse · Business Ultimum · OMEGA AI · Bunkers OS Zeta · WB1</p>
     </div>
@@ -989,8 +997,10 @@
   var adsIdx={fr:0,en:0};
   function adsLabel(lang){var el=document.getElementById('ads-now-'+lang);if(el){el.textContent=(lang==='fr'?'En cours : ':'Now playing: ')+ADS_TITLES[adsIdx[lang]];}}
   function adsPlay(lang){var v=document.getElementById('ads-video-'+lang);if(!v)return;var list=lang==='fr'?ADS_FR:ADS_EN;if(v.getAttribute('src')!==list[adsIdx[lang]]){v.src=list[adsIdx[lang]];}adsLabel(lang);var pr=v.play();if(pr&&pr.catch){pr.catch(function(){});}}
+  /* R35 : lecture au clic — prépare la source sans lancer la lecture (preload="none") ; adsPlay ne sert plus qu'à enchaîner après un lancement par l'utilisateur. */
+  function adsLoad(lang){var v=document.getElementById('ads-video-'+lang);if(!v)return;var list=lang==='fr'?ADS_FR:ADS_EN;if(v.getAttribute('src')!==list[adsIdx[lang]]){v.src=list[adsIdx[lang]];}adsLabel(lang);}
   function adsNext(lang){adsIdx[lang]=(adsIdx[lang]+1)%ADS_TITLES.length;adsPlay(lang);}
-  function setAdsBox(l){var fr=document.getElementById('ads-box-fr'),en=document.getElementById('ads-box-en');if(!fr||!en)return;var showFr=l!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var vFr=document.getElementById('ads-video-fr'),vEn=document.getElementById('ads-video-en');if(showFr){if(vEn){vEn.pause();}adsPlay('fr');}else{if(vFr){vFr.pause();}adsPlay('en');}}
+  function setAdsBox(l){var fr=document.getElementById('ads-box-fr'),en=document.getElementById('ads-box-en');if(!fr||!en)return;var showFr=l!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var vFr=document.getElementById('ads-video-fr'),vEn=document.getElementById('ads-video-en');if(showFr){if(vEn){vEn.pause();}adsLoad('fr');}else{if(vFr){vFr.pause();}adsLoad('en');}}
   function setLangText(e, v) { if (v == null) return; var kids = [], i, j, n; for (i = 0; i < e.childNodes.length; i++) { if (e.childNodes[i].nodeType === 1) kids.push(e.childNodes[i]); } if (!kids.length) { e.textContent = v; return; } var parts = [], rest = v, ok = true; for (i = 0; i < kids.length; i++) { var ct = kids[i].textContent; var idx = rest.indexOf(ct); if (idx < 0) { ok = false; break; } parts.push(rest.slice(0, idx)); rest = rest.slice(idx + ct.length); } if (!ok) return; parts.push(rest); var seg = 0, used = false; for (j = 0; j < e.childNodes.length; j++) { n = e.childNodes[j]; if (n.nodeType === 1) { seg++; used = false; } else if (n.nodeType === 3) { if (n.nodeValue.trim() === '') { /* blanc de mise en forme : intact */ } else if (!used && seg < parts.length) { n.nodeValue = parts[seg]; used = true; } else { n.nodeValue = ''; } } } }
   function setLang(l) {
     document.querySelectorAll('[data-fr]').forEach(function (el) {
