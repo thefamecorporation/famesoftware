@@ -1,0 +1,82 @@
+{
+  "id": "famesoftware",
+  "name": "Fame Software",
+  "category": "portail",
+  "url": "https://thefamecorporation.github.io/famesoftware/",
+  "tagline": {
+    "fr": "Les 6 applications Fame Software",
+    "en": "The 6 Fame Software apps"
+  },
+  "status": "en ligne",
+  "updatedAt": "2026-12-08T02:41:37Z",
+  "source": "Page en ligne vérifiée 8 déc. 2026 ; prix vérifiés déc. 2026",
+  "prices": [
+    {
+      "label": "Relay — Solo",
+      "price": "4,99 $/mois"
+    },
+    {
+      "label": "Relay — Pro",
+      "price": "9,99 $/mois"
+    },
+    {
+      "label": "Relay — Team",
+      "price": "19,50 $/mois"
+    },
+    {
+      "label": "OMEGA AI — Pro",
+      "price": "1,99 $/mois"
+    },
+    {
+      "label": "OMEGA AI — Chansons",
+      "price": "0,19 $/min — À VENIR"
+    },
+    {
+      "label": "OMEGA AI — Vidéo",
+      "price": "0,99 $/min — À VENIR"
+    },
+    {
+      "label": "MarketPulse — Premium",
+      "price": "14,50 $"
+    },
+    {
+      "label": "MarketPulse — Business",
+      "price": "39,50 $"
+    },
+    {
+      "label": "Business Ultimum — Executive",
+      "price": "149 $ US/mois"
+    },
+    {
+      "label": "Business Ultimum — Enterprise",
+      "price": "499 $ US/mois"
+    },
+    {
+      "label": "Bunkers OS — Licence à vie",
+      "price": "99,79 $ US"
+    },
+    {
+      "label": "WB1 — Personnel",
+      "price": "4,99 $ CA/mois"
+    },
+    {
+      "label": "WB1 — Entreprise",
+      "price": "19,99 $ CA/mois"
+    },
+    {
+      "label": "WB1 — Premium",
+      "price": "24,99 $ CA/mois"
+    }
+  ],
+  "releases": [],
+  "counts": {
+    "applications": 6
+  },
+  "links": {
+    "omega-ai": "https://thefamecorporation.github.io/omega-ai/",
+    "relay": "https://thefamecorporation.github.io/relay/"
+  },
+  "generatedAt": "2026-12-08T03:15:00-05:00",
+  "dataPath": "assets/js/site-data.json",
+  "repo": "thefamecorporation/famesoftware"
+}
