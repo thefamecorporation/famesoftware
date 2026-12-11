@@ -1,7 +1,7 @@
 {
  "product": "Protocol Bunker v4 — Android companion",
- "version": "1.2 Ultimum",
- "status": "Ultimum protection release; OMEGA AI approval gate before launch push",
+ "version": "1.2.1 Ultimum (free family demo access)",
+ "status": "v1.2.1 staging; OMEGA AI approval gate before launch push; not pushed",
  "tested_on": "Steve personal Samsung A07",
  "public_tests": {
   "v0.5": "512/512, 0 defects",
@@ -26,12 +26,14 @@
    "GROK": "9.2/10",
    "MUSE": "9.5/10"
   },
-  "v1.2_ultimum": "retest in report"
+  "v1.2_ultimum": "retest in report",
+  "v1.2.1": "retest in report"
  },
  "honest_limits": [
   "A web page cannot fully block Android screenshots; full blocking requires the native app (documented native plan in-app).",
   "Enrollment challenge-response requires an authenticated server session; this companion transmits no secret and does not enroll alone.",
-  "Code and PINs are never stored or transmitted."
+  "Code and PINs are never stored or transmitted.",
+  "Free demo access is public and labeled; it grants no privileged access and exposes no real data."
  ],
  "journal": [
   "v0.4 anti-leak",
@@ -42,14 +44,16 @@
   "v0.9 maximum shield and native plan",
   "v1.0 launch version",
   "v1.1 version and protection-active banner",
-  "v1.2 Ultimum reinforced protection"
+  "v1.2 Ultimum reinforced protection",
+  "v1.2.1 free demo access for family"
  ],
  "sha256": {
-  "index.html": "031a5f15e6ffc5f15440565c37aea7c9d42009f99a8e47cd1aa3119a2d111c6e",
-  "sw.js": "ae02fde9304ada5d135e0fe8080c552d52af04131ac47606454efbe492b309c6",
+  "index.html": "8b93184381629c7733c44e889b1246b735dffe7bd8158aeddebeeb0079e8463b",
+  "sw.js": "4feba432da62adcd8b67e01004e4fd1f4e9bb56379e44c4b4588f9a3b90f70dc",
   "manifest.json": "8f7e45e0575a9264c2732f3ccf877a9e21f295849c1ee479692ad6da5398db0c",
   "icon-192.png": "c908bc1f552c152e22b4a991224851af139ef5e7c79a1f545075e7def460abc0",
   "icon-512.png": "de70a0499d744c62fb06c5f2d269ccb97ee966f52ad48d27486b942623865b86"
  },
- "note": "index.html cannot contain its own fingerprint; verify it externally against this file. The in-app button verifies the other files locally."
+ "note": "index.html cannot contain its own fingerprint; verify it externally against this file. The in-app button verifies the other files locally.",
+ "free_demo_access": "Public free demo for family/loved ones, labeled in-app; no privileged server access, no real data, same secret-free server contact."
 }

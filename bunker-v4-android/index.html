@@ -51,6 +51,10 @@ details p,details li{color:#c8beaa;font-size:14px;line-height:1.5}
 details ul{padding-left:20px}
 .mono{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:#c8beaa}
 #verify{background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+.freebox{margin:18px 0 4px;background:#0a0806;border:2px dashed #8dff9e;border-radius:14px;padding:14px;text-align:center}
+.freebox .ft{color:#8dff9e;font-weight:800;font-size:16px}
+.freebox .fb{color:#c8beaa;font-size:14px;line-height:1.55;margin-top:6px;white-space:pre-wrap}
+#free-use{background:#0a0806;color:#8dff9e;border:2px solid #8dff9e;margin-top:12px}
 </style>
 </head>
 <body>
@@ -59,6 +63,13 @@ details ul{padding-left:20px}
 <button id="lang" type="button">EN</button>
 <h1>PROTOCOL BUNKER v4</h1>
 <div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
+<section class="freebox" aria-labelledby="free-title">
+<div class="ft" id="free-title">Accès gratuit — proches</div>
+<div class="fb" id="free-body">Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.
+Numéro de client : 0000000000
+PIN 1 : 4321 · PIN 2 : 1234</div>
+<button id="free-use" type="button">Utiliser l'accès gratuit</button>
+</section>
 <label for="code" id="lbl-code">Ton code client à 10 chiffres</label>
 <input id="code" aria-describedby="status" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="14" placeholder="0000000000" enterkeyhint="next">
 <label for="pin1">PIN 1</label>
@@ -82,7 +93,7 @@ details ul{padding-left:20px}
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
 <li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -94,6 +105,9 @@ details ul{padding-left:20px}
 <script>
 "use strict";
 const SERVER = "https://fame-server.thastevefame.workers.dev";
+// Accès gratuit démo public (proches) : affiché dans l'encadré vert.
+// Aucun privilège : même contact serveur sans secret, aucune donnée réelle.
+const DEMO_CODE = "0000000000", DEMO_PIN1 = "4321", DEMO_PIN2 = "1234";
 const $ = (id) => document.getElementById(id);
 const statusEl = $("status"), goBtn = $("go");
 let busy = false, pendingRetry = false, statusKey = "initial", installing = false;
@@ -132,13 +146,18 @@ const TEXTS = {
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
     trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
     verifyBad: "Intégrité non confirmée : un fichier diffère des empreintes publiques.",
     verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
     trNative: "Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
+    freeTitle: "Accès gratuit — proches",
+    freeBody: "Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
+    freeUse: "Utiliser l'accès gratuit",
+    demoSuccess: "Accès gratuit démo confirmé. Protection activée sur cet appareil — démo familiale seulement, aucun accès privilégié, aucune donnée réelle.",
+    demoBad: "Accès gratuit démo : vérifie le numéro et les deux PIN affichés dans l'encadré vert, puis réessaie.",
     bannerActive: "Version 1.2 Ultimum — Protection activée",
     bannerConfirmed: "Version 1.2 Ultimum — Protection activée ✓ contact serveur confirmé",
     bannerOff: "Version 1.2 Ultimum — Protection désactivée",
@@ -177,13 +196,18 @@ const TEXTS = {
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
     trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), 390/390 (v1.1), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access for family.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
     verifyBad: "Integrity not confirmed: a file differs from the public fingerprints.",
     verifyErr: "Verification unavailable right now (network or browser).",
     trNative: "Honest native plan: the native Android app will block screenshots at system level, with biometrics and secure device storage. Until then, this companion hides, clears and warns to the maximum the web allows.",
+    freeTitle: "Free access — family",
+    freeBody: "Free public demo for family and loved ones. No privileged access, no real data.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
+    freeUse: "Use free access",
+    demoSuccess: "Free demo access confirmed. Protection active on this device — family demo only, no privileged access, no real data.",
+    demoBad: "Free demo access: check the number and both PINs shown in the green box, then try again.",
     bannerActive: "Version 1.2 Ultimum — Protection active",
     bannerConfirmed: "Version 1.2 Ultimum — Protection active ✓ server contact confirmed",
     bannerOff: "Version 1.2 Ultimum — Protection off",
@@ -219,6 +243,9 @@ function applyLang() {
   $("tr-journal").textContent = T.trJournal;
   $("tr-native").textContent = T.trNative;
   $("verify").textContent = T.verify;
+  $("free-title").textContent = T.freeTitle;
+  $("free-body").textContent = T.freeBody;
+  $("free-use").textContent = T.freeUse;
   $("lang").textContent = lang === "en" ? "FR" : "EN";
   updateBanner();
   setStatus(statusKey ? (typeof T[statusKey] === "function" ? T[statusKey]() : T[statusKey]) : "");
@@ -268,6 +295,10 @@ async function activate() {
   // Double PIN obligatoire : jamais d'activation sans les deux PIN.
   if ($("pin1").value === "" || $("pin2").value === "") { clearAll(); setStatus(T.noPin, "noPin"); return; }
   if (!/^\d{4,32}$/.test($("pin1").value) || !/^\d{4,32}$/.test($("pin2").value)) { clearAll(); setStatus(T.shortPin, "shortPin"); return; }
+  const isDemo = code === DEMO_CODE;
+  if (isDemo && ($("pin1").value !== DEMO_PIN1 || $("pin2").value !== DEMO_PIN2)) {
+    clearAll(); setStatus(T.demoBad, "demoBad"); return;
+  }
   if (!navigator.onLine) {
     pendingRetry = true;
     clearAll();
@@ -279,7 +310,7 @@ async function activate() {
   try {
     await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
     bannerConfirmed = true; updateBanner();
-    setStatus(T.success, "success");
+    setStatus(isDemo ? T.demoSuccess : T.success, isDemo ? "demoSuccess" : "success");
   } catch (e) {
     if (e.http) {
       setStatus(T.serverError, "serverError");
@@ -292,6 +323,11 @@ async function activate() {
     busy = false; goBtn.disabled = false;
   }
 }
+$("free-use").addEventListener("click", () => {
+  $("code").type = "text";
+  $("code").value = DEMO_CODE; $("pin1").value = DEMO_PIN1; $("pin2").value = DEMO_PIN2;
+  activate();
+});
 goBtn.addEventListener("click", activate);
 for (const id of ["code", "pin1", "pin2"]) {
   $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); activate(); } });
