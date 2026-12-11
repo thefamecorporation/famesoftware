@@ -1,11 +1,14 @@
 {
  "product": "Protocol Bunker v4 — Android companion",
- "version": "0.7",
+ "version": "0.8",
  "public_tests": {
   "v0.5": "512/512, 0 defects",
+  "v0.6_screenshot_lock": "20/20",
+  "v0.7": "260/260",
   "leak_audit_6_ai": "no leak",
-  "gemini": "9.5/10",
-  "grok": "8.0/10"
+  "gemini_v0.7": "9.7/10",
+  "grok_v0.5": "8.0/10",
+  "grok_copilot_v0.7": "re-rating in progress"
  },
  "honest_limits": [
   "A web page cannot fully block Android screenshots; full blocking requires the native app.",
@@ -16,11 +19,12 @@
   "v0.4 anti-leak",
   "v0.5 perfection 512/512",
   "v0.6 screenshot lock",
-  "v0.7 verifiable transparency"
+  "v0.7 verifiable transparency",
+  "v0.8 perfection"
  ],
  "sha256": {
-  "index.html": "6b31353b2d04eb080d2466031cc4af2b386abafc7b273a53ad3a167805d71a97",
-  "sw.js": "dc8ffd1c52561382ebe4cedcd10183c6eaad6fe304020dc46e794390389fcfca",
+  "index.html": "c3dabb3736163b2f2261ed3d89958fb7a1f628a6417e4bf919299bfb5845c4b6",
+  "sw.js": "5f2402f7ab15a528e201975bd4359e1d591cae32cddc244f7ae294b78e63bfaa",
   "manifest.json": "8f7e45e0575a9264c2732f3ccf877a9e21f295849c1ee479692ad6da5398db0c",
   "icon-192.png": "c908bc1f552c152e22b4a991224851af139ef5e7c79a1f545075e7def460abc0",
   "icon-512.png": "de70a0499d744c62fb06c5f2d269ccb97ee966f52ad48d27486b942623865b86"
