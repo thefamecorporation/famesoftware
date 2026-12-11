@@ -1,9 +1,9 @@
-// Protocol Bunker v4 — Android companion service worker v1.0
+// Protocol Bunker v4 — Android companion service worker v1.1
 // Mise à jour propre : le nouveau SW attend la confirmation de la page
 // (SKIP_WAITING) au lieu de s'imposer pendant une saisie.
 // Règles : app shell seulement en cache ; jamais de données sensibles,
 // jamais d'appel API en cache, jamais de requête non-GET interceptée.
-const VERSION = "v1.0";
+const VERSION = "v1.1";
 const CACHE = "bunker-v4-android-" + VERSION;
 const SHELL = ["index.html", "manifest.json", "transparency.json", "icon-192.png", "icon-512.png"];
 const NAV_TIMEOUT_MS = 3000;

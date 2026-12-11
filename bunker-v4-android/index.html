@@ -24,6 +24,7 @@ button:disabled{opacity:.55}
 #install{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
 #reload{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
 #lang{min-height:44px;width:auto;margin:0 0 14px auto;display:block;background:none;border:1px solid #f2b705;border-radius:999px;padding:6px 14px;font-size:13px;color:#f2b705}
+#version-banner{display:block;text-align:center;background:#0a0806;border:2px solid #f2b705;border-radius:999px;padding:12px 16px;margin:0 0 16px;color:#8dff9e;font-weight:800;font-size:16px;line-height:1.35}
 #status{margin-top:18px;color:#c8beaa;font-size:15px;white-space:pre-wrap}
 .badge{margin-top:22px;text-align:center;color:#f2b705;font-weight:700;font-size:13px}
 .lockrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;background:#0a0806;border:1px solid #f2b705;border-radius:14px;padding:14px}
@@ -54,6 +55,7 @@ details ul{padding-left:20px}
 </head>
 <body>
 <main class="card">
+<div id="version-banner" role="status" aria-live="polite">Version 1.1 — Protection activée</div>
 <button id="lang" type="button">EN</button>
 <h1>PROTOCOL BUNKER v4</h1>
 <div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
@@ -80,7 +82,7 @@ details ul{padding-left:20px}
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
 <li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -95,6 +97,7 @@ const SERVER = "https://fame-server.thastevefame.workers.dev";
 const $ = (id) => document.getElementById(id);
 const statusEl = $("status"), goBtn = $("go");
 let busy = false, pendingRetry = false, statusKey = "initial", installing = false;
+let bannerConfirmed = false; // mémoire vive seulement, aucun stockage
 
 // Textes FR/EN (GAMMA) : courts, honnêtes, aucun jargon, aucun détail technique.
 const TEXTS = {
@@ -103,7 +106,7 @@ const TEXTS = {
     go: "Activer Bunker v4 sur cet appareil",
     install: "Installer l'application sur cet appareil",
     reload: "Recharger",
-    initial: "Compagnon Android, version 1.0. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    initial: "Compagnon Android, version 1.1. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
     badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
     noPin: "Entre tes deux PIN pour continuer.",
     shortPin: "Chaque PIN compte au moins 4 chiffres.",
@@ -129,13 +132,16 @@ const TEXTS = {
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
     trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
     verifyBad: "Intégrité non confirmée : un fichier diffère des empreintes publiques.",
     verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
     trNative: "Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
+    bannerActive: "Version 1.1 — Protection activée",
+    bannerConfirmed: "Version 1.1 — Protection activée ✓ contact serveur confirmé",
+    bannerOff: "Version 1.1 — Protection désactivée",
     shotWarn: "Capture détectée ou tentée : écran protégé et champs effacés par sécurité.",
     lockOff: "Verrouillage captures désactivé : l'écran n'est plus masqué en arrière-plan."
   },
@@ -144,7 +150,7 @@ const TEXTS = {
     go: "Activate Bunker v4 on this device",
     install: "Install the app on this device",
     reload: "Reload",
-    initial: "Android companion, version 1.0. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    initial: "Android companion, version 1.1. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
     badCode: "Your client code is exactly 10 digits. Check it and try again.",
     noPin: "Enter both PINs to continue.",
     shortPin: "Each PIN is at least 4 digits.",
@@ -170,19 +176,27 @@ const TEXTS = {
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
     trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
     verifyBad: "Integrity not confirmed: a file differs from the public fingerprints.",
     verifyErr: "Verification unavailable right now (network or browser).",
     trNative: "Honest native plan: the native Android app will block screenshots at system level, with biometrics and secure device storage. Until then, this companion hides, clears and warns to the maximum the web allows.",
+    bannerActive: "Version 1.1 — Protection active",
+    bannerConfirmed: "Version 1.1 — Protection active ✓ server contact confirmed",
+    bannerOff: "Version 1.1 — Protection off",
     shotWarn: "Screenshot detected or attempted: screen protected and fields cleared for security.",
     lockOff: "Screenshot lock off: the screen is no longer hidden in background."
   }
 };
 let lang = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
 let T = TEXTS[lang];
+function updateBanner() {
+  const b = $("version-banner");
+  if (!b) return;
+  b.textContent = bannerConfirmed ? T.bannerConfirmed : (typeof shotLock !== "undefined" && !shotLock ? T.bannerOff : T.bannerActive);
+}
 function applyLang() {
   T = TEXTS[lang];
   document.documentElement.lang = lang === "en" ? "en" : "fr";
@@ -204,6 +218,7 @@ function applyLang() {
   $("tr-native").textContent = T.trNative;
   $("verify").textContent = T.verify;
   $("lang").textContent = lang === "en" ? "FR" : "EN";
+  updateBanner();
   setStatus(statusKey ? (typeof T[statusKey] === "function" ? T[statusKey]() : T[statusKey]) : "");
 }
 $("lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; applyLang(); });
@@ -261,6 +276,7 @@ async function activate() {
   setStatus(T.connecting, "connecting");
   try {
     await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
+    bannerConfirmed = true; updateBanner();
     setStatus(T.success, "success");
   } catch (e) {
     if (e.http) {
@@ -297,7 +313,7 @@ function shield(on) {
 $("shotlock").addEventListener("change", () => {
   shotLock = $("shotlock").checked;
   try { sessionStorage.setItem("bunker-shot-lock", shotLock ? "1" : "0"); } catch (e) {}
-  applyShotLock();
+  applyShotLock(); updateBanner();
   if (!shotLock) setStatus(T.lockOff, "lockOff");
 });
 for (const ev of ["contextmenu", "selectstart", "dragstart", "copy", "cut"]) {
@@ -309,7 +325,7 @@ window.addEventListener("beforeprint", () => shield(true));
 window.addEventListener("afterprint", () => shield(false));
 applyShotLock();
 
-// Bouclier maximal v0.9, finition lancement v1.0 : tout ce que le web permet contre les captures.
+// Bouclier maximal v0.9, finition lancement v1.0, bandeau v1.1 : tout ce que le web permet contre les captures.
 // Détection des raccourcis de capture, gel de page, redimensionnement,
 // masquage du code hors focus. Limite honnête : le blocage total exige
 // l'application native (plan documenté dans Transparence vérifiable).
