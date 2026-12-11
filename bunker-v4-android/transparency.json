@@ -1,7 +1,8 @@
 {
  "product": "Protocol Bunker v4 — Android companion",
- "version": "1.1",
- "status": "prepared in staging; pending OMEGA AI approval and Steve green light",
+ "version": "1.2 Ultimum",
+ "status": "Ultimum protection release; OMEGA AI approval gate before launch push",
+ "tested_on": "Steve personal Samsung A07",
  "public_tests": {
   "v0.5": "512/512, 0 defects",
   "v0.6_screenshot_lock": "20/20",
@@ -9,13 +10,23 @@
   "v0.8": "180/180",
   "v0.9": "200/200",
   "v1.0": "launch retest in report",
+  "v1.1": "390/390, 0 defects",
   "leak_audit_6_ai": "no leak",
-  "gemini_v0.7": "9.7/10",
-  "grok_v0.7": "8.7/10",
-  "copilot": "cancelled by Steve",
   "gemini_v0.9": "9.9/10",
   "grok_v0.9": "9.1/10",
-  "v1.1": "version and protection-active banner retest in report"
+  "copilot": "cancelled by Steve",
+  "scores_9ai_v1.1": {
+   "OMEGA AI": "10/10",
+   "ALPHA": "10/10",
+   "BETA": "9/10",
+   "GAMMA": "9.5/10",
+   "DELTA": "9/10",
+   "EPSILON": "10/10",
+   "GEMINI": "9.5/10",
+   "GROK": "9.2/10",
+   "MUSE": "9.5/10"
+  },
+  "v1.2_ultimum": "retest in report"
  },
  "honest_limits": [
   "A web page cannot fully block Android screenshots; full blocking requires the native app (documented native plan in-app).",
@@ -30,11 +41,12 @@
   "v0.8 perfection",
   "v0.9 maximum shield and native plan",
   "v1.0 launch version",
-  "v1.1 version and protection-active banner"
+  "v1.1 version and protection-active banner",
+  "v1.2 Ultimum reinforced protection"
  ],
  "sha256": {
-  "index.html": "3fccaa6bd9d424429188ddfb1bf579f44bf3799da2160e2d5c2e4848edef5770",
-  "sw.js": "e15c1e351e1c4c2f19c3c3033032307ce431dc55cc22af0a0811984f3405fcb1",
+  "index.html": "031a5f15e6ffc5f15440565c37aea7c9d42009f99a8e47cd1aa3119a2d111c6e",
+  "sw.js": "ae02fde9304ada5d135e0fe8080c552d52af04131ac47606454efbe492b309c6",
   "manifest.json": "8f7e45e0575a9264c2732f3ccf877a9e21f295849c1ee479692ad6da5398db0c",
   "icon-192.png": "c908bc1f552c152e22b4a991224851af139ef5e7c79a1f545075e7def460abc0",
   "icon-512.png": "de70a0499d744c62fb06c5f2d269ccb97ee966f52ad48d27486b942623865b86"

@@ -55,7 +55,7 @@ details ul{padding-left:20px}
 </head>
 <body>
 <main class="card">
-<div id="version-banner" role="status" aria-live="polite">Version 1.1 — Protection activée</div>
+<div id="version-banner" role="status" aria-live="polite">Version 1.2 Ultimum — Protection activée</div>
 <button id="lang" type="button">EN</button>
 <h1>PROTOCOL BUNKER v4</h1>
 <div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
@@ -76,13 +76,13 @@ details ul{padding-left:20px}
 <div id="tr-body">
 <p id="tr-intro">Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.</p>
 <ul>
-<li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,9/10 (v0.9) ; Grok 9,1/10 (v0.9).</li>
+<li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; 390/390 (v1.1) ; audit fuite par 6 IA : aucune fuite. Notes 9 IA (v1.1, Samsung A07 personnel de Steve) : OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9,5/10, DELTA 9/10, EPSILON 10/10, Gemini 9,5/10, Grok 9,2/10, Muse 9,5/10.</li>
 <li id="tr-nostore">Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.</li>
 <li id="tr-limit">Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.</li>
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
-<li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
+<li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -106,7 +106,7 @@ const TEXTS = {
     go: "Activer Bunker v4 sur cet appareil",
     install: "Installer l'application sur cet appareil",
     reload: "Recharger",
-    initial: "Compagnon Android, version 1.1. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    initial: "Compagnon Android, version 1.2 Ultimum. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
     badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
     noPin: "Entre tes deux PIN pour continuer.",
     shortPin: "Chaque PIN compte au moins 4 chiffres.",
@@ -127,30 +127,31 @@ const TEXTS = {
     shield: "Écran protégé",
     trTitle: "Transparence vérifiable",
     trIntro: "Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.",
-    trTests: "Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,9/10 (v0.9) ; Grok 9,1/10 (v0.9).",
+    trTests: "Tests publics : 512/512, 0 défaut (v0.5) ; 390/390 (v1.1) ; audit fuite par 6 IA : aucune fuite. Notes 9 IA (v1.1, Samsung A07 personnel de Steve) : OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9,5/10, DELTA 9/10, EPSILON 10/10, Gemini 9,5/10, Grok 9,2/10, Muse 9,5/10.",
     trNostore: "Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.",
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
-    trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée.",
+    trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
     verifyBad: "Intégrité non confirmée : un fichier diffère des empreintes publiques.",
     verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
     trNative: "Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
-    bannerActive: "Version 1.1 — Protection activée",
-    bannerConfirmed: "Version 1.1 — Protection activée ✓ contact serveur confirmé",
-    bannerOff: "Version 1.1 — Protection désactivée",
+    bannerActive: "Version 1.2 Ultimum — Protection activée",
+    bannerConfirmed: "Version 1.2 Ultimum — Protection activée ✓ contact serveur confirmé",
+    bannerOff: "Version 1.2 Ultimum — Protection désactivée",
     shotWarn: "Capture détectée ou tentée : écran protégé et champs effacés par sécurité.",
-    lockOff: "Verrouillage captures désactivé : l'écran n'est plus masqué en arrière-plan."
+    lockOff: "Verrouillage captures désactivé : l'écran n'est plus masqué en arrière-plan.",
+    idleClear: "Inactivité : ton code et tes PIN ont été effacés des champs par sécurité."
   },
   en: {
     code: "Your 10-digit client code",
     go: "Activate Bunker v4 on this device",
     install: "Install the app on this device",
     reload: "Reload",
-    initial: "Android companion, version 1.1. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    initial: "Android companion, version 1.2 Ultimum. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
     badCode: "Your client code is exactly 10 digits. Check it and try again.",
     noPin: "Enter both PINs to continue.",
     shortPin: "Each PIN is at least 4 digits.",
@@ -171,23 +172,24 @@ const TEXTS = {
     shield: "Screen protected",
     trTitle: "Verifiable transparency",
     trIntro: "Public results and honest limits. No secret here: you can verify it yourself.",
-    trTests: "Public tests: 512/512, 0 defects (v0.5); zero-leak audit by 6 AIs: no leak; Gemini 9.9/10 (v0.9); Grok 9.1/10 (v0.9).",
+    trTests: "Public tests: 512/512, 0 defects (v0.5); 390/390 (v1.1); zero-leak audit by 6 AIs: no leak. 9-AI scores (v1.1, Steve personal Samsung A07): OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9.5/10, DELTA 9/10, EPSILON 10/10, Gemini 9.5/10, Grok 9.2/10, Muse 9.5/10.",
     trNostore: "Code and PINs: never stored, never transmitted. One server contact only, without your code or PINs.",
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
-    trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner.",
+    trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), 390/390 (v1.1), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
     verifyBad: "Integrity not confirmed: a file differs from the public fingerprints.",
     verifyErr: "Verification unavailable right now (network or browser).",
     trNative: "Honest native plan: the native Android app will block screenshots at system level, with biometrics and secure device storage. Until then, this companion hides, clears and warns to the maximum the web allows.",
-    bannerActive: "Version 1.1 — Protection active",
-    bannerConfirmed: "Version 1.1 — Protection active ✓ server contact confirmed",
-    bannerOff: "Version 1.1 — Protection off",
+    bannerActive: "Version 1.2 Ultimum — Protection active",
+    bannerConfirmed: "Version 1.2 Ultimum — Protection active ✓ server contact confirmed",
+    bannerOff: "Version 1.2 Ultimum — Protection off",
     shotWarn: "Screenshot detected or attempted: screen protected and fields cleared for security.",
-    lockOff: "Screenshot lock off: the screen is no longer hidden in background."
+    lockOff: "Screenshot lock off: the screen is no longer hidden in background.",
+    idleClear: "Inactivity: your code and PINs were cleared from the fields for security."
   }
 };
 let lang = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
@@ -325,19 +327,44 @@ window.addEventListener("beforeprint", () => shield(true));
 window.addEventListener("afterprint", () => shield(false));
 applyShotLock();
 
-// Bouclier maximal v0.9, finition lancement v1.0, bandeau v1.1 : tout ce que le web permet contre les captures.
+// Bouclier maximal v0.9, finition lancement v1.0, bandeau v1.1, Ultimum v1.2 : tout ce que le web permet contre les captures.
 // Détection des raccourcis de capture, gel de page, redimensionnement,
 // masquage du code hors focus. Limite honnête : le blocage total exige
 // l'application native (plan documenté dans Transparence vérifiable).
 function shotAttempt() {
   if (!shotLock) return;
   shield(true); clearAll(); setStatus(T.shotWarn, "shotWarn");
+  // Ultimum v1.2 : presse-papiers vidé au mieux (sans permission, échec silencieux).
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(() => {}); } catch (e) {}
   setTimeout(() => { if (document.visibilityState === "visible" && document.hasFocus()) shield(false); }, 2500);
 }
 window.addEventListener("keydown", (e) => {
   const k = (e.key || "").toLowerCase();
   if (k === "printscreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (k === "s" || k === "3" || k === "4" || k === "5"))) shotAttempt();
 });
+// Ultimum v1.2 : PrintScreen au relâchement (keydown ne le voit pas toujours),
+// geste capture à 3 doigts (Samsung), sortie du pointeur, collage bloqué
+// dans les champs sensibles, effacement après 60 s d'inactivité saisie présente.
+window.addEventListener("keyup", (e) => {
+  if ((e.key || "").toLowerCase() === "printscreen") shotAttempt();
+});
+window.addEventListener("touchstart", (e) => {
+  if (e.touches && e.touches.length >= 3) shotAttempt();
+}, { passive: true });
+document.addEventListener("mouseleave", () => { if (shotLock && fieldsFilled()) shield(true); });
+document.addEventListener("mouseenter", () => { if (document.visibilityState === "visible") shield(false); });
+for (const id of ["code", "pin1", "pin2"]) {
+  $(id).addEventListener("paste", (e) => { if (shotLock) e.preventDefault(); });
+}
+let idleTimer = null;
+function armIdle() {
+  clearTimeout(idleTimer);
+  if (!shotLock || !fieldsFilled() || busy) return;
+  idleTimer = setTimeout(() => {
+    if (shotLock && fieldsFilled() && !busy) { clearAll(); setStatus(T.idleClear, "idleClear"); }
+  }, 60000);
+}
+for (const ev of ["input", "keydown", "touchstart"]) document.addEventListener(ev, armIdle, { passive: true });
 document.addEventListener("freeze", () => { shield(true); clearAll(); setStatus("", null); });
 document.addEventListener("resume", () => { shield(false); clearAll(); setStatus(T.initial, "initial"); });
 window.addEventListener("beforeunload", () => { clearAll(); });
