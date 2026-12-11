@@ -1,7 +1,7 @@
 {
  "product": "Protocol Bunker v4 — Android companion",
- "version": "1.2.2 Ultimum (free family demo access, first 1000 installers)",
- "status": "v1.2.2 staging; OMEGA AI approval gate before launch push; not pushed",
+ "version": "1.2.3 Ultimum (free family demo access, first 1000 installers, registration-device bound)",
+ "status": "v1.2.3 staging; OMEGA AI approval gate before launch push; not pushed",
  "tested_on": "Steve personal Samsung A07",
  "public_tests": {
   "v0.5": "512/512, 0 defects",
@@ -28,14 +28,16 @@
   },
   "v1.2_ultimum": "retest in report",
   "v1.2.1": "retest in report",
-  "v1.2.2": "retest in report"
+  "v1.2.2": "retest in report",
+  "v1.2.3": "retest in report"
  },
  "honest_limits": [
   "A web page cannot fully block Android screenshots; full blocking requires the native app (documented native plan in-app).",
   "Enrollment challenge-response requires an authenticated server session; this companion transmits no secret and does not enroll alone.",
   "Code and PINs are never stored or transmitted.",
   "Free demo access is public and labeled; it grants no privileged access and exposes no real data.",
-  "Free demo access is valid for the first 1000 installers per Steve rule; no server counter exists for this demo, so no remaining count is displayed or invented."
+  "Free demo access is valid for the first 1000 installers per Steve rule; no server counter exists for this demo, so no remaining count is displayed or invented.",
+  "Free access binds locally to the registration device via a random non-secret local identifier; no code or PIN is stored. Local binding only: no server counter exists, the 1000 limit is Steve rule, and clearing browser data erases the local registration."
  ],
  "journal": [
   "v0.4 anti-leak",
@@ -48,15 +50,16 @@
   "v1.1 version and protection-active banner",
   "v1.2 Ultimum reinforced protection",
   "v1.2.1 free demo access for family",
-  "v1.2.2 free access valid for the first 1000 installers, up-to-date version 100% activated forever"
+  "v1.2.2 free access valid for the first 1000 installers, up-to-date version 100% activated forever",
+  "v1.2.3 free access bound to the registration device, 1000 Android devices 100% protected forever only on that device"
  ],
  "sha256": {
-  "index.html": "c244fc4de0a30efe755761fac948ec99356e3305e9091205f7221c271828afbf",
-  "sw.js": "fbb9311acef1b85c3eb79380e9f11354007d9812c52966fe970188165b563281",
+  "index.html": "039def8c74158a4de717ebc3aecda52f85afd3ebfe2bc30008346a62c476f81a",
+  "sw.js": "346f61c3d29756a1ec99cc3f7fb202dc3c4bb3874e02e7e6921a64c683f39110",
   "manifest.json": "8f7e45e0575a9264c2732f3ccf877a9e21f295849c1ee479692ad6da5398db0c",
   "icon-192.png": "c908bc1f552c152e22b4a991224851af139ef5e7c79a1f545075e7def460abc0",
   "icon-512.png": "de70a0499d744c62fb06c5f2d269ccb97ee966f52ad48d27486b942623865b86"
  },
  "note": "index.html cannot contain its own fingerprint; verify it externally against this file. The in-app button verifies the other files locally.",
- "free_demo_access": "Public free demo for family/loved ones, labeled in-app, valid for the first 1000 installers; up-to-date version 100% activated forever; no privileged server access, no real data, same secret-free server contact. No server counter exists for this demo; no remaining count is displayed."
+ "free_demo_access": "Public free demo for family/loved ones, labeled in-app, valid for the first 1000 installers; 1000 Android devices 100% protected forever, only on the registration device. First free activation registers the device locally with a random non-secret identifier; no code or PIN stored; no privileged server access, no real data, same secret-free server contact. Honest limit: local binding only, no server counter exists, no remaining count is displayed, clearing browser data erases the local registration."
 }

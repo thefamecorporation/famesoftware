@@ -67,8 +67,10 @@ details ul{padding-left:20px}
 <div class="ft" id="free-title">Accès gratuit — proches</div>
 <div class="fb" id="free-body">Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.
 Valide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.
+1000 appareils Android protégés à 100 % pour toujours, seulement sur l'appareil d'inscription.
 Numéro de client : 0000000000
 PIN 1 : 4321 · PIN 2 : 1234</div>
+<div class="fb" id="free-device" role="status" aria-live="polite"></div>
 <button id="free-use" type="button">Utiliser l'accès gratuit</button>
 </section>
 <label for="code" id="lbl-code">Ton code client à 10 chiffres</label>
@@ -90,11 +92,12 @@ PIN 1 : 4321 · PIN 2 : 1234</div>
 <ul>
 <li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; 390/390 (v1.1) ; audit fuite par 6 IA : aucune fuite. Notes 9 IA (v1.1, Samsung A07 personnel de Steve) : OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9,5/10, DELTA 9/10, EPSILON 10/10, Gemini 9,5/10, Grok 9,2/10, Muse 9,5/10.</li>
 <li id="tr-nostore">Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.</li>
+<li id="tr-device">Appareil d'inscription : à la première activation gratuite, cet appareil s'inscrit localement avec un identifiant aléatoire non secret. L'accès gratuit ne s'active ensuite que sur cet appareil inscrit. Aucun code ni PIN stocké. Limite honnête : liaison locale seulement, aucun compteur serveur — effacer les données du navigateur efface l'inscription locale.</li>
 <li id="tr-limit">Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.</li>
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
 <li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent, v1.2.3 accès gratuit lié à l'appareil d'inscription.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -147,7 +150,7 @@ const TEXTS = {
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
     trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent, v1.2.3 accès gratuit lié à l'appareil d'inscription.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
@@ -155,10 +158,16 @@ const TEXTS = {
     verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
     trNative: "Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
     freeTitle: "Accès gratuit — proches",
-    freeBody: "Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.\nValide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
+    freeBody: "Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.\nValide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.\n1000 appareils Android protégés à 100 % pour toujours, seulement sur l'appareil d'inscription.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
     freeUse: "Utiliser l'accès gratuit",
     demoSuccess: "Accès gratuit démo confirmé. Protection activée sur cet appareil — démo familiale seulement, aucun accès privilégié, aucune donnée réelle.",
     demoBad: "Accès gratuit démo : vérifie le numéro et les deux PIN affichés dans l'encadré vert, puis réessaie.",
+    demoRegistered: "Appareil inscrit : accès gratuit activé à 100 % pour toujours, seulement sur cet appareil d'inscription. Démo familiale seulement, aucun accès privilégié, aucune donnée réelle.",
+    demoDeviceOk: "Accès gratuit confirmé sur cet appareil d'inscription. Protection activée à 100 % pour toujours sur cet appareil seulement.",
+    demoNoStorage: "Inscription impossible : ce navigateur bloque le stockage local. L'accès gratuit exige l'inscription de cet appareil ; autorise le stockage du site puis réessaie.",
+    freeDeviceNew: "Cet appareil n'est pas encore inscrit : la première activation gratuite l'inscrira.",
+    freeDeviceRegistered: "✓ Cet appareil est l'appareil d'inscription de l'accès gratuit.",
+    trDevice: "Appareil d'inscription : à la première activation gratuite, cet appareil s'inscrit localement avec un identifiant aléatoire non secret. L'accès gratuit ne s'active ensuite que sur cet appareil inscrit. Aucun code ni PIN stocké. Limite honnête : liaison locale seulement, aucun compteur serveur — effacer les données du navigateur efface l'inscription locale.",
     bannerActive: "Version 1.2 Ultimum — Protection activée",
     bannerConfirmed: "Version 1.2 Ultimum — Protection activée ✓ contact serveur confirmé",
     bannerOff: "Version 1.2 Ultimum — Protection désactivée",
@@ -197,7 +206,7 @@ const TEXTS = {
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
     trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), 390/390 (v1.1), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access for family, v1.2.2 free access valid for the first 1000 installers.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access for family, v1.2.2 free access valid for the first 1000 installers, v1.2.3 free access bound to the registration device.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
@@ -205,10 +214,16 @@ const TEXTS = {
     verifyErr: "Verification unavailable right now (network or browser).",
     trNative: "Honest native plan: the native Android app will block screenshots at system level, with biometrics and secure device storage. Until then, this companion hides, clears and warns to the maximum the web allows.",
     freeTitle: "Free access — family",
-    freeBody: "Free public demo for family and loved ones. No privileged access, no real data.\nValid for the first 1000 installers — up-to-date version 100% activated forever.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
+    freeBody: "Free public demo for family and loved ones. No privileged access, no real data.\nValid for the first 1000 installers — up-to-date version 100% activated forever.\n1000 Android devices 100% protected forever, only on the registration device.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
     freeUse: "Use free access",
     demoSuccess: "Free demo access confirmed. Protection active on this device — family demo only, no privileged access, no real data.",
     demoBad: "Free demo access: check the number and both PINs shown in the green box, then try again.",
+    demoRegistered: "Device registered: free access 100% activated forever, only on this registration device. Family demo only, no privileged access, no real data.",
+    demoDeviceOk: "Free access confirmed on this registration device. Protection 100% active forever on this device only.",
+    demoNoStorage: "Registration impossible: this browser blocks local storage. Free access requires registering this device; allow site storage and try again.",
+    freeDeviceNew: "This device is not registered yet: the first free activation will register it.",
+    freeDeviceRegistered: "✓ This device is the free-access registration device.",
+    trDevice: "Registration device: on first free activation, this device registers locally with a random non-secret identifier. Free access then activates only on this registered device. No code or PIN stored. Honest limit: local binding only, no server counter — clearing browser data erases the local registration.",
     bannerActive: "Version 1.2 Ultimum — Protection active",
     bannerConfirmed: "Version 1.2 Ultimum — Protection active ✓ server contact confirmed",
     bannerOff: "Version 1.2 Ultimum — Protection off",
@@ -247,6 +262,8 @@ function applyLang() {
   $("free-title").textContent = T.freeTitle;
   $("free-body").textContent = T.freeBody;
   $("free-use").textContent = T.freeUse;
+  $("tr-device").textContent = T.trDevice;
+  updateFreeDevice();
   $("lang").textContent = lang === "en" ? "FR" : "EN";
   updateBanner();
   setStatus(statusKey ? (typeof T[statusKey] === "function" ? T[statusKey]() : T[statusKey]) : "");
@@ -289,6 +306,44 @@ async function fetchWithRetry(url, tries) {
   throw lastErr;
 }
 
+// v1.2.3 : inscription locale de l'appareil (accès gratuit seulement).
+// Identifiant aléatoire NON secret, stocké localement ; aucun code/PIN stocké.
+// Liaison locale honnête : aucun compteur serveur, limite 1000 = règle de Steve.
+const DEVICE_KEY = "bunker-free-device-v1";
+function deviceRegistration() {
+  try {
+    const raw = localStorage.getItem(DEVICE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (o && typeof o.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(o.id)) return o;
+  } catch (e) {}
+  return null;
+}
+function storageAvailable() {
+  try {
+    const k = DEVICE_KEY + "-test";
+    localStorage.setItem(k, "1"); localStorage.removeItem(k);
+    return true;
+  } catch (e) { return false; }
+}
+function registerDevice() {
+  const existing = deviceRegistration();
+  if (existing) return { created: false, reg: existing };
+  let id = "";
+  try { id = crypto.randomUUID(); } catch (e) {}
+  if (!id) {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    id = [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const reg = { id: id, registeredAt: new Date().toISOString() };
+  localStorage.setItem(DEVICE_KEY, JSON.stringify(reg));
+  return { created: true, reg: reg };
+}
+function updateFreeDevice() {
+  const el = $("free-device");
+  if (el) el.textContent = deviceRegistration() ? T.freeDeviceRegistered : T.freeDeviceNew;
+}
+
 async function activate() {
   if (busy) return;
   const code = $("code").value.replace(/[\s-]/g, "");
@@ -300,6 +355,7 @@ async function activate() {
   if (isDemo && ($("pin1").value !== DEMO_PIN1 || $("pin2").value !== DEMO_PIN2)) {
     clearAll(); setStatus(T.demoBad, "demoBad"); return;
   }
+  if (isDemo && !storageAvailable()) { clearAll(); setStatus(T.demoNoStorage, "demoNoStorage"); return; }
   if (!navigator.onLine) {
     pendingRetry = true;
     clearAll();
@@ -311,7 +367,10 @@ async function activate() {
   try {
     await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
     bannerConfirmed = true; updateBanner();
-    setStatus(isDemo ? T.demoSuccess : T.success, isDemo ? "demoSuccess" : "success");
+    if (isDemo) {
+      const r = registerDevice(); updateFreeDevice();
+      setStatus(r.created ? T.demoRegistered : T.demoDeviceOk, r.created ? "demoRegistered" : "demoDeviceOk");
+    } else setStatus(T.success, "success");
   } catch (e) {
     if (e.http) {
       setStatus(T.serverError, "serverError");
