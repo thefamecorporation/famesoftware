@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocol Bunker v4 — Paiement / Payment</title>
+<style>body{background:#0b0b0d;color:#fff;font-family:system-ui;margin:0;padding:24px}main{max-width:640px;margin:auto}
+.card{background:#17171b;border:1px solid #b8860b;border-radius:18px;padding:22px}select,button{width:100%;padding:14px;border-radius:12px;margin:8px 0;font-size:16px}
+button{background:linear-gradient(90deg,#b8860b,#e33);color:#fff;border:0;font-weight:700}.price{font-size:28px;font-weight:800}
+small{color:#bbb}#code{font-size:30px;letter-spacing:3px;color:#3f8}</style></head><body><main>
+<h1>Protocol Bunker v4</h1><p>AES-512-Quantum — post-quantum security</p>
+<div class="card">
+<label>Produit / Product<select id="product"></select></label>
+<label id="dtypeWrap">Type d'appareil / Device type<select id="dtype">
+<option>android</option><option>iphone</option><option>android-tablet</option><option>ipad</option>
+<option>windows</option><option>macos</option><option>linux</option><option>other</option></select></label>
+<p class="price" id="price"></p><small id="detail"></small>
+<button id="pay">Payer avec PayPal / Pay with PayPal</button>
+<p id="msg" role="status"></p><p id="code"></p>
+<small>Un code, un seul appareil. Si vous changez d'appareil, un code payant sera requis. /
+One code, one device. If you change device, a paid code will be required. Renewal is manual each year. Price shown = total paid, no tax added. Lost code: contact support.</small>
+</div><p style="text-align:center"><a href="https://thefamecorporation.github.io/famesoftware/#buy-bunker" style="color:#fff">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</a></p></main>
+<script>
+// Prix affichés = prix affichés = catalogue serveur (le serveur recalcule, le client ne fixe jamais le prix).
+const CATALOG={'site-individual':[490,250],'site-enterprise':[6000,1500],'site-bank':[15000,4000],'site-government':[22500,7500],
+'device-individual':[49,24],'device-family':[149,74],'device-enterprise':[745,245],'device-bank':[1950,745],'device-government':[2950,1245]};
+const LABELS={'site-individual':'Site — Individuel / Individual','site-enterprise':'Site — Enterprise','site-bank':'Site — Bank','site-government':'Site — Government','device-individual':'Appareil — Individuel / Device — Individual','device-family':'Appareils — Famille / Family','device-enterprise':'Appareils — Entreprise /100','device-bank':'Appareils — Banque /100','device-government':'Appareils — Gouvernement /100'};
+const sel=document.getElementById('product');
+for(const id of Object.keys(CATALOG)){const o=document.createElement('option');o.value=id;o.textContent=LABELS[id]||id;sel.appendChild(o)}
+function deviceId(){let id=localStorage.getItem('bunker-free-device-v1');
+ if(!id){id='dev-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ localStorage.setItem('bunker-free-device-v1',id)}return id}
+function refresh(){const[a,s]=CATALOG[sel.value];
+ document.getElementById('price').textContent=(a+s).toLocaleString('en-US')+' $ US';
+ document.getElementById('detail').textContent=a+' $ US/an + intégration '+s+' $ US / year + setup';
+ document.getElementById('dtypeWrap').style.display=sel.value.startsWith('device')?'block':'none'}
+sel.onchange=refresh;refresh();
+const API='https://fame-server.thastevefame.workers.dev';
+document.getElementById('pay').onclick=async()=>{
+ const msg=document.getElementById('msg');msg.textContent='Création de la commande… / Creating order…';
+ try{
+  const r=await fetch(API+'/api/paypal/orders',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({kind:'bunker',product_id:sel.value,device_type:document.getElementById('dtype').value,
+    device_id:deviceId(),return_url:location.href.split('?')[0]})});
+  const d=await r.json();
+  if(!r.ok||!d.approve_url){msg.textContent='Paiement bientôt disponible. / Payment coming soon.';return}
+  sessionStorage.setItem('bunker-order-id',d.order_id);location.href=d.approve_url;
+ }catch{msg.textContent='Paiement bientôt disponible. / Payment coming soon.'}};
+// Retour PayPal : capture serveur, code affiché une seule fois après paiement confirmé.
+(async()=>{const q=new URLSearchParams(location.search);const oid=sessionStorage.getItem('bunker-order-id');
+ if(!q.has('token')||!oid)return;const msg=document.getElementById('msg');
+ const r=await fetch(API+'/api/paypal/capture',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({order_id:oid})});const d=await r.json();
+ if(r.ok&&d.captured){msg.textContent='Paiement confirmé. Votre code (un seul appareil) : / Payment confirmed. Your code (one device only):';
+  document.getElementById('code').textContent=d.paid_code||'(déjà livré / already delivered)';}
+ else msg.textContent='Paiement non abouti, aucun montant débité. / Payment not completed, nothing charged.'})();
+</script></body></html>
