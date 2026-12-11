@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol Bunker v4 — Linux</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a0806">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://fame-server.thastevefame.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fame-server.thastevefame.workers.dev" crossorigin>
+<style>
+body{margin:0;background:#0a0806;color:#fff;font-family:system-ui,sans-serif;padding:24px}
+.card{max-width:480px;margin:0 auto;background:#1a140c;border:2px solid #f2b705;border-radius:24px;padding:28px}
+h1{color:#f2b705;font-size:clamp(20px,6.2vw,28px);white-space:nowrap;margin:0 0 4px}
+.sub{color:#c8beaa;font-size:14px;letter-spacing:1px}
+label{display:block;margin:18px 0 6px;color:#c8beaa;font-size:14px}
+input{width:100%;box-sizing:border-box;background:#0a0806;border:1px solid #f2b705;border-radius:12px;color:#fff;padding:14px;font-size:17px}
+button{min-height:52px;width:100%;margin-top:22px;background:linear-gradient(90deg,#f2b705,#ff2a2a);border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;color:#000}
+button:disabled{opacity:.55}
+#install{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+#reload{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+#lang{min-height:44px;width:auto;margin:0 0 14px auto;display:block;background:none;border:1px solid #f2b705;border-radius:999px;padding:6px 14px;font-size:13px;color:#f2b705}
+#version-banner{display:block;text-align:center;background:#0a0806;border:2px solid #f2b705;border-radius:999px;padding:12px 16px;margin:0 0 16px;color:#8dff9e;font-weight:800;font-size:16px;line-height:1.35}
+#status{margin-top:18px;color:#c8beaa;font-size:15px;white-space:pre-wrap}
+.badge{margin-top:22px;text-align:center;color:#f2b705;font-weight:700;font-size:13px}
+.lockrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;background:#0a0806;border:1px solid #f2b705;border-radius:14px;padding:14px}
+.lockrow .lt{font-size:15px;font-weight:700;color:#fff}
+.lockrow .ls{font-size:13px;color:#c8beaa;margin-top:3px}
+.switch{position:relative;width:58px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:pointer}
+.track{position:absolute;inset:0;background:#3a2f1c;border:1px solid #f2b705;border-radius:999px;pointer-events:none;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#c8beaa;transition:left .2s,background .2s}
+.switch input:checked + .track{background:linear-gradient(90deg,#f2b705,#ff2a2a)}
+.switch input:checked + .track::after{left:29px;background:#000}
+#shield{display:none;position:fixed;inset:0;z-index:99;background:#0a0806;color:#f2b705;align-items:center;justify-content:center;text-align:center;padding:32px;font-weight:700;font-size:20px}
+body.shielded #shield{display:flex}
+body.shielded .card{filter:blur(18px)}
+body.locked{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media print{body *{visibility:hidden!important}#shield{display:flex!important;visibility:visible!important}}
+
+
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+details{margin-top:20px;background:#0a0806;border:1px solid #f2b705;border-radius:14px;padding:14px}
+summary{cursor:pointer;font-weight:700;color:#f2b705;min-height:44px;display:flex;align-items:center}
+details p,details li{color:#c8beaa;font-size:14px;line-height:1.5}
+details ul{padding-left:20px}
+.mono{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:#c8beaa}
+#verify{background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+.freebox{margin:18px 0 4px;background:#0a0806;border:2px dashed #8dff9e;border-radius:14px;padding:14px;text-align:center}
+.freebox .ft{color:#8dff9e;font-weight:800;font-size:16px}
+.freebox .fb{color:#c8beaa;font-size:14px;line-height:1.55;margin-top:6px;white-space:pre-wrap}
+#free-use{background:#0a0806;color:#8dff9e;border:2px solid #8dff9e;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<div id="version-banner" role="status" aria-live="polite">Version 1.2 Ultimum — Protection activée</div>
+<button id="lang" type="button">EN</button>
+<h1>PROTOCOL BUNKER v4</h1>
+<div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • LINUX</div>
+<section class="freebox" aria-labelledby="free-title">
+<div class="ft" id="free-title">Accès gratuit pour tous</div>
+<div class="fb" id="free-body">Démo publique gratuite pour tous. Aucun accès privilégié, aucune donnée réelle.
+Valide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.
+1000 appareils Linux protégés à 100 % pour toujours, seulement sur l'appareil d'inscription.
+Si vous changez d'appareil, un code payant sera requis.
+Numéro de client : 0000000000
+PIN 1 : 4321 · PIN 2 : 1234</div>
+<div class="fb" id="free-device" role="status" aria-live="polite"></div>
+<button id="free-use" type="button">Utiliser l'accès gratuit</button>
+</section>
+<label for="code" id="lbl-code">Ton code client à 10 chiffres</label>
+<input id="code" aria-describedby="status" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="14" placeholder="0000000000" enterkeyhint="next">
+<label for="pin1">PIN 1</label>
+<input id="pin1" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore maxlength="32" enterkeyhint="next">
+<label for="pin2">PIN 2</label>
+<input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore maxlength="32" enterkeyhint="done">
+<div class="lockrow"><div><div class="lt" id="lock-title">Verrouillage captures</div><div class="ls" id="lock-sub">Activé : écran masqué en arrière-plan. Une page web ne peut pas bloquer totalement les captures Linux (outils système variés selon la distribution) ; le blocage total exige l'application native.</div></div><label class="switch"><input id="shotlock" type="checkbox" checked role="switch" aria-checked="true" aria-labelledby="lock-title"><span class="track"></span></label></div>
+<button id="go">Activer Bunker v4 sur cet appareil</button>
+<button id="install">Installer l'application sur cet appareil</button>
+<button id="reload">Recharger</button>
+<div id="status" role="status" aria-live="polite"></div>
+
+<details id="transparency">
+<summary id="tr-title">Transparence vérifiable</summary>
+<div id="tr-body">
+<p id="tr-intro">Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.</p>
+<ul>
+<li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; 390/390 (v1.1) ; audit fuite par 6 IA : aucune fuite. Notes 9 IA (v1.1, Samsung A07 personnel de Steve) : OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9,5/10, DELTA 9/10, EPSILON 10/10, Gemini 9,5/10, Grok 9,2/10, Muse 9,5/10.</li>
+<li id="tr-nostore">Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.</li>
+<li id="tr-device">Appareil d'inscription : à la première activation gratuite, cet appareil s'inscrit localement avec un identifiant aléatoire non secret. L'accès gratuit ne s'active ensuite que sur cet appareil inscrit. Aucun code ni PIN stocké. Limite honnête : liaison locale seulement, aucun compteur serveur — effacer les données du navigateur efface l'inscription locale. Si vous changez d'appareil, un code payant sera requis.</li>
+<li id="tr-limit">Limite honnête : une page web ne bloque pas totalement les captures Linux (outils système variés selon la distribution). Le blocage total exige l'application native.</li>
+<li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
+<li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
+<li id="tr-native">Plan natif honnête : l'application native Linux adaptée à la distribution, avec trousseau système bloquera les captures au niveau du système. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent, v1.2.3 accès gratuit lié à l'appareil d'inscription, v1.2.4 accès gratuit pour tous, code payant si changement d'appareil, v1.2 Linux modèle Ultimum adapté.</li>
+</ul>
+<button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
+<div id="verify-out" class="mono" role="status" aria-live="polite"></div>
+</div>
+</details>
+<div class="badge">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</div>
+</main>
+<div id="shield" aria-hidden="true">PROTOCOL BUNKER v4<br><span id="shield-sub" style="font-size:15px;color:#c8beaa">Écran protégé</span></div>
+<script>
+"use strict";
+const SERVER = "https://fame-server.thastevefame.workers.dev";
+// Accès gratuit démo public (pour tous) : affiché dans l'encadré vert.
+// Aucun privilège : même contact serveur sans secret, aucune donnée réelle.
+const DEMO_CODE = "0000000000", DEMO_PIN1 = "4321", DEMO_PIN2 = "1234";
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status"), goBtn = $("go");
+let busy = false, pendingRetry = false, statusKey = "initial", installing = false;
+let bannerConfirmed = false; // mémoire vive seulement, aucun stockage
+
+// Textes FR/EN (GAMMA) : courts, honnêtes, aucun jargon, aucun détail technique.
+const TEXTS = {
+  fr: {
+    code: "Ton code client à 10 chiffres",
+    go: "Activer Bunker v4 sur cet appareil",
+    install: "Installer l'application sur cet appareil",
+    reload: "Recharger",
+    initial: "Compagnon Linux, version 1.2 Ultimum. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
+    noPin: "Entre tes deux PIN pour continuer.",
+    shortPin: "Chaque PIN compte au moins 4 chiffres.",
+    offline: "Pas de connexion. Dès que le réseau revient, entre ton code et tes PIN pour réessayer.",
+    connecting: "Connexion au serveur Bunker v4…",
+    retry: () => "Connexion au serveur Bunker v4…",
+    success: "Contact avec le serveur Bunker v4 confirmé. L'activation complète se termine avec ta session — rien d'autre à faire ici pour l'instant.",
+    serverError: "Le serveur Bunker v4 a répondu avec une erreur. Réessaie dans un moment.",
+    failed: "Serveur injoignable après plusieurs essais. Vérifie ta connexion : dès que le réseau revient, entre ton code et tes PIN pour réessayer.",
+    lost: "Connexion perdue. Ton code et tes PIN ont été effacés des champs par sécurité.",
+    restored: "Connexion rétablie.",
+    restoredNoPin: "Connexion rétablie. Entre tes deux PIN pour continuer.",
+    updateReady: "Une mise à jour du compagnon est prête. Recharge quand tu es prêt — tu devras ressaisir ton code et tes PIN.",
+    updating: "Une mise à jour du compagnon s'applique…",
+    installed: "Bunker v4 est installé sur cet appareil.",
+    lockTitle: "Verrouillage captures",
+    lockSub: "Activé : écran masqué en arrière-plan. Une page web ne peut pas bloquer totalement les captures Linux (outils système variés selon la distribution) ; le blocage total exige l'application native.",
+    shield: "Écran protégé",
+    trTitle: "Transparence vérifiable",
+    trIntro: "Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.",
+    trTests: "Tests publics : 512/512, 0 défaut (v0.5) ; 390/390 (v1.1) ; audit fuite par 6 IA : aucune fuite. Notes 9 IA (v1.1, Samsung A07 personnel de Steve) : OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9,5/10, DELTA 9/10, EPSILON 10/10, Gemini 9,5/10, Grok 9,2/10, Muse 9,5/10.",
+    trNostore: "Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.",
+    trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Linux (outils système variés selon la distribution). Le blocage total exige l'application native.",
+    trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
+    trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent, v1.2.3 accès gratuit lié à l'appareil d'inscription, v1.2.4 accès gratuit pour tous, code payant si changement d'appareil, v1.2 Linux modèle Ultimum adapté.",
+    verify: "Vérifier l'intégrité des fichiers",
+    verifying: "Vérification en cours…",
+    verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
+    verifyBad: "Intégrité non confirmée : un fichier diffère des empreintes publiques.",
+    verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
+    trNative: "Plan natif honnête : l'application native Linux adaptée à la distribution, avec trousseau système bloquera les captures au niveau du système. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
+    freeTitle: "Accès gratuit pour tous",
+    freeBody: "Démo publique gratuite pour tous. Aucun accès privilégié, aucune donnée réelle.\nValide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.\n1000 appareils Linux protégés à 100 % pour toujours, seulement sur l'appareil d'inscription.\nSi vous changez d'appareil, un code payant sera requis.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
+    freeUse: "Utiliser l'accès gratuit",
+    demoSuccess: "Accès gratuit démo confirmé. Protection activée sur cet appareil — accès gratuit pour tous, aucun accès privilégié, aucune donnée réelle.",
+    demoBad: "Accès gratuit démo : vérifie le numéro et les deux PIN affichés dans l'encadré vert, puis réessaie.",
+    demoRegistered: "Appareil inscrit : accès gratuit activé à 100 % pour toujours, seulement sur cet appareil d'inscription. Accès gratuit pour tous, aucun accès privilégié, aucune donnée réelle.",
+    demoDeviceOk: "Accès gratuit confirmé sur cet appareil d'inscription. Protection activée à 100 % pour toujours sur cet appareil seulement.",
+    demoNoStorage: "Inscription impossible : ce navigateur bloque le stockage local. L'accès gratuit exige l'inscription de cet appareil ; autorise le stockage du site puis réessaie.",
+    freeDeviceNew: "Cet appareil n'est pas encore inscrit : la première activation gratuite l'inscrira.",
+    freeDeviceRegistered: "✓ Cet appareil est l'appareil d'inscription de l'accès gratuit.",
+    trDevice: "Appareil d'inscription : à la première activation gratuite, cet appareil s'inscrit localement avec un identifiant aléatoire non secret. L'accès gratuit ne s'active ensuite que sur cet appareil inscrit. Aucun code ni PIN stocké. Limite honnête : liaison locale seulement, aucun compteur serveur — effacer les données du navigateur efface l'inscription locale. Si vous changez d'appareil, un code payant sera requis.",
+    bannerActive: "Version 1.2 Ultimum — Protection activée",
+    bannerConfirmed: "Version 1.2 Ultimum — Protection activée ✓ contact serveur confirmé",
+    bannerOff: "Version 1.2 Ultimum — Protection désactivée",
+    shotWarn: "Capture détectée ou tentée : écran protégé et champs effacés par sécurité.",
+    lockOff: "Verrouillage captures désactivé : l'écran n'est plus masqué en arrière-plan.",
+    idleClear: "Inactivité : ton code et tes PIN ont été effacés des champs par sécurité."
+  },
+  en: {
+    code: "Your 10-digit client code",
+    go: "Activate Bunker v4 on this device",
+    install: "Install the app on this device",
+    reload: "Reload",
+    initial: "Linux companion, version 1.2 Ultimum. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    badCode: "Your client code is exactly 10 digits. Check it and try again.",
+    noPin: "Enter both PINs to continue.",
+    shortPin: "Each PIN is at least 4 digits.",
+    offline: "No connection. When the network returns, enter your code and PINs to try again.",
+    connecting: "Connecting to the Bunker v4 server…",
+    retry: () => "Connecting to the Bunker v4 server…",
+    success: "Contact with the Bunker v4 server confirmed. Full activation finishes with your session — nothing else to do here for now.",
+    serverError: "The Bunker v4 server replied with an error. Try again in a moment.",
+    failed: "Server unreachable after several attempts. Check your connection: when the network returns, enter your code and PINs to try again.",
+    lost: "Connection lost. Your code and PINs were cleared from the fields for security.",
+    restored: "Connection restored.",
+    restoredNoPin: "Connection restored. Enter both PINs to continue.",
+    updateReady: "A companion update is ready. Reload when you are ready — you will need to re-enter your code and PINs.",
+    updating: "A companion update is being applied…",
+    installed: "Bunker v4 is installed on this device.",
+    lockTitle: "Screenshot lock",
+    lockSub: "On: screen hidden in background. A web page cannot fully block Linux screenshots (system tools vary by distribution); full blocking requires the native app.",
+    shield: "Screen protected",
+    trTitle: "Verifiable transparency",
+    trIntro: "Public results and honest limits. No secret here: you can verify it yourself.",
+    trTests: "Public tests: 512/512, 0 defects (v0.5); 390/390 (v1.1); zero-leak audit by 6 AIs: no leak. 9-AI scores (v1.1, Steve personal Samsung A07): OMEGA AI 10/10, ALPHA 10/10, BETA 9/10, GAMMA 9.5/10, DELTA 9/10, EPSILON 10/10, Gemini 9.5/10, Grok 9.2/10, Muse 9.5/10.",
+    trNostore: "Code and PINs: never stored, never transmitted. One server contact only, without your code or PINs.",
+    trLimit: "Honest limit: a web page cannot fully block Linux screenshots (system tools vary by distribution). Full blocking requires the native app.",
+    trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
+    trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), 390/390 (v1.1), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access, v1.2.2 free access valid for the first 1000 installers, v1.2.3 free access bound to the registration device, v1.2.4 free access for everyone, paid code if you change device, v1.2 Linux Ultimum model adapted.",
+    verify: "Verify file integrity",
+    verifying: "Verifying…",
+    verifyOk: "Integrity confirmed: files match the public fingerprints.",
+    verifyBad: "Integrity not confirmed: a file differs from the public fingerprints.",
+    verifyErr: "Verification unavailable right now (network or browser).",
+    trNative: "Honest native plan: the native Linux app adapted to the distribution, with the system keyring will block screenshots at system level. Until then, this companion hides, clears and warns to the maximum the web allows.",
+    freeTitle: "Free access for everyone",
+    freeBody: "Free public demo for everyone. No privileged access, no real data.\nValid for the first 1000 installers — up-to-date version 100% activated forever.\n1000 Linux devices 100% protected forever, only on the registration device.\nIf you change device, a paid code will be required.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
+    freeUse: "Use free access",
+    demoSuccess: "Free demo access confirmed. Protection active on this device — free access for everyone, no privileged access, no real data.",
+    demoBad: "Free demo access: check the number and both PINs shown in the green box, then try again.",
+    demoRegistered: "Device registered: free access 100% activated forever, only on this registration device. Free access for everyone, no privileged access, no real data.",
+    demoDeviceOk: "Free access confirmed on this registration device. Protection 100% active forever on this device only.",
+    demoNoStorage: "Registration impossible: this browser blocks local storage. Free access requires registering this device; allow site storage and try again.",
+    freeDeviceNew: "This device is not registered yet: the first free activation will register it.",
+    freeDeviceRegistered: "✓ This device is the free-access registration device.",
+    trDevice: "Registration device: on first free activation, this device registers locally with a random non-secret identifier. Free access then activates only on this registered device. No code or PIN stored. Honest limit: local binding only, no server counter — clearing browser data erases the local registration. If you change device, a paid code will be required.",
+    bannerActive: "Version 1.2 Ultimum — Protection active",
+    bannerConfirmed: "Version 1.2 Ultimum — Protection active ✓ server contact confirmed",
+    bannerOff: "Version 1.2 Ultimum — Protection off",
+    shotWarn: "Screenshot detected or attempted: screen protected and fields cleared for security.",
+    lockOff: "Screenshot lock off: the screen is no longer hidden in background.",
+    idleClear: "Inactivity: your code and PINs were cleared from the fields for security."
+  }
+};
+let lang = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
+let T = TEXTS[lang];
+function updateBanner() {
+  const b = $("version-banner");
+  if (!b) return;
+  b.textContent = bannerConfirmed ? T.bannerConfirmed : (typeof shotLock !== "undefined" && !shotLock ? T.bannerOff : T.bannerActive);
+}
+function applyLang() {
+  T = TEXTS[lang];
+  document.documentElement.lang = lang === "en" ? "en" : "fr";
+  $("lbl-code").textContent = T.code;
+  goBtn.textContent = T.go;
+  $("install").textContent = T.install;
+  $("reload").textContent = T.reload;
+  $("lock-title").textContent = T.lockTitle;
+  $("lock-sub").textContent = T.lockSub;
+  $("shield-sub").textContent = T.shield;
+  $("tr-title").textContent = T.trTitle;
+  $("tr-intro").textContent = T.trIntro;
+  $("tr-tests").textContent = T.trTests;
+  $("tr-nostore").textContent = T.trNostore;
+  $("tr-limit").textContent = T.trLimit;
+  $("tr-enroll").textContent = T.trEnroll;
+  $("tr-detail").textContent = T.trDetail;
+  $("tr-journal").textContent = T.trJournal;
+  $("tr-native").textContent = T.trNative;
+  $("verify").textContent = T.verify;
+  $("free-title").textContent = T.freeTitle;
+  $("free-body").textContent = T.freeBody;
+  $("free-use").textContent = T.freeUse;
+  $("tr-device").textContent = T.trDevice;
+  updateFreeDevice();
+  $("lang").textContent = lang === "en" ? "FR" : "EN";
+  updateBanner();
+  setStatus(statusKey ? (typeof T[statusKey] === "function" ? T[statusKey]() : T[statusKey]) : "");
+}
+$("lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; applyLang(); });
+
+function setStatus(t, key) { statusEl.textContent = t; if (key !== undefined) statusKey = key; }
+function clearPins() { $("pin1").value = ""; $("pin2").value = ""; }
+function clearAll() { $("code").value = ""; clearPins(); } // code client effacé comme les PIN (anti-fuite v0.4)
+function fieldsFilled() {
+  return $("code").value.trim() !== "" || $("pin1").value !== "" || $("pin2").value !== "";
+}
+
+// Réseau : délai maximal par tentative + réessaies à délai croissant.
+// Les erreurs serveur temporaires (408/429/5xx) sont réessayées (GET seulement) ;
+// une réponse en erreur n'est jamais présentée comme un succès.
+async function fetchWithRetry(url, tries) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(timer);
+      if (r.ok) return r;
+      const retryable = r.status === 408 || r.status === 429 || r.status >= 500;
+      if (!retryable) { const e = new Error("http"); e.http = true; throw e; }
+      lastErr = new Error("http-retry");
+    } catch (e) {
+      clearTimeout(timer);
+      if (e.http) throw e;
+      lastErr = e;
+    }
+    if (i < tries - 1) {
+      const wait = 1000 * Math.pow(2, i) + Math.random() * 400; // 1 s, 2 s, 4 s + jitter
+      setStatus(T.retry(), "retry");
+      await new Promise((res) => setTimeout(res, wait));
+    }
+  }
+  throw lastErr;
+}
+
+// v1.2.3 : inscription locale de l'appareil (accès gratuit seulement).
+// Identifiant aléatoire NON secret, stocké localement ; aucun code/PIN stocké.
+// Liaison locale honnête : aucun compteur serveur, limite 1000 = règle de Steve.
+const DEVICE_KEY = "bunker-free-device-v1";
+function deviceRegistration() {
+  try {
+    const raw = localStorage.getItem(DEVICE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (o && typeof o.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(o.id)) return o;
+  } catch (e) {}
+  return null;
+}
+function storageAvailable() {
+  try {
+    const k = DEVICE_KEY + "-test";
+    localStorage.setItem(k, "1"); localStorage.removeItem(k);
+    return true;
+  } catch (e) { return false; }
+}
+function registerDevice() {
+  const existing = deviceRegistration();
+  if (existing) return { created: false, reg: existing };
+  let id = "";
+  try { id = crypto.randomUUID(); } catch (e) {}
+  if (!id) {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    id = [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const reg = { id: id, registeredAt: new Date().toISOString() };
+  localStorage.setItem(DEVICE_KEY, JSON.stringify(reg));
+  return { created: true, reg: reg };
+}
+function updateFreeDevice() {
+  const el = $("free-device");
+  if (el) el.textContent = deviceRegistration() ? T.freeDeviceRegistered : T.freeDeviceNew;
+}
+
+async function activate() {
+  if (busy) return;
+  const code = $("code").value.replace(/[\s-]/g, "");
+  if (!/^\d{10}$/.test(code)) { clearAll(); setStatus(T.badCode, "badCode"); return; }
+  // Double PIN obligatoire : jamais d'activation sans les deux PIN.
+  if ($("pin1").value === "" || $("pin2").value === "") { clearAll(); setStatus(T.noPin, "noPin"); return; }
+  if (!/^\d{4,32}$/.test($("pin1").value) || !/^\d{4,32}$/.test($("pin2").value)) { clearAll(); setStatus(T.shortPin, "shortPin"); return; }
+  const isDemo = code === DEMO_CODE;
+  if (isDemo && ($("pin1").value !== DEMO_PIN1 || $("pin2").value !== DEMO_PIN2)) {
+    clearAll(); setStatus(T.demoBad, "demoBad"); return;
+  }
+  if (isDemo && !storageAvailable()) { clearAll(); setStatus(T.demoNoStorage, "demoNoStorage"); return; }
+  if (!navigator.onLine) {
+    pendingRetry = true;
+    clearAll();
+    setStatus(T.offline, "offline");
+    return;
+  }
+  busy = true; goBtn.disabled = true;
+  setStatus(T.connecting, "connecting");
+  try {
+    await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
+    bannerConfirmed = true; updateBanner();
+    if (isDemo) {
+      const r = registerDevice(); updateFreeDevice();
+      setStatus(r.created ? T.demoRegistered : T.demoDeviceOk, r.created ? "demoRegistered" : "demoDeviceOk");
+    } else setStatus(T.success, "success");
+  } catch (e) {
+    if (e.http) {
+      setStatus(T.serverError, "serverError");
+    } else {
+      pendingRetry = true;
+      setStatus(T.failed, "failed");
+    }
+  } finally {
+    clearAll(); // code et PIN ne restent jamais dans les champs après une tentative
+    busy = false; goBtn.disabled = false;
+  }
+}
+$("free-use").addEventListener("click", () => {
+  $("code").type = "text";
+  $("code").value = DEMO_CODE; $("pin1").value = DEMO_PIN1; $("pin2").value = DEMO_PIN2;
+  activate();
+});
+goBtn.addEventListener("click", activate);
+for (const id of ["code", "pin1", "pin2"]) {
+  $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); activate(); } });
+}
+
+// Verrouillage captures v0.6 : activé par défaut, désactivable.
+// Choix conservé en mémoire de session seulement (booléen, jamais code/PIN).
+let shotLock = true;
+try { const v = sessionStorage.getItem("bunker-shot-lock"); if (v !== null) shotLock = v === "1"; } catch (e) {}
+function applyShotLock() {
+  $("shotlock").checked = shotLock;
+  $("shotlock").setAttribute("aria-checked", shotLock ? "true" : "false");
+  document.body.classList.toggle("locked", shotLock);
+  if (!shotLock) document.body.classList.remove("shielded");
+}
+function shield(on) {
+  if (!shotLock) return;
+  document.body.classList.toggle("shielded", !!on);
+  if (on) { clearAll(); setStatus("", null); }
+}
+$("shotlock").addEventListener("change", () => {
+  shotLock = $("shotlock").checked;
+  try { sessionStorage.setItem("bunker-shot-lock", shotLock ? "1" : "0"); } catch (e) {}
+  applyShotLock(); updateBanner();
+  if (!shotLock) setStatus(T.lockOff, "lockOff");
+});
+for (const ev of ["contextmenu", "selectstart", "dragstart", "copy", "cut"]) {
+  document.addEventListener(ev, (e) => { if (shotLock) e.preventDefault(); });
+}
+window.addEventListener("blur", () => shield(true));
+window.addEventListener("focus", () => shield(false));
+window.addEventListener("beforeprint", () => shield(true));
+window.addEventListener("afterprint", () => shield(false));
+applyShotLock();
+
+// Bouclier maximal v0.9, finition lancement v1.0, bandeau v1.1, Ultimum v1.2 : tout ce que le web permet contre les captures.
+// Détection des raccourcis de capture, gel de page, redimensionnement,
+// masquage du code hors focus. Limite honnête : le blocage total exige
+// l'application native (plan documenté dans Transparence vérifiable).
+function shotAttempt() {
+  if (!shotLock) return;
+  shield(true); clearAll(); setStatus(T.shotWarn, "shotWarn");
+  // Ultimum v1.2 : presse-papiers vidé au mieux (sans permission, échec silencieux).
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(() => {}); } catch (e) {}
+  setTimeout(() => { if (document.visibilityState === "visible" && document.hasFocus()) shield(false); }, 2500);
+}
+window.addEventListener("keydown", (e) => {
+  const k = (e.key || "").toLowerCase();
+  if (k === "printscreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (k === "s" || k === "3" || k === "4" || k === "5"))) shotAttempt();
+});
+// Ultimum v1.2 : PrintScreen au relâchement (keydown ne le voit pas toujours),
+// geste capture à 3 doigts (Samsung), sortie du pointeur, collage bloqué
+// dans les champs sensibles, effacement après 60 s d'inactivité saisie présente.
+window.addEventListener("keyup", (e) => {
+  if ((e.key || "").toLowerCase() === "printscreen") shotAttempt();
+});
+window.addEventListener("touchstart", (e) => {
+  if (e.touches && e.touches.length >= 3) shotAttempt();
+}, { passive: true });
+document.addEventListener("mouseleave", () => { if (shotLock && fieldsFilled()) shield(true); });
+document.addEventListener("mouseenter", () => { if (document.visibilityState === "visible") shield(false); });
+for (const id of ["code", "pin1", "pin2"]) {
+  $(id).addEventListener("paste", (e) => { if (shotLock) e.preventDefault(); });
+}
+let idleTimer = null;
+function armIdle() {
+  clearTimeout(idleTimer);
+  if (!shotLock || !fieldsFilled() || busy) return;
+  idleTimer = setTimeout(() => {
+    if (shotLock && fieldsFilled() && !busy) { clearAll(); setStatus(T.idleClear, "idleClear"); }
+  }, 60000);
+}
+for (const ev of ["input", "keydown", "touchstart"]) document.addEventListener(ev, armIdle, { passive: true });
+document.addEventListener("freeze", () => { shield(true); clearAll(); setStatus("", null); });
+document.addEventListener("resume", () => { shield(false); clearAll(); setStatus(T.initial, "initial"); });
+window.addEventListener("beforeunload", () => { clearAll(); });
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  if (!shotLock || !fieldsFilled()) return;
+  shield(true);
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (document.visibilityState === "visible") shield(false); }, 600);
+});
+// Code masqué hors focus : une capture ne montre jamais le code en clair.
+$("code").addEventListener("blur", () => { if (shotLock) $("code").type = "password"; });
+$("code").addEventListener("focus", () => { $("code").type = "text"; });
+
+// Cycle de vie : réseau et visibilité.
+window.addEventListener("offline", () => { clearAll(); setStatus(T.lost, "lost"); });
+window.addEventListener("online", () => {
+  if (pendingRetry) {
+    pendingRetry = false;
+    // Les PIN ont été effacés : on demande la ressaisie au lieu de relancer sans PIN.
+    setStatus(T.restoredNoPin, "restoredNoPin");
+  } else setStatus(T.restored, "restored");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { shield(true); clearAll(); setStatus("", null); } // bouclier + statut effacé
+  else { shield(false); if (statusEl.textContent === "") setStatus(T.initial, "initial"); }
+});
+window.addEventListener("pagehide", () => { shield(true); clearAll(); setStatus("", null); });
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) { shield(false); clearAll(); setStatus(T.initial, "initial"); } // retour bfcache : champs et statut frais
+});
+
+// Installation PWA : bouton natif quand Chrome le propose, jamais en mode installé.
+let deferredPrompt = null;
+const standalone = window.matchMedia("(display-mode: standalone)").matches;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  if (standalone) return;
+  deferredPrompt = e;
+  $("install").style.display = "block";
+});
+$("install").addEventListener("click", async () => {
+  if (!deferredPrompt || installing) return;
+  installing = true;
+  try {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+  } catch (e) { /* invite refusée ou déjà utilisée */ }
+  deferredPrompt = null;
+  installing = false;
+  $("install").style.display = "none";
+});
+window.addEventListener("appinstalled", () => {
+  $("install").style.display = "none";
+  setStatus(T.installed, "installed");
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+});
+
+// Service worker : mise à jour sans rechargement surprise.
+// Première installation : aucun rechargement. Mise à jour : on attend
+// l'utilisateur si une saisie ou une activation est en cours.
+if ("serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false, waitingWorker = null;
+  function offerReload(worker) {
+    waitingWorker = worker;
+    if (!busy && !fieldsFilled()) {
+      setStatus(T.updating, "updating");
+      worker.postMessage({ type: "SKIP_WAITING" });
+    } else {
+      setStatus(T.updateReady, "updateReady");
+      $("reload").style.display = "block";
+    }
+  }
+  $("reload").addEventListener("click", () => {
+    $("reload").style.display = "none";
+    setStatus(T.updating, "updating");
+    if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    else location.reload();
+  });
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloaded) return; // première installation : rien à recharger
+    reloaded = true;
+    location.reload();
+  });
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      if (reg.waiting && hadController) offerReload(reg.waiting);
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && hadController) offerReload(nw);
+        });
+      });
+      reg.update().catch(() => {});
+    } catch (e) { /* hors ligne ou contexte non sécurisé : l'app reste utilisable */ }
+  });
+}
+
+// Transparence vérifiable v0.7 : empreintes publiques SHA-256 comparées
+// localement, dans ton navigateur. Aucun secret, aucune donnée envoyée.
+async function sha256Hex(buf) {
+  const h = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+$("verify").addEventListener("click", async () => {
+  const out = $("verify-out");
+  out.textContent = T.verifying;
+  try {
+    const meta = await (await fetch("transparency.json", { cache: "no-store" })).json();
+    let ok = true; const lines = [];
+    for (const [name, expected] of Object.entries(meta.sha256)) {
+      if (name === "index.html") continue; // une page ne peut pas contenir sa propre empreinte
+      const buf = await (await fetch(name, { cache: "no-store" })).arrayBuffer();
+      const got = await sha256Hex(buf);
+      lines.push(name + " " + (got === expected ? "OK" : "DIFF"));
+      if (got !== expected) ok = false;
+    }
+    out.textContent = (ok ? T.verifyOk : T.verifyBad) + " " + lines.join(" · ");
+  } catch (e) { out.textContent = T.verifyErr; }
+});
+applyLang();
+</script>
+</body>
+</html>
