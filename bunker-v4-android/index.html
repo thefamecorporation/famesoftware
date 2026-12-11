@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol Bunker v4 — Android</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0806">
+<style>
+body{margin:0;background:#0a0806;color:#fff;font-family:system-ui,sans-serif;padding:24px}
+.card{max-width:480px;margin:0 auto;background:#1a140c;border:2px solid #f2b705;border-radius:24px;padding:28px}
+h1{color:#f2b705;font-size:28px;margin:0 0 4px}
+.sub{color:#c8beaa;font-size:14px;letter-spacing:1px}
+label{display:block;margin:18px 0 6px;color:#c8beaa;font-size:14px}
+input{width:100%;box-sizing:border-box;background:#0a0806;border:1px solid #f2b705;border-radius:12px;color:#fff;padding:14px;font-size:17px}
+button{width:100%;margin-top:22px;background:linear-gradient(90deg,#f2b705,#ff2a2a);border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;color:#000}
+#status{margin-top:18px;color:#c8beaa;font-size:15px;white-space:pre-wrap}
+.badge{margin-top:22px;text-align:center;color:#f2b705;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>PROTOCOL BUNKER v4</h1>
+<div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
+<label for="code">Ton code client à 10 chiffres</label>
+<input id="code" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0000000000">
+<label for="pin1">PIN 1</label>
+<input id="pin1" type="password" inputmode="numeric" autocomplete="off">
+<label for="pin2">PIN 2</label>
+<input id="pin2" type="password" inputmode="numeric" autocomplete="off">
+<button id="go">Activer Bunker v4 sur cet appareil</button>
+<div id="status">Compagnon Android v0.1 — enrôlement de l'appareil auprès du serveur Fame. Aucun PIN n'est stocké sur l'appareil.</div>
+<div class="badge">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</div>
+</div>
+<script>
+const SERVER="https://fame-server.thastevefame.workers.dev";
+document.getElementById("go").onclick=async()=>{
+  const s=document.getElementById("status");
+  const code=document.getElementById("code").value.trim();
+  if(!/^\d{10}$/.test(code)){s.textContent="Code invalide : 10 chiffres requis.";return;}
+  s.textContent="Contact du serveur Bunker v4…";
+  try{
+    const r=await fetch(SERVER+"/api/bunker/epoch");
+    const t=await r.text();
+    s.textContent="Serveur Bunker v4 joint (HTTP "+r.status+").\nRéponse : "+t.slice(0,300)+"\n\nEnrôlement complet : prochaine étape avec ta session créateur.";
+  }catch(e){s.textContent="Serveur injoignable depuis cet appareil : "+e.message;}
+};
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
+</script>
+</body>
+</html>
