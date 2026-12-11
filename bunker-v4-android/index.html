@@ -11,30 +11,34 @@
 <style>
 body{margin:0;background:#0a0806;color:#fff;font-family:system-ui,sans-serif;padding:24px}
 .card{max-width:480px;margin:0 auto;background:#1a140c;border:2px solid #f2b705;border-radius:24px;padding:28px}
-h1{color:#f2b705;font-size:28px;margin:0 0 4px}
+h1{color:#f2b705;font-size:clamp(20px,6.2vw,28px);white-space:nowrap;margin:0 0 4px}
 .sub{color:#c8beaa;font-size:14px;letter-spacing:1px}
 label{display:block;margin:18px 0 6px;color:#c8beaa;font-size:14px}
 input{width:100%;box-sizing:border-box;background:#0a0806;border:1px solid #f2b705;border-radius:12px;color:#fff;padding:14px;font-size:17px}
 button{width:100%;margin-top:22px;background:linear-gradient(90deg,#f2b705,#ff2a2a);border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;color:#000}
 button:disabled{opacity:.55}
 #install{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+#reload{display:none;background:#0a0806;color:#f2b705;border:2px solid #f2b705}
+#lang{width:auto;margin:0 0 14px auto;display:block;background:none;border:1px solid #f2b705;border-radius:999px;padding:6px 14px;font-size:13px;color:#f2b705}
 #status{margin-top:18px;color:#c8beaa;font-size:15px;white-space:pre-wrap}
 .badge{margin-top:22px;text-align:center;color:#f2b705;font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
 <div class="card">
+<button id="lang" type="button">EN</button>
 <h1>PROTOCOL BUNKER v4</h1>
 <div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
-<label for="code">Ton code client à 10 chiffres</label>
-<input id="code" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0000000000">
+<label for="code" id="lbl-code">Ton code client à 10 chiffres</label>
+<input id="code" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0000000000" enterkeyhint="next">
 <label for="pin1">PIN 1</label>
-<input id="pin1" type="password" inputmode="numeric" autocomplete="off">
+<input id="pin1" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="next">
 <label for="pin2">PIN 2</label>
-<input id="pin2" type="password" inputmode="numeric" autocomplete="off">
+<input id="pin2" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="done">
 <button id="go">Activer Bunker v4 sur cet appareil</button>
 <button id="install">Installer l'application sur cet appareil</button>
-<div id="status">Compagnon Android v0.2 stabilisé — enrôlement de l'appareil auprès du serveur Fame. Aucun PIN n'est stocké sur l'appareil.</div>
+<button id="reload">Recharger</button>
+<div id="status" aria-live="polite"></div>
 <div class="badge">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</div>
 </div>
 <script>
@@ -44,10 +48,72 @@ const $ = (id) => document.getElementById(id);
 const statusEl = $("status"), goBtn = $("go");
 let busy = false, pendingRetry = false;
 
+// Textes FR/EN (GAMMA) : courts, honnêtes, aucun jargon, aucun détail technique.
+const TEXTS = {
+  fr: {
+    code: "Ton code client à 10 chiffres",
+    go: "Activer Bunker v4 sur cet appareil",
+    install: "Installer l'application sur cet appareil",
+    reload: "Recharger",
+    initial: "Compagnon Android, version 0.3. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
+    noPin: "Entre tes deux PIN pour continuer.",
+    offline: "Pas de connexion. L'activation reprendra automatiquement dès que le réseau revient — tu devras ressaisir tes PIN.",
+    connecting: "Connexion au serveur Bunker v4…",
+    retry: (s, n, t) => "Serveur injoignable. Nouvel essai dans " + s + " s… (essai " + n + " sur " + t + ")",
+    success: "Serveur Bunker v4 joint. Ton appareil est reconnu. L'activation complète se termine avec ta session — rien d'autre à faire ici pour l'instant.",
+    serverError: "Le serveur Bunker v4 a répondu avec une erreur. Réessaie dans un moment.",
+    failed: "Serveur injoignable après plusieurs essais. Vérifie ta connexion : l'activation reprendra automatiquement dès que le réseau revient — tu devras ressaisir tes PIN.",
+    lost: "Connexion perdue. Tes PIN ont été effacés des champs par sécurité.",
+    restored: "Connexion rétablie.",
+    updateReady: "Une mise à jour du compagnon est prête. Recharge quand tu es prêt — rien ne sera perdu.",
+    updating: "Une mise à jour du compagnon s'applique…",
+    installed: "Bunker v4 est déjà installé sur cet appareil."
+  },
+  en: {
+    code: "Your 10-digit client code",
+    go: "Activate Bunker v4 on this device",
+    install: "Install the app on this device",
+    reload: "Reload",
+    initial: "Android companion, version 0.3. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    badCode: "Your client code is exactly 10 digits. Check it and try again.",
+    noPin: "Enter both PINs to continue.",
+    offline: "No connection. Activation will resume automatically when the network returns — you will need to re-enter your PINs.",
+    connecting: "Connecting to the Bunker v4 server…",
+    retry: (s, n, t) => "Server unreachable. Retrying in " + s + " s… (attempt " + n + " of " + t + ")",
+    success: "Bunker v4 server reached. Your device is recognized. Full activation finishes with your session — nothing else to do here for now.",
+    serverError: "The Bunker v4 server replied with an error. Try again in a moment.",
+    failed: "Server unreachable after several attempts. Check your connection: activation will resume automatically when the network returns — you will need to re-enter your PINs.",
+    lost: "Connection lost. Your PINs were cleared from the fields for security.",
+    restored: "Connection restored.",
+    updateReady: "A companion update is ready. Reload when you are ready — nothing will be lost.",
+    updating: "A companion update is being applied…",
+    installed: "Bunker v4 is already installed on this device."
+  }
+};
+let lang = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
+let T = TEXTS[lang];
+function applyLang() {
+  T = TEXTS[lang];
+  document.documentElement.lang = lang === "en" ? "en" : "fr";
+  $("lbl-code").textContent = T.code;
+  goBtn.textContent = T.go;
+  $("install").textContent = T.install;
+  $("reload").textContent = T.reload;
+  $("lang").textContent = lang === "en" ? "FR" : "EN";
+  setStatus(T.initial);
+}
+$("lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; applyLang(); });
+
 function setStatus(t) { statusEl.textContent = t; }
 function clearPins() { $("pin1").value = ""; $("pin2").value = ""; }
+function fieldsFilled() {
+  return $("code").value.trim() !== "" || $("pin1").value !== "" || $("pin2").value !== "";
+}
 
-// Réseau : délai maximal par tentative + réessaies à délai croissant (plan OMEGA AI).
+// Réseau : délai maximal par tentative + réessaies à délai croissant.
+// Les erreurs serveur temporaires (408/429/5xx) sont réessayées (GET seulement) ;
+// une réponse en erreur n'est jamais présentée comme un succès.
 async function fetchWithRetry(url, tries) {
   let lastErr;
   for (let i = 0; i < tries; i++) {
@@ -56,15 +122,19 @@ async function fetchWithRetry(url, tries) {
     try {
       const r = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
       clearTimeout(timer);
-      return r;
+      if (r.ok) return r;
+      const retryable = r.status === 408 || r.status === 429 || r.status >= 500;
+      if (!retryable) { const e = new Error("http"); e.http = true; throw e; }
+      lastErr = new Error("http-retry");
     } catch (e) {
       clearTimeout(timer);
+      if (e.http) throw e;
       lastErr = e;
-      if (i < tries - 1) {
-        const wait = 1000 * Math.pow(2, i) + Math.random() * 400; // 1 s, 2 s, 4 s + jitter
-        setStatus("Serveur injoignable, nouvel essai dans " + Math.round(wait / 1000) + " s… (" + (i + 2) + "/" + tries + ")");
-        await new Promise((res) => setTimeout(res, wait));
-      }
+    }
+    if (i < tries - 1) {
+      const wait = 1000 * Math.pow(2, i) + Math.random() * 400; // 1 s, 2 s, 4 s + jitter
+      setStatus(T.retry(Math.round(wait / 1000), i + 2, tries));
+      await new Promise((res) => setTimeout(res, wait));
     }
   }
   throw lastErr;
@@ -72,24 +142,28 @@ async function fetchWithRetry(url, tries) {
 
 async function activate() {
   if (busy) return;
-  const code = $("code").value.trim();
-  if (!/^\d{10}$/.test(code)) { setStatus("Code invalide : 10 chiffres requis."); return; }
+  const code = $("code").value.replace(/[\s-]/g, "");
+  if (!/^\d{10}$/.test(code)) { setStatus(T.badCode); return; }
+  // Double PIN obligatoire : jamais d'activation sans les deux PIN.
+  if ($("pin1").value === "" || $("pin2").value === "") { setStatus(T.noPin); return; }
   if (!navigator.onLine) {
     pendingRetry = true;
-    setStatus("Hors ligne. L'activation reprendra automatiquement au retour du réseau.");
+    clearPins();
+    setStatus(T.offline);
     return;
   }
   busy = true; goBtn.disabled = true;
-  setStatus("Contact du serveur Bunker v4…");
+  setStatus(T.connecting);
   try {
-    const r = await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
-    const t = await r.text();
-    setStatus("Serveur Bunker v4 joint (HTTP " + r.status + ").\nRéponse : " + t.slice(0, 300) +
-      "\n\nEnrôlement complet : prochaine étape avec ta session créateur.");
+    await fetchWithRetry(SERVER + "/api/bunker/epoch", 4);
+    setStatus(T.success);
   } catch (e) {
-    pendingRetry = true;
-    setStatus("Serveur injoignable après plusieurs essais : " + e.message +
-      "\nL'activation reprendra automatiquement au retour du réseau.");
+    if (e.http) {
+      setStatus(T.serverError);
+    } else {
+      pendingRetry = true;
+      setStatus(T.failed);
+    }
   } finally {
     clearPins(); // les PIN ne restent jamais dans les champs après une tentative
     busy = false; goBtn.disabled = false;
@@ -97,21 +171,29 @@ async function activate() {
 }
 goBtn.addEventListener("click", activate);
 
-// Cycle de vie : réseau et visibilité (plan OMEGA AI).
-window.addEventListener("offline", () => setStatus("Connexion perdue. Tes PIN ont été effacés des champs par sécurité."));
+// Cycle de vie : réseau et visibilité.
+window.addEventListener("offline", () => { clearPins(); setStatus(T.lost); });
 window.addEventListener("online", () => {
-  if (pendingRetry) { pendingRetry = false; activate(); }
-  else setStatus("Connexion rétablie.");
+  if (pendingRetry) {
+    pendingRetry = false;
+    // Les PIN ont été effacés : on demande la ressaisie au lieu de relancer sans PIN.
+    setStatus(T.restored + " " + T.noPin);
+  } else setStatus(T.restored);
 });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") clearPins();
 });
 window.addEventListener("pagehide", clearPins);
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) { clearPins(); setStatus(T.initial); } // retour bfcache : statut frais
+});
 
-// Installation PWA : bouton natif quand Chrome le propose.
+// Installation PWA : bouton natif quand Chrome le propose, jamais en mode installé.
 let deferredPrompt = null;
+const standalone = window.matchMedia("(display-mode: standalone)").matches;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
+  if (standalone) return;
   deferredPrompt = e;
   $("install").style.display = "block";
 });
@@ -122,33 +204,55 @@ $("install").addEventListener("click", async () => {
   deferredPrompt = null;
   $("install").style.display = "none";
 });
-window.addEventListener("appinstalled", () => { $("install").style.display = "none"; });
+window.addEventListener("appinstalled", () => {
+  $("install").style.display = "none";
+  setStatus(T.installed);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+});
 
-// Service worker : enregistrement + mise à jour propre, rechargement une seule fois.
+// Service worker : mise à jour sans rechargement surprise.
+// Première installation : aucun rechargement. Mise à jour : on attend
+// l'utilisateur si une saisie ou une activation est en cours.
 if ("serviceWorker" in navigator) {
-  let reloaded = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false, waitingWorker = null;
+  function offerReload(worker) {
+    waitingWorker = worker;
+    if (!busy && !fieldsFilled()) {
+      setStatus(T.updating);
+      worker.postMessage({ type: "SKIP_WAITING" });
+    } else {
+      setStatus(T.updateReady);
+      $("reload").style.display = "block";
+    }
+  }
+  $("reload").addEventListener("click", () => {
+    $("reload").style.display = "none";
+    setStatus(T.updating);
+    if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    else location.reload();
+  });
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloaded) return;
+    if (!hadController || reloaded) return; // première installation : rien à recharger
     reloaded = true;
     location.reload();
   });
   window.addEventListener("load", async () => {
     try {
       const reg = await navigator.serviceWorker.register("sw.js");
+      if (reg.waiting && hadController) offerReload(reg.waiting);
       reg.addEventListener("updatefound", () => {
         const nw = reg.installing;
         if (!nw) return;
         nw.addEventListener("statechange", () => {
-          if (nw.state === "installed" && navigator.serviceWorker.controller) {
-            setStatus("Mise à jour du compagnon prête, application en cours…");
-            nw.postMessage({ type: "SKIP_WAITING" });
-          }
+          if (nw.state === "installed" && hadController) offerReload(nw);
         });
       });
       reg.update().catch(() => {});
     } catch (e) { /* hors ligne ou contexte non sécurisé : l'app reste utilisable */ }
   });
 }
+applyLang();
 </script>
 </body>
 </html>
