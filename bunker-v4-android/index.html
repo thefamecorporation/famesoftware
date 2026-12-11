@@ -7,6 +7,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0a0806">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://fame-server.thastevefame.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
 body{margin:0;background:#0a0806;color:#fff;font-family:system-ui,sans-serif;padding:24px}
@@ -30,11 +32,11 @@ button:disabled{opacity:.55}
 <h1>PROTOCOL BUNKER v4</h1>
 <div class="sub">AES-512-QUANTUM • POST-QUANTUM SECURITY • ANDROID</div>
 <label for="code" id="lbl-code">Ton code client à 10 chiffres</label>
-<input id="code" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0000000000" enterkeyhint="next">
+<input id="code" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="14" placeholder="0000000000" enterkeyhint="next">
 <label for="pin1">PIN 1</label>
-<input id="pin1" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="next">
+<input id="pin1" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore enterkeyhint="next">
 <label for="pin2">PIN 2</label>
-<input id="pin2" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="done">
+<input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore enterkeyhint="done">
 <button id="go">Activer Bunker v4 sur cet appareil</button>
 <button id="install">Installer l'application sur cet appareil</button>
 <button id="reload">Recharger</button>
@@ -55,16 +57,17 @@ const TEXTS = {
     go: "Activer Bunker v4 sur cet appareil",
     install: "Installer l'application sur cet appareil",
     reload: "Recharger",
-    initial: "Compagnon Android, version 0.3. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    initial: "Compagnon Android, version 0.4. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
     badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
     noPin: "Entre tes deux PIN pour continuer.",
+    shortPin: "Chaque PIN compte au moins 4 chiffres.",
     offline: "Pas de connexion. L'activation reprendra automatiquement dès que le réseau revient — tu devras ressaisir tes PIN.",
     connecting: "Connexion au serveur Bunker v4…",
-    retry: (s, n, t) => "Serveur injoignable. Nouvel essai dans " + s + " s… (essai " + n + " sur " + t + ")",
-    success: "Serveur Bunker v4 joint. Ton appareil est reconnu. L'activation complète se termine avec ta session — rien d'autre à faire ici pour l'instant.",
+    retry: () => "Connexion au serveur Bunker v4…",
+    success: "Contact avec le serveur Bunker v4 confirmé. L'activation complète se termine avec ta session — rien d'autre à faire ici pour l'instant.",
     serverError: "Le serveur Bunker v4 a répondu avec une erreur. Réessaie dans un moment.",
     failed: "Serveur injoignable après plusieurs essais. Vérifie ta connexion : l'activation reprendra automatiquement dès que le réseau revient — tu devras ressaisir tes PIN.",
-    lost: "Connexion perdue. Tes PIN ont été effacés des champs par sécurité.",
+    lost: "Connexion perdue. Ton code et tes PIN ont été effacés des champs par sécurité.",
     restored: "Connexion rétablie.",
     updateReady: "Une mise à jour du compagnon est prête. Recharge quand tu es prêt — rien ne sera perdu.",
     updating: "Une mise à jour du compagnon s'applique…",
@@ -75,16 +78,17 @@ const TEXTS = {
     go: "Activate Bunker v4 on this device",
     install: "Install the app on this device",
     reload: "Reload",
-    initial: "Android companion, version 0.3. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    initial: "Android companion, version 0.4. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
     badCode: "Your client code is exactly 10 digits. Check it and try again.",
     noPin: "Enter both PINs to continue.",
+    shortPin: "Each PIN is at least 4 digits.",
     offline: "No connection. Activation will resume automatically when the network returns — you will need to re-enter your PINs.",
     connecting: "Connecting to the Bunker v4 server…",
-    retry: (s, n, t) => "Server unreachable. Retrying in " + s + " s… (attempt " + n + " of " + t + ")",
-    success: "Bunker v4 server reached. Your device is recognized. Full activation finishes with your session — nothing else to do here for now.",
+    retry: () => "Connecting to the Bunker v4 server…",
+    success: "Contact with the Bunker v4 server confirmed. Full activation finishes with your session — nothing else to do here for now.",
     serverError: "The Bunker v4 server replied with an error. Try again in a moment.",
     failed: "Server unreachable after several attempts. Check your connection: activation will resume automatically when the network returns — you will need to re-enter your PINs.",
-    lost: "Connection lost. Your PINs were cleared from the fields for security.",
+    lost: "Connection lost. Your code and PINs were cleared from the fields for security.",
     restored: "Connection restored.",
     updateReady: "A companion update is ready. Reload when you are ready — nothing will be lost.",
     updating: "A companion update is being applied…",
@@ -107,6 +111,7 @@ $("lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; 
 
 function setStatus(t) { statusEl.textContent = t; }
 function clearPins() { $("pin1").value = ""; $("pin2").value = ""; }
+function clearAll() { $("code").value = ""; clearPins(); } // code client effacé comme les PIN (anti-fuite v0.4)
 function fieldsFilled() {
   return $("code").value.trim() !== "" || $("pin1").value !== "" || $("pin2").value !== "";
 }
@@ -133,7 +138,7 @@ async function fetchWithRetry(url, tries) {
     }
     if (i < tries - 1) {
       const wait = 1000 * Math.pow(2, i) + Math.random() * 400; // 1 s, 2 s, 4 s + jitter
-      setStatus(T.retry(Math.round(wait / 1000), i + 2, tries));
+      setStatus(T.retry());
       await new Promise((res) => setTimeout(res, wait));
     }
   }
@@ -143,12 +148,13 @@ async function fetchWithRetry(url, tries) {
 async function activate() {
   if (busy) return;
   const code = $("code").value.replace(/[\s-]/g, "");
-  if (!/^\d{10}$/.test(code)) { setStatus(T.badCode); return; }
+  if (!/^\d{10}$/.test(code)) { clearAll(); setStatus(T.badCode); return; }
   // Double PIN obligatoire : jamais d'activation sans les deux PIN.
-  if ($("pin1").value === "" || $("pin2").value === "") { setStatus(T.noPin); return; }
+  if ($("pin1").value === "" || $("pin2").value === "") { clearAll(); setStatus(T.noPin); return; }
+  if ($("pin1").value.length < 4 || $("pin2").value.length < 4) { clearAll(); setStatus(T.shortPin); return; }
   if (!navigator.onLine) {
     pendingRetry = true;
-    clearPins();
+    clearAll();
     setStatus(T.offline);
     return;
   }
@@ -165,14 +171,14 @@ async function activate() {
       setStatus(T.failed);
     }
   } finally {
-    clearPins(); // les PIN ne restent jamais dans les champs après une tentative
+    clearAll(); // code et PIN ne restent jamais dans les champs après une tentative
     busy = false; goBtn.disabled = false;
   }
 }
 goBtn.addEventListener("click", activate);
 
 // Cycle de vie : réseau et visibilité.
-window.addEventListener("offline", () => { clearPins(); setStatus(T.lost); });
+window.addEventListener("offline", () => { clearAll(); setStatus(T.lost); });
 window.addEventListener("online", () => {
   if (pendingRetry) {
     pendingRetry = false;
@@ -181,11 +187,12 @@ window.addEventListener("online", () => {
   } else setStatus(T.restored);
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") clearPins();
+  if (document.visibilityState === "hidden") { clearAll(); setStatus(""); } // statut effacé en arrière-plan
+  else if (statusEl.textContent === "") setStatus(T.initial);
 });
-window.addEventListener("pagehide", clearPins);
+window.addEventListener("pagehide", () => { clearAll(); setStatus(""); });
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted) { clearPins(); setStatus(T.initial); } // retour bfcache : statut frais
+  if (e.persisted) { clearAll(); setStatus(T.initial); } // retour bfcache : champs et statut frais
 });
 
 // Installation PWA : bouton natif quand Chrome le propose, jamais en mode installé.
