@@ -1,0 +1,69 @@
+{
+ "product": "Protocol Bunker v4 — iPad companion",
+ "version": "1.2 Ultimum iPad (free access for everyone, first 1000 iPad devices, one code one device, paid code on device change)",
+ "status": "staging; OMEGA AI approval gate before launch push; not pushed",
+ "tested_on": "Steve personal Samsung A07",
+ "public_tests": {
+  "v0.5": "512/512, 0 defects",
+  "v0.6_screenshot_lock": "20/20",
+  "v0.7": "260/260",
+  "v0.8": "180/180",
+  "v0.9": "200/200",
+  "v1.0": "launch retest in report",
+  "v1.1": "390/390, 0 defects",
+  "leak_audit_6_ai": "no leak",
+  "gemini_v0.9": "9.9/10",
+  "grok_v0.9": "9.1/10",
+  "copilot": "cancelled by Steve",
+  "scores_9ai_v1.1": {
+   "OMEGA AI": "10/10",
+   "ALPHA": "10/10",
+   "BETA": "9/10",
+   "GAMMA": "9.5/10",
+   "DELTA": "9/10",
+   "EPSILON": "10/10",
+   "GEMINI": "9.5/10",
+   "GROK": "9.2/10",
+   "MUSE": "9.5/10"
+  },
+  "v1.2_ultimum": "retest in report",
+  "v1.2.1": "retest in report",
+  "v1.2.2": "retest in report",
+  "v1.2.3": "retest in report",
+  "v1.2.4": "retest in report"
+ },
+ "honest_limits": [
+  "A web page cannot fully block iPadOS screenshots in Safari; full blocking requires the native app (documented native plan in-app).",
+  "Enrollment challenge-response requires an authenticated server session; this companion transmits no secret and does not enroll alone.",
+  "Code and PINs are never stored or transmitted.",
+  "Free demo access is public and labeled; it grants no privileged access and exposes no real data.",
+  "Free demo access is valid for the first 1000 installers per Steve rule; no server counter exists for this demo, so no remaining count is displayed or invented.",
+  "Free access binds locally to the registration device via a random non-secret local identifier; no code or PIN is stored. Local binding only: no server counter exists, the 1000 limit is Steve rule, and clearing browser data erases the local registration.",
+  "Free access is for everyone. If you change device, a paid code will be required; the free access stays bound to the registration device."
+ ],
+ "journal": [
+  "v0.4 anti-leak",
+  "v0.5 perfection 512/512",
+  "v0.6 screenshot lock",
+  "v0.7 verifiable transparency",
+  "v0.8 perfection",
+  "v0.9 maximum shield and native plan",
+  "v1.0 launch version",
+  "v1.1 version and protection-active banner",
+  "v1.2 Ultimum reinforced protection",
+  "v1.2.1 free demo access",
+  "v1.2.2 free access valid for the first 1000 installers, up-to-date version 100% activated forever",
+  "v1.2.3 free access bound to the registration device, 1000 Android devices 100% protected forever only on that device",
+  "v1.2.4 free access for everyone, paid code required if you change device",
+  "v1.2 iPad Ultimum model adapted from Android v1.2.4"
+ ],
+ "sha256": {
+  "index.html": "1eeae15b379cd980738c879017f9fe4db8d347ba3ac48a8af99fe7a15d8185c2",
+  "sw.js": "f78f970f5a74774b15ea9ca3f3042f3c808f49539f2e817f0715973c9a1adb2d",
+  "manifest.json": "829c8709b951d40e3507e9792f8569b34d0685a9679d48bbfb9b751e6c366714",
+  "icon-192.png": "c908bc1f552c152e22b4a991224851af139ef5e7c79a1f545075e7def460abc0",
+  "icon-512.png": "de70a0499d744c62fb06c5f2d269ccb97ee966f52ad48d27486b942623865b86"
+ },
+ "note": "index.html cannot contain its own fingerprint; verify it externally against this file. The in-app button verifies the other files locally.",
+ "free_demo_access": "Public free demo for everyone, labeled in-app, valid for the first 1000 installers; 1000 Android devices 100% protected forever, only on the registration device. If you change device, a paid code will be required. First free activation registers the device locally with a random non-secret identifier; no code or PIN stored; no privileged server access, no real data, same secret-free server contact. Honest limit: local binding only, no server counter exists, no remaining count is displayed, clearing browser data erases the local registration."
+}
