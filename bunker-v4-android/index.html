@@ -74,13 +74,13 @@ details ul{padding-left:20px}
 <div id="tr-body">
 <p id="tr-intro">Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.</p>
 <ul>
-<li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,7/10 (v0.7) ; Grok 8,7/10 (v0.7).</li>
+<li id="tr-tests">Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,9/10 (v0.9) ; Grok 9,1/10 (v0.9).</li>
 <li id="tr-nostore">Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.</li>
 <li id="tr-limit">Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.</li>
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
 <li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -103,7 +103,7 @@ const TEXTS = {
     go: "Activer Bunker v4 sur cet appareil",
     install: "Installer l'application sur cet appareil",
     reload: "Recharger",
-    initial: "Compagnon Android, version 0.9. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    initial: "Compagnon Android, version 1.0. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
     badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
     noPin: "Entre tes deux PIN pour continuer.",
     shortPin: "Chaque PIN compte au moins 4 chiffres.",
@@ -124,12 +124,12 @@ const TEXTS = {
     shield: "Écran protégé",
     trTitle: "Transparence vérifiable",
     trIntro: "Résultats publics et limites honnêtes. Aucun secret ici : tu peux vérifier toi-même.",
-    trTests: "Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,7/10 (v0.7) ; Grok 8,7/10 (v0.7).",
+    trTests: "Tests publics : 512/512, 0 défaut (v0.5) ; audit fuite par 6 IA : aucune fuite ; Gemini 9,9/10 (v0.9) ; Grok 9,1/10 (v0.9).",
     trNostore: "Code et PIN : jamais stockés, jamais transmis. Un seul contact serveur, sans ton code ni tes PIN.",
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
     trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
@@ -144,7 +144,7 @@ const TEXTS = {
     go: "Activate Bunker v4 on this device",
     install: "Install the app on this device",
     reload: "Reload",
-    initial: "Android companion, version 0.9. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    initial: "Android companion, version 1.0. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
     badCode: "Your client code is exactly 10 digits. Check it and try again.",
     noPin: "Enter both PINs to continue.",
     shortPin: "Each PIN is at least 4 digits.",
@@ -165,12 +165,12 @@ const TEXTS = {
     shield: "Screen protected",
     trTitle: "Verifiable transparency",
     trIntro: "Public results and honest limits. No secret here: you can verify it yourself.",
-    trTests: "Public tests: 512/512, 0 defects (v0.5); zero-leak audit by 6 AIs: no leak; Gemini 9.7/10 (v0.7); Grok 8.7/10 (v0.7).",
+    trTests: "Public tests: 512/512, 0 defects (v0.5); zero-leak audit by 6 AIs: no leak; Gemini 9.9/10 (v0.9); Grok 9.1/10 (v0.9).",
     trNostore: "Code and PINs: never stored, never transmitted. One server contact only, without your code or PINs.",
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
     trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 bouclier maximal et plan natif.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
@@ -309,7 +309,7 @@ window.addEventListener("beforeprint", () => shield(true));
 window.addEventListener("afterprint", () => shield(false));
 applyShotLock();
 
-// Bouclier maximal v0.9 : tout ce que le web permet contre les captures.
+// Bouclier maximal v0.9, finition lancement v1.0 : tout ce que le web permet contre les captures.
 // Détection des raccourcis de capture, gel de page, redimensionnement,
 // masquage du code hors focus. Limite honnête : le blocage total exige
 // l'application native (plan documenté dans Transparence vérifiable).
