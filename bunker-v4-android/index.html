@@ -24,6 +24,21 @@ button:disabled{opacity:.55}
 #lang{width:auto;margin:0 0 14px auto;display:block;background:none;border:1px solid #f2b705;border-radius:999px;padding:6px 14px;font-size:13px;color:#f2b705}
 #status{margin-top:18px;color:#c8beaa;font-size:15px;white-space:pre-wrap}
 .badge{margin-top:22px;text-align:center;color:#f2b705;font-weight:700;font-size:13px}
+.lockrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;background:#0a0806;border:1px solid #f2b705;border-radius:14px;padding:14px}
+.lockrow .lt{font-size:15px;font-weight:700;color:#fff}
+.lockrow .ls{font-size:13px;color:#c8beaa;margin-top:3px}
+.switch{position:relative;width:58px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:pointer}
+.track{position:absolute;inset:0;background:#3a2f1c;border:1px solid #f2b705;border-radius:999px;pointer-events:none;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#c8beaa;transition:left .2s,background .2s}
+.switch input:checked + .track{background:linear-gradient(90deg,#f2b705,#ff2a2a)}
+.switch input:checked + .track::after{left:29px;background:#000}
+#shield{display:none;position:fixed;inset:0;z-index:99;background:#0a0806;color:#f2b705;align-items:center;justify-content:center;text-align:center;padding:32px;font-weight:700;font-size:20px}
+body.shielded #shield{display:flex}
+body.shielded .card{filter:blur(18px)}
+body.locked{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media print{body *{visibility:hidden!important}#shield{display:flex!important;visibility:visible!important}}
+
 </style>
 </head>
 <body>
@@ -37,12 +52,14 @@ button:disabled{opacity:.55}
 <input id="pin1" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore maxlength="32" enterkeyhint="next">
 <label for="pin2">PIN 2</label>
 <input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore maxlength="32" enterkeyhint="done">
+<div class="lockrow"><div><div class="lt" id="lock-title">Verrouillage captures</div><div class="ls" id="lock-sub">Activé : écran masqué en arrière-plan. Une page web ne peut pas bloquer totalement les captures Android ; le blocage total exige l'application native.</div></div><label class="switch"><input id="shotlock" type="checkbox" checked aria-label="Screenshot lock"><span class="track"></span></label></div>
 <button id="go">Activer Bunker v4 sur cet appareil</button>
 <button id="install">Installer l'application sur cet appareil</button>
 <button id="reload">Recharger</button>
 <div id="status" aria-live="polite"></div>
 <div class="badge">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</div>
 </div>
+<div id="shield">PROTOCOL BUNKER v4<br><span id="shield-sub" style="font-size:15px;color:#c8beaa">Écran protégé</span></div>
 <script>
 "use strict";
 const SERVER = "https://fame-server.thastevefame.workers.dev";
@@ -57,7 +74,7 @@ const TEXTS = {
     go: "Activer Bunker v4 sur cet appareil",
     install: "Installer l'application sur cet appareil",
     reload: "Recharger",
-    initial: "Compagnon Android, version 0.5. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
+    initial: "Compagnon Android, version 0.6. Entre ton code client et tes deux PIN pour activer Bunker v4 sur cet appareil. Aucun PIN n'est stocké sur l'appareil.",
     badCode: "Ton code client compte exactement 10 chiffres. Vérifie-le et réessaie.",
     noPin: "Entre tes deux PIN pour continuer.",
     shortPin: "Chaque PIN compte au moins 4 chiffres.",
@@ -72,14 +89,17 @@ const TEXTS = {
     restoredNoPin: "Connexion rétablie. Entre tes deux PIN pour continuer.",
     updateReady: "Une mise à jour du compagnon est prête. Recharge quand tu es prêt — rien ne sera perdu.",
     updating: "Une mise à jour du compagnon s'applique…",
-    installed: "Bunker v4 est déjà installé sur cet appareil."
+    installed: "Bunker v4 est déjà installé sur cet appareil.",
+    lockTitle: "Verrouillage captures",
+    lockSub: "Activé : écran masqué en arrière-plan. Une page web ne peut pas bloquer totalement les captures Android ; le blocage total exige l'application native.",
+    shield: "Écran protégé"
   },
   en: {
     code: "Your 10-digit client code",
     go: "Activate Bunker v4 on this device",
     install: "Install the app on this device",
     reload: "Reload",
-    initial: "Android companion, version 0.5. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
+    initial: "Android companion, version 0.6. Enter your client code and your two PINs to activate Bunker v4 on this device. No PIN is stored on the device.",
     badCode: "Your client code is exactly 10 digits. Check it and try again.",
     noPin: "Enter both PINs to continue.",
     shortPin: "Each PIN is at least 4 digits.",
@@ -94,7 +114,10 @@ const TEXTS = {
     restoredNoPin: "Connection restored. Enter both PINs to continue.",
     updateReady: "A companion update is ready. Reload when you are ready — nothing will be lost.",
     updating: "A companion update is being applied…",
-    installed: "Bunker v4 is already installed on this device."
+    installed: "Bunker v4 is already installed on this device.",
+    lockTitle: "Screenshot lock",
+    lockSub: "On: screen hidden in background. A web page cannot fully block Android screenshots; full blocking requires the native app.",
+    shield: "Screen protected"
   }
 };
 let lang = (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
@@ -106,6 +129,9 @@ function applyLang() {
   goBtn.textContent = T.go;
   $("install").textContent = T.install;
   $("reload").textContent = T.reload;
+  $("lock-title").textContent = T.lockTitle;
+  $("lock-sub").textContent = T.lockSub;
+  $("shield-sub").textContent = T.shield;
   $("lang").textContent = lang === "en" ? "FR" : "EN";
   setStatus(statusKey ? (typeof T[statusKey] === "function" ? T[statusKey]() : T[statusKey]) : "");
 }
@@ -182,6 +208,34 @@ for (const id of ["code", "pin1", "pin2"]) {
   $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); activate(); } });
 }
 
+// Verrouillage captures v0.6 : activé par défaut, désactivable.
+// Choix conservé en mémoire de session seulement (booléen, jamais code/PIN).
+let shotLock = true;
+try { const v = sessionStorage.getItem("bunker-shot-lock"); if (v !== null) shotLock = v === "1"; } catch (e) {}
+function applyShotLock() {
+  $("shotlock").checked = shotLock;
+  document.body.classList.toggle("locked", shotLock);
+  if (!shotLock) document.body.classList.remove("shielded");
+}
+function shield(on) {
+  if (!shotLock) return;
+  document.body.classList.toggle("shielded", !!on);
+  if (on) { clearAll(); setStatus("", null); }
+}
+$("shotlock").addEventListener("change", () => {
+  shotLock = $("shotlock").checked;
+  try { sessionStorage.setItem("bunker-shot-lock", shotLock ? "1" : "0"); } catch (e) {}
+  applyShotLock();
+});
+for (const ev of ["contextmenu", "selectstart", "dragstart", "copy", "cut"]) {
+  document.addEventListener(ev, (e) => { if (shotLock) e.preventDefault(); });
+}
+window.addEventListener("blur", () => shield(true));
+window.addEventListener("focus", () => shield(false));
+window.addEventListener("beforeprint", () => shield(true));
+window.addEventListener("afterprint", () => shield(false));
+applyShotLock();
+
 // Cycle de vie : réseau et visibilité.
 window.addEventListener("offline", () => { clearAll(); setStatus(T.lost, "lost"); });
 window.addEventListener("online", () => {
@@ -192,12 +246,12 @@ window.addEventListener("online", () => {
   } else setStatus(T.restored, "restored");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") { clearAll(); setStatus("", null); } // statut effacé en arrière-plan
-  else if (statusEl.textContent === "") setStatus(T.initial, "initial");
+  if (document.visibilityState === "hidden") { shield(true); clearAll(); setStatus("", null); } // bouclier + statut effacé
+  else { shield(false); if (statusEl.textContent === "") setStatus(T.initial, "initial"); }
 });
-window.addEventListener("pagehide", () => { clearAll(); setStatus("", null); });
+window.addEventListener("pagehide", () => { shield(true); clearAll(); setStatus("", null); });
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted) { clearAll(); setStatus(T.initial, "initial"); } // retour bfcache : champs et statut frais
+  if (e.persisted) { shield(false); clearAll(); setStatus(T.initial, "initial"); } // retour bfcache : champs et statut frais
 });
 
 // Installation PWA : bouton natif quand Chrome le propose, jamais en mode installé.
