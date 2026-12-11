@@ -69,10 +69,102 @@
 <script src="assets/js/fame-sync.js" defer></script>
 <script src="assets/js/fame-portails-applications.js"></script>
 <script src="assets/ecosystem-pulse.js" data-site="famesoftware" defer></script>
-<script src="assets/bunker-site-code.js"></script>
+<script>window.BUNKER_SITE_SLUG = "famesoftware";</script>
 <script src="assets/bunker-protocol.js" defer></script>
-<footer class="bunker-badge" data-bunker-badge>
-  <span class="bunker-badge-line">PROTOCOLE BUNKER v3.7 | ENCRYPTION: AES-512-QUANTUM</span>
-  <span class="bunker-badge-sub">Moteur : ML-KEM-1024 + AES-256-GCM + PBKDF2</span>
-</footer>
+<!-- Section achats Protocol Bunker v4 — portail Fame Software (STAGING).
+     À insérer dans https://thefamecorporation.github.io/famesoftware/ (index.html),
+     juste avant le badge Bunker (footer .bunker-badge), pour que l'ancre
+     #buy-bunker existe (le badge v4 des 16 sites y mène).
+     Aucun détail technique (règle de Steve) : marketing seulement.
+     Prix : fourchettes PROPOSÉES, étiquetées comme telles — prix définitifs
+     décidés par Steve. Pack individuel : prix à venir, case en attente. -->
+<style>
+.buy-bunker{max-width:1080px;margin:0 auto;padding:64px 20px 8px;text-align:center;}
+.buy-bunker .kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#9db4ff;}
+.buy-bunker h2{font-size:32px;margin:16px 0 12px;}
+.buy-bunker .lead{font-size:18px;color:#c9d6f5;max-width:760px;margin:0 auto 32px;}
+.buy-bunker .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;text-align:left;}
+.buy-bunker .tier{background:#111a30;border:1px solid #22345e;border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;}
+.buy-bunker .tier.featured{border-color:#2dd4bf;}
+.buy-bunker .tier h3{font-size:20px;margin:0 0 4px;color:#fff;}
+.buy-bunker .tier .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2dd4bf;margin-bottom:8px;}
+.buy-bunker .tier .price{font-size:17px;font-weight:700;margin:10px 0 4px;color:#fff;}
+.buy-bunker .tier .price-note{font-size:13px;color:#9db4ff;margin-bottom:14px;}
+.buy-bunker .tier ul{list-style:none;margin:0 0 20px;padding:0;}
+.buy-bunker .tier li{padding:6px 0 6px 22px;position:relative;color:#c9d6f5;font-size:15px;}
+.buy-bunker .tier li::before{content:"✓";position:absolute;left:0;color:#2dd4bf;font-weight:700;}
+.buy-bunker .tier .btn{margin-top:auto;text-align:center;display:inline-block;background:#2dd4bf;color:#04211d;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:700;}
+.buy-bunker .tier .btn:hover{background:#5eead4;}
+.buy-bunker .note{margin-top:24px;font-size:14px;color:#9db4ff;}
+.buy-bunker .pending{color:#ffd166;font-weight:700;}
+</style>
+<section id="buy-bunker" data-nav-section="buy-bunker" class="buy-bunker">
+  <div class="kicker" data-fr="Protocole Bunker v4" data-en="Protocol Bunker v4">Protocol Bunker v4</div>
+  <h2 data-fr="La sécurité qui se protège elle-même" data-en="Security that protects itself">Security that protects itself</h2>
+  <p class="lead" data-fr="La sécurité post-quantique qui protège les 16 sites de The Fame Corporation — maintenant disponible pour votre organisation. Chaque accès est vérifié, aucun secret n'est jamais exposé. Vente exclusivement sur le portail Fame Software." data-en="The post-quantum security protecting all sixteen sites of The Fame Corporation — now available for your organization. Every access is verified, and no secret is ever exposed. Sold exclusively on the Fame Software portal.">The post-quantum security protecting all sixteen sites of The Fame Corporation — now available for your organization. Every access is verified, and no secret is ever exposed. Sold exclusively on the Fame Software portal.</p>
+  <div class="grid">
+    <div class="tier">
+      <span class="tag" data-fr="Pour un site" data-en="For one site">For one site</span>
+      <h3 data-fr="Pack individuel" data-en="Single-site pack">Single-site pack</h3>
+      <p class="price"><span class="pending" data-fr="Prix à venir" data-en="Pricing to be announced">Pricing to be announced</span></p>
+      <p class="price-note" data-fr="Prix en attente — Steve tranche." data-en="Price pending — Steve decides.">Price pending — Steve decides.</p>
+      <ul>
+        <li data-fr="Protocol Bunker v4 pour un site" data-en="Protocol Bunker v4 for one site">Protocol Bunker v4 for one site</li>
+        <li data-fr="Vos propres clés, vos propres serveurs" data-en="Your own keys, your own servers">Your own keys, your own servers</li>
+        <li data-fr="Intégration par The Fame Corporation" data-en="Integration by The Fame Corporation">Integration by The Fame Corporation</li>
+        <li data-fr="Mises à jour du protocole incluses" data-en="Protocol updates included">Protocol updates included</li>
+      </ul>
+      <a class="btn" href="mailto:famesoftwaresupport@gmail.com?subject=Protocol%20Bunker%20v4%20%E2%80%94%20Single-site%20pack" data-fr="Demander un devis" data-en="Request a quote">Request a quote</a>
+    </div>
+    <div class="tier">
+      <span class="tag" data-fr="Pour les entreprises" data-en="For enterprises">For enterprises</span>
+      <h3>Bunker Enterprise</h3>
+      <p class="price" data-fr="15 000 $ – 50 000 $ US / an" data-en="$15,000 – $50,000 / year">$15,000 – $50,000 / year</p>
+      <p class="price-note" data-fr="Prix proposé — Steve décide du prix définitif." data-en="Proposed pricing — Steve decides the final price.">Proposed pricing — Steve decides the final price.</p>
+      <ul>
+        <li data-fr="Jusqu'à 16 sites" data-en="Up to 16 sites">Up to 16 sites</li>
+        <li data-fr="Intégration à distance incluse" data-en="Remote integration included">Remote integration included</li>
+        <li data-fr="Vos propres clés, vos propres serveurs" data-en="Your own keys, your own servers">Your own keys, your own servers</li>
+        <li data-fr="Support aux heures ouvrables" data-en="Business-hours support">Business-hours support</li>
+        <li data-fr="Documentation d'exploitation incluse" data-en="Operating documentation included">Operating documentation included</li>
+      </ul>
+      <a class="btn" href="mailto:famesoftwaresupport@gmail.com?subject=Protocol%20Bunker%20v4%20%E2%80%94%20Enterprise" data-fr="Demander un devis" data-en="Request a quote">Request a quote</a>
+    </div>
+    <div class="tier featured">
+      <span class="tag" data-fr="Pour les banques" data-en="For banks">For banks</span>
+      <h3>Bunker Bank</h3>
+      <p class="price" data-fr="30 000 $ – 120 000 $ US / an" data-en="$30,000 – $120,000 / year">$30,000 – $120,000 / year</p>
+      <p class="price-note" data-fr="Prix proposé — Steve décide du prix définitif." data-en="Proposed pricing — Steve decides the final price.">Proposed pricing — Steve decides the final price.</p>
+      <ul>
+        <li data-fr="Tout Enterprise, et :" data-en="Everything in Enterprise, plus:">Everything in Enterprise, plus:</li>
+        <li data-fr="Jusqu'à 50 sites" data-en="Up to 50 sites">Up to 50 sites</li>
+        <li data-fr="Déploiement sur place et formation" data-en="On-site deployment and training">On-site deployment and training</li>
+        <li data-fr="Support prioritaire" data-en="Priority support">Priority support</li>
+        <li data-fr="Dossier d'audit" data-en="Audit documentation pack">Audit documentation pack</li>
+        <li data-fr="Revue annuelle de sécurité" data-en="Annual security review">Annual security review</li>
+      </ul>
+      <a class="btn" href="mailto:famesoftwaresupport@gmail.com?subject=Protocol%20Bunker%20v4%20%E2%80%94%20Bank" data-fr="Demander un devis" data-en="Request a quote">Request a quote</a>
+    </div>
+    <div class="tier">
+      <span class="tag" data-fr="Pour les gouvernements" data-en="For governments">For governments</span>
+      <h3>Bunker Government</h3>
+      <p class="price" data-fr="40 000 $ – 180 000 $ US / an" data-en="$40,000 – $180,000 / year">$40,000 – $180,000 / year</p>
+      <p class="price-note" data-fr="Prix proposé — Steve décide du prix définitif." data-en="Proposed pricing — Steve decides the final price.">Proposed pricing — Steve decides the final price.</p>
+      <ul>
+        <li data-fr="Tout Bank, et :" data-en="Everything in Bank, plus:">Everything in Bank, plus:</li>
+        <li data-fr="Sites illimités par agence" data-en="Unlimited sites per agency">Unlimited sites per agency</li>
+        <li data-fr="Déploiement souverain, sur place" data-en="Sovereign on-site deployment">Sovereign on-site deployment</li>
+        <li data-fr="Support 24/7" data-en="24/7 support">24/7 support</li>
+        <li data-fr="Séquestre du code source en option" data-en="Source-code escrow option">Source-code escrow option</li>
+        <li data-fr="Gestionnaire de compte dédié" data-en="Dedicated account manager">Dedicated account manager</li>
+      </ul>
+      <a class="btn" href="mailto:famesoftwaresupport@gmail.com?subject=Protocol%20Bunker%20v4%20%E2%80%94%20Government" data-fr="Demander un devis" data-en="Request a quote">Request a quote</a>
+    </div>
+  </div>
+  <p class="note" data-fr="Intégration unique : 10 000 $ – 50 000 $ US (proposée, selon le palier). Prix définitifs décidés par Steve. Ce que vous ne recevez jamais : l'accès aux codes ou aux serveurs de The Fame Corporation ou d'un autre client — chaque déploiement est entièrement séparé." data-en="One-time integration: $10,000 – $50,000 (proposed, depending on plan). Final pricing decided by Steve. What you never receive: access to the codes or servers of The Fame Corporation or of any other client — every deployment is fully separate.">One-time integration: $10,000 – $50,000 (proposed, depending on plan). Final pricing decided by Steve. What you never receive: access to the codes or servers of The Fame Corporation or of any other client — every deployment is fully separate.</p>
+</section>
+<a class="bunker-badge" data-bunker-badge href="https://thefamecorporation.github.io/famesoftware#buy-bunker">
+  <span class="bunker-badge-line">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</span>
+  <span class="bunker-badge-sub">Moteur: ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + PBKDF2</span>
+</a>
 </body></html>
