@@ -66,6 +66,7 @@ details ul{padding-left:20px}
 <section class="freebox" aria-labelledby="free-title">
 <div class="ft" id="free-title">Accès gratuit — proches</div>
 <div class="fb" id="free-body">Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.
+Valide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.
 Numéro de client : 0000000000
 PIN 1 : 4321 · PIN 2 : 1234</div>
 <button id="free-use" type="button">Utiliser l'accès gratuit</button>
@@ -93,7 +94,7 @@ PIN 1 : 4321 · PIN 2 : 1234</div>
 <li id="tr-enroll">Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.</li>
 <li id="tr-detail">Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.</li>
 <li id="tr-native">Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.</li>
-<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches.</li>
+<li id="tr-journal">Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent.</li>
 </ul>
 <button id="verify" type="button">Vérifier l'intégrité des fichiers</button>
 <div id="verify-out" class="mono" role="status" aria-live="polite"></div>
@@ -146,7 +147,7 @@ const TEXTS = {
     trLimit: "Limite honnête : une page web ne bloque pas totalement les captures Android. Le blocage total exige l'application native.",
     trEnroll: "Enrôlement : le serveur exige une session authentifiée pour le défi-réponse ; ce compagnon ne transmet donc aucun secret et ne prétend pas t'enrôler seul.",
     trDetail: "Détail public : 512/512 (v0.5), 260/260 (v0.7), verrou captures 20/20 (v0.6), 390/390 (v1.1), audit fuite 6 IA aucune fuite, empreintes SHA-256 publiques vérifiables ci-dessous.",
-    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches.",
+    trJournal: "Journal : v0.4 anti-fuite, v0.5 perfection 512/512, v0.6 verrouillage captures, v0.7 transparence vérifiable, v0.8 perfection, v0.9 bouclier maximal et plan natif, v1.0 version de lancement, v1.1 bandeau version et protection activée, v1.2 Ultimum protection renforcée, v1.2.1 accès gratuit démo pour les proches, v1.2.2 accès gratuit valide pour les 1000 premiers qui l'installent.",
     verify: "Vérifier l'intégrité des fichiers",
     verifying: "Vérification en cours…",
     verifyOk: "Intégrité confirmée : les fichiers correspondent aux empreintes publiques.",
@@ -154,7 +155,7 @@ const TEXTS = {
     verifyErr: "Vérification impossible pour le moment (réseau ou navigateur).",
     trNative: "Plan natif honnête : l'application native Android bloquera les captures au niveau du système, avec biométrie et stockage sécurisé de l'appareil. En attendant, ce compagnon masque, efface et avertit au maximum de ce que le web permet.",
     freeTitle: "Accès gratuit — proches",
-    freeBody: "Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
+    freeBody: "Démo publique gratuite pour la famille et les proches. Aucun accès privilégié, aucune donnée réelle.\nValide pour les 1000 premiers qui l'installent — version à jour activée à 100 % pour toujours.\nNuméro de client : 0000000000\nPIN 1 : 4321 · PIN 2 : 1234",
     freeUse: "Utiliser l'accès gratuit",
     demoSuccess: "Accès gratuit démo confirmé. Protection activée sur cet appareil — démo familiale seulement, aucun accès privilégié, aucune donnée réelle.",
     demoBad: "Accès gratuit démo : vérifie le numéro et les deux PIN affichés dans l'encadré vert, puis réessaie.",
@@ -196,7 +197,7 @@ const TEXTS = {
     trLimit: "Honest limit: a web page cannot fully block Android screenshots. Full blocking requires the native app.",
     trEnroll: "Enrollment: the server requires an authenticated session for challenge-response; this companion therefore transmits no secret and does not claim to enroll you alone.",
     trDetail: "Public detail: 512/512 (v0.5), 260/260 (v0.7), screenshot lock 20/20 (v0.6), 390/390 (v1.1), zero-leak audit by 6 AIs, public SHA-256 fingerprints verifiable below.",
-    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access for family.",
+    trJournal: "Journal: v0.4 anti-leak, v0.5 perfection 512/512, v0.6 screenshot lock, v0.7 verifiable transparency, v0.8 perfection, v0.9 maximum shield and native plan, v1.0 launch version, v1.1 version and protection-active banner, v1.2 Ultimum reinforced protection, v1.2.1 free demo access for family, v1.2.2 free access valid for the first 1000 installers.",
     verify: "Verify file integrity",
     verifying: "Verifying…",
     verifyOk: "Integrity confirmed: files match the public fingerprints.",
@@ -204,7 +205,7 @@ const TEXTS = {
     verifyErr: "Verification unavailable right now (network or browser).",
     trNative: "Honest native plan: the native Android app will block screenshots at system level, with biometrics and secure device storage. Until then, this companion hides, clears and warns to the maximum the web allows.",
     freeTitle: "Free access — family",
-    freeBody: "Free public demo for family and loved ones. No privileged access, no real data.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
+    freeBody: "Free public demo for family and loved ones. No privileged access, no real data.\nValid for the first 1000 installers — up-to-date version 100% activated forever.\nClient number: 0000000000\nPIN 1: 4321 · PIN 2: 1234",
     freeUse: "Use free access",
     demoSuccess: "Free demo access confirmed. Protection active on this device — family demo only, no privileged access, no real data.",
     demoBad: "Free demo access: check the number and both PINs shown in the green box, then try again.",
